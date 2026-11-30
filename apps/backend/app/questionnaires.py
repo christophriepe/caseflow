@@ -1,13 +1,3 @@
-"""Registry of the Questionnaires in packages/form-definitions.
-
-Every ``*.json`` file below the questionnaires folder whose ``resourceType`` is
-``Questionnaire`` is loaded, in any subfolder. Older versions can therefore be kept
-next to the current one (e.g. ``questionnaires/archive/ed-surgery-0.1.json``), so
-cases written with an older app version still validate.
-
-Loaded once at startup. Restart the server after changing a form.
-"""
-
 import json
 import logging
 import re
@@ -31,6 +21,8 @@ def version_key(version: str | None) -> tuple:
 
 @dataclass
 class Questionnaire:
+    """One loaded Questionnaire, with its items indexed by linkId."""
+
     resource: dict[str, Any]
     path: Path
     # linkId -> item, across all nesting levels (linkIds are unique per Questionnaire)
@@ -105,12 +97,24 @@ class Questionnaire:
 
 
 class QuestionnaireRegistry:
+    """The Questionnaires the server knows, indexed by canonical ``url|version``.
+
+    Loaded once at startup: restart the server after changing a form.
+    """
+
     def __init__(self, directory: Path):
         self.directory = directory
         self.by_canonical: dict[str, Questionnaire] = {}
         self.load()
 
     def load(self) -> None:
+        """Load every ``*.json`` Questionnaire below ``directory``, in any subfolder.
+
+        Old versions can therefore be kept (e.g. ``archive/ed-surgery-0.1.json``)
+        so cases written with an older app still validate. Files that are not
+        valid FHIR R4B Questionnaires, lack ``url``, or repeat an ``url|version``
+        are skipped with an error in the log; other JSON files are ignored.
+        """
         self.by_canonical.clear()
         if not self.directory.is_dir():
             log.warning("Questionnaire folder %s does not exist", self.directory)
@@ -142,6 +146,7 @@ class QuestionnaireRegistry:
         log.info("Loaded %d Questionnaire(s) from %s", len(self.by_canonical), self.directory)
 
     def all(self) -> list[Questionnaire]:
+        """Every loaded version, sorted by url, then version."""
         return sorted(self.by_canonical.values(), key=lambda q: (q.url, version_key(q.version)))
 
     def resolve(self, canonical: str) -> Questionnaire | None:

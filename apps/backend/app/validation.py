@@ -1,19 +1,3 @@
-"""Validation of an incoming QuestionnaireResponse (a case).
-
-Two stages, all problems are collected and returned together:
-
-1. **FHIR R4B structure** via ``fhir.resources``: known elements only, datatypes and
-   their formats (dates, decimals, ...), required elements, plus the checks the
-   library leaves out (``status`` code, one ``value[x]`` per answer).
-2. **Against the Questionnaire** it references (``questionnaire = url|version``):
-   - every ``linkId`` exists at that position and the items are in form order
-   - answer type matches the item type, ``repeats`` is respected
-   - choice answers are one of the answer options; exclusive options stand alone
-   - ``minValue`` / ``maxValue`` / ``maxLength`` / ``minLength``, units of quantities
-   - items disabled by ``enableWhen`` carry no answers
-   - every enabled ``required`` item is answered (whatever the ``status``)
-"""
-
 from collections.abc import Iterator
 from typing import Any
 
@@ -90,6 +74,17 @@ def compare(key: str, actual: Any, expected: Any) -> int | None:
 
 
 class ResponseValidator:
+    """Stage 2: checks a structurally valid QuestionnaireResponse against its Questionnaire.
+
+    - every ``linkId`` exists at that position and the items are in form order
+    - answer type matches the item type, ``repeats`` is respected
+    - choice answers are one of the answer options; exclusive options stand alone
+    - ``minValue`` / ``maxValue`` / ``maxLength`` / ``minLength``, units of quantities
+    - items disabled by ``enableWhen`` carry no answers
+    - every enabled ``required`` item is answered (whatever the ``status``),
+      inside a group only if the group is present
+    """
+
     def __init__(self, questionnaire: Questionnaire, response: dict[str, Any]):
         self.q = questionnaire
         self.qr = response
@@ -268,6 +263,9 @@ class ResponseValidator:
 
 
 def fhir_structure_issues(response: dict[str, Any]) -> list[Issue]:
+    """Stage 1: FHIR R4B structure via fhir.resources (known elements, datatypes,
+    required elements, one value[x] per answer), plus the ``status`` code, which
+    the library does not check. No profiles, invariants or terminology."""
     issues: list[Issue] = []
     try:
         QuestionnaireResponseModel.model_validate(response)
@@ -284,6 +282,13 @@ def fhir_structure_issues(response: dict[str, Any]) -> list[Issue]:
 
 
 def validate_response(response: Any, registry: QuestionnaireRegistry) -> tuple[list[Issue], Questionnaire | None]:
+    """Validate a case. Returns all problems found (empty if valid) and its Questionnaire.
+
+    1. FHIR structure (``fhir_structure_issues``).
+    2. Against the Questionnaire named in ``questionnaire`` as ``url|version``, which
+       must be loaded in ``registry`` (``ResponseValidator``). Skipped if stage 1
+       failed, since the item tree cannot be trusted then.
+    """
     if not isinstance(response, dict) or response.get("resourceType") != "QuestionnaireResponse":
         return [Issue("Body must be a FHIR QuestionnaireResponse", "QuestionnaireResponse.resourceType", "structure")], None
 

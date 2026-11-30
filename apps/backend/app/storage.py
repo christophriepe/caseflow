@@ -1,10 +1,3 @@
-"""Case store: one JSON file per case (``<DATA_DIR>/cases/<id>.json``).
-
-A case is a FHIR QuestionnaireResponse. The store owns ``meta.versionId`` and
-``meta.lastUpdated``. Writes go to a temp file first and are then renamed, so a
-crash never leaves a half-written case behind.
-"""
-
 import json
 import os
 import tempfile
@@ -16,6 +9,8 @@ from .fhir import ID_RE, now_instant
 
 
 class CaseStore:
+    """Cases (FHIR QuestionnaireResponses), one JSON file each: ``<directory>/<id>.json``."""
+
     def __init__(self, directory: Path):
         self.directory = directory
         self.directory.mkdir(parents=True, exist_ok=True)
@@ -29,12 +24,14 @@ class CaseStore:
         return self.directory / f"{case_id}.json"
 
     def get(self, case_id: str) -> dict[str, Any] | None:
+        """The stored case, or None if there is none."""
         try:
             return json.loads(self._path(case_id).read_text(encoding="utf-8"))
         except FileNotFoundError:
             return None
 
     def list(self) -> list[dict[str, Any]]:
+        """All stored cases, unsorted."""
         cases = []
         for path in self.directory.glob("*.json"):
             try:
@@ -44,7 +41,12 @@ class CaseStore:
         return cases
 
     def put(self, case_id: str, resource: dict[str, Any]) -> tuple[dict[str, Any], bool]:
-        """Create or replace a case. Returns the stored resource and whether it was created."""
+        """Create or replace a case. Returns the stored resource and whether it was created.
+
+        The store sets ``id`` and owns ``meta.versionId`` (+1 per save) and
+        ``meta.lastUpdated``; other ``meta`` content is kept. Written to a temp file,
+        then renamed, so a crash never leaves a half-written case.
+        """
         path = self._path(case_id)
         with self._lock:
             previous = self.get(case_id)
@@ -63,6 +65,7 @@ class CaseStore:
         return stored, previous is None
 
     def delete(self, case_id: str) -> bool:
+        """Delete the file permanently. False if there was no such case."""
         with self._lock:
             try:
                 self._path(case_id).unlink()

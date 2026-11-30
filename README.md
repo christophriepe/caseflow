@@ -443,7 +443,7 @@ cd apps/backend
 docker compose up -d --build
 ```
 
-Then open <http://localhost:8014/> (form preview, until the web app exists) and <http://localhost:8014/api/docs> (API).
+Then open <http://localhost:8014/> (web app) and <http://localhost:8014/api/docs> (API).
 
 ## License
 

@@ -1,5 +1,3 @@
-"""Form definitions (FHIR Questionnaires) from packages/form-definitions, read-only."""
-
 from typing import Annotated
 
 from fastapi import APIRouter, Query, Request

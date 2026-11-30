@@ -6,8 +6,13 @@ from fastapi.testclient import TestClient
 
 from app import config
 from app.main import app
+from app.passwords import hash_password
 
 ED_SURGERY = config.QUESTIONNAIRE_DIR / "ed-surgery.json"
+
+TEST_USER = "tester"
+TEST_PASSWORD = "s3cret:with-colon"
+TEST_PASSWORD_HASH = hash_password(TEST_PASSWORD)
 
 # Synthetic form covering features ed-surgery does not use (yet):
 # required items, exclusive options, repeating groups, contained ValueSets.
@@ -56,7 +61,10 @@ def client(tmp_path, monkeypatch):
     (forms / "test-form.json").write_text(json.dumps(TEST_FORM))
     monkeypatch.setattr(config, "QUESTIONNAIRE_DIR", forms)
     monkeypatch.setattr(config, "CASES_DIR", tmp_path / "data" / "cases")
+    monkeypatch.setattr(config, "AUTH_USER", TEST_USER)
+    monkeypatch.setattr(config, "AUTH_PASSWORD_HASH", TEST_PASSWORD_HASH)
     with TestClient(app) as c:
+        c.auth = (TEST_USER, TEST_PASSWORD)
         yield c
 
 

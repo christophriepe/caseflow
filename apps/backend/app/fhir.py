@@ -1,5 +1,3 @@
-"""Small FHIR helpers shared by the routes: media type, OperationOutcome, Bundle."""
-
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -15,6 +13,8 @@ ID_RE = re.compile(ID_PATTERN)
 
 
 class FhirResponse(JSONResponse):
+    """JSON response with the FHIR media type (application/fhir+json)."""
+
     media_type = FHIR_JSON
 
 
@@ -57,6 +57,7 @@ def now_instant() -> str:
 
 
 def searchset(resources: list[dict[str, Any]], full_url: callable) -> dict[str, Any]:
+    """FHIR searchset Bundle of ``resources``; ``full_url(resource)`` gives each entry's URL."""
     return {
         "resourceType": "Bundle",
         "type": "searchset",

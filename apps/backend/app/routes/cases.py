@@ -1,5 +1,3 @@
-"""Case endpoints. A case is a FHIR QuestionnaireResponse; its id is created on the phone."""
-
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Path, Query, Request, Response

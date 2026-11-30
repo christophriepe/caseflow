@@ -36,6 +36,9 @@ def surgery_case(ed_surgery):
             ]},
             {"linkId": "history", "item": [
                 {"linkId": "chief-complaint-group", "item": [
+                    {"linkId": "chief-complaint", "answer": [
+                        {"valueCoding": option(ed_surgery, "chief-complaint", "21522001")},
+                    ]},
                     {"linkId": "pain", "answer": [{"valueBoolean": True}]},
                     {"linkId": "pain-nrs", "answer": [{"valueInteger": 7}]},
                 ]},
@@ -75,10 +78,9 @@ def test_web_app_served(client):
     assert client.get("/README.md").status_code == 404
 
 
-def test_preview_served(client):
-    r = client.get("/preview")
-    assert r.status_code == 200
-    assert "QuestionnaireResponse" in r.text
+def test_removed_pages_not_served(client):
+    assert client.get("/preview").status_code == 404              # was the form preview
+    assert client.get("/docs/oauth2-redirect").status_code == 404  # Swagger UI OAuth2 helper, unused
 
 
 def test_questionnaires(client):
@@ -167,9 +169,9 @@ def set_answer(path, answer):
     (set_answer([0, 1], [{"valueInteger": 5}]), "expects valueString"),
     (set_answer([0, 1], [{"valueString": "a", "valueInteger": 5}]), "got multiple"),
     (set_answer([0, 1], [{"valueString": "a"}, {"valueString": "b"}]), "does not repeat"),
-    (set_answer([0, 0], [{"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "unknown"}}]), "not one of the answer options"),
+    (set_answer([0, 0], [{"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "bogus"}}]), "not one of the answer options"),
     (set_answer([0, 3, 0], [{"valueDecimal": 400}]), "greater than the maximum"),
-    (set_answer([1, 0, 0], [{"valueBoolean": False}]), "disabled by enableWhen"),
+    (set_answer([1, 0, 1], [{"valueBoolean": False}]), "disabled by enableWhen"),
     (lambda c: c["item"][0]["item"].append({"linkId": "bogus", "answer": [{"valueString": "x"}]}), "does not exist in this Questionnaire"),
     (lambda c: c["item"][0]["item"].append({"linkId": "pain", "answer": [{"valueBoolean": True}]}), "at this position"),
     (lambda c: c["item"].reverse(), "out of order"),
@@ -234,7 +236,7 @@ def test_repeating_group(client):
 def test_exclusive_option_in_real_form(client, surgery_case, ed_surgery):
     def fn(case):
         case["item"][1]["item"][1]["item"][0]["answer"].append(
-            {"valueCoding": option(ed_surgery, "bowel-movement", "17621005")})
+            {"valueCoding": option(ed_surgery, "bowel-movement", "55019002")})
     r = client.put(f"/api/cases/{CASE_ID}", json=mutate(surgery_case, fn))
     assert r.status_code == 422
     assert "exclusive" in diagnostics(r)
