@@ -62,7 +62,7 @@ A **`Questionnaire`** is a resource that **describes a form**: its questions, th
 ```json
 {
   "resourceType": "Questionnaire",
-  "url": "https://pulsenote.example/Questionnaire/ed-general",
+  "url": "https://caseflow.example/Questionnaire/ed-general",
   "version": "0.1",
   "status": "draft",
   "item": [
@@ -81,7 +81,7 @@ When a physician fills in the form, the answers are stored in a **`Questionnaire
 ```json
 {
   "resourceType": "QuestionnaireResponse",
-  "questionnaire": "https://pulsenote.example/Questionnaire/ed-general|0.1",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-general|0.1",
   "status": "completed",
   "item": [{ "linkId": "chest-pain", "answer": [{ "valueBoolean": true }] }]
 }

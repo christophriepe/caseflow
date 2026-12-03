@@ -19,7 +19,7 @@ TEST_PASSWORD_HASH = hash_password(TEST_PASSWORD)
 TEST_FORM = {
     "resourceType": "Questionnaire",
     "id": "test-form",
-    "url": "https://pulsenote.example/Questionnaire/test-form",
+    "url": "https://caseflow.example/Questionnaire/test-form",
     "version": "1.0",
     "status": "draft",
     "contained": [{

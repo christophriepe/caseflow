@@ -12,7 +12,7 @@ CaseId = Annotated[str, Path(pattern=ID_PATTERN, description="Case id (FHIR id),
 EXAMPLE = {
     "resourceType": "QuestionnaireResponse",
     "id": "3f2a9c1e-0b7d-4e1a-9a52-6c1d2e8f4b10",
-    "questionnaire": "https://pulsenote.example/Questionnaire/ed-surgery|0.1",
+    "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|0.1",
     "status": "in-progress",
     "authored": "2026-11-23T14:30:00Z",
     "item": [

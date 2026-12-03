@@ -5,7 +5,7 @@
     "profile": ["http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire"]
   },
   "language": "de",
-  "url": "https://pulsenote.example/Questionnaire/ward-round-visceral",
+  "url": "https://caseflow.example/Questionnaire/ward-round-visceral",
   "version": "0.1",
   "name": "WardRoundVisceral",
   "title": "Visite – Viszeralchirurgie",
@@ -89,11 +89,11 @@
           "text": "Kostaufbau",
           "type": "choice",
           "answerOption": [
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "diet-nil-by-mouth", "display": "Nüchtern" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "diet-tea", "display": "Tee" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "diet-liquid", "display": "Flüssigkost" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "diet-light", "display": "Leichte Kost" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "diet-full", "display": "Vollkost" } }
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "diet-nil-by-mouth", "display": "Nüchtern" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "diet-tea", "display": "Tee" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "diet-liquid", "display": "Flüssigkost" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "diet-light", "display": "Leichte Kost" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "diet-full", "display": "Vollkost" } }
           ]
         },
         {
@@ -101,10 +101,10 @@
           "text": "Mobilisation",
           "type": "choice",
           "answerOption": [
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "mobility-bedbound", "display": "Bettlägerig" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "mobility-bedside", "display": "Bettkante" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "mobility-room", "display": "Im Zimmer" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "mobility-ward", "display": "Auf Station" } }
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "mobility-bedbound", "display": "Bettlägerig" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "mobility-bedside", "display": "Bettkante" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "mobility-room", "display": "Im Zimmer" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "mobility-ward", "display": "Auf Station" } }
           ]
         }
       ]
@@ -166,10 +166,10 @@
               "text": "Darmgeräusche",
               "type": "choice",
               "answerOption": [
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "bowel-sounds-normal", "display": "Normal" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "bowel-sounds-hyperactive", "display": "Lebhaft" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "bowel-sounds-hypoactive", "display": "Spärlich" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "bowel-sounds-absent", "display": "Fehlend" } }
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "bowel-sounds-normal", "display": "Normal" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "bowel-sounds-hyperactive", "display": "Lebhaft" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "bowel-sounds-hypoactive", "display": "Spärlich" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "bowel-sounds-absent", "display": "Fehlend" } }
               ]
             }
           ]
@@ -186,13 +186,13 @@
               "repeats": true,
               "answerOption": [
                 {
-                  "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "wound-unremarkable", "display": "Reizlos" },
+                  "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "wound-unremarkable", "display": "Reizlos" },
                   "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
                 },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "wound-redness", "display": "Rötung" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "wound-discharge", "display": "Sekretion" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "wound-haematoma", "display": "Hämatom" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "wound-dehiscence", "display": "Dehiszenz" } }
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "wound-redness", "display": "Rötung" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "wound-discharge", "display": "Sekretion" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "wound-haematoma", "display": "Hämatom" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "wound-dehiscence", "display": "Dehiszenz" } }
               ]
             }
           ]
@@ -223,12 +223,12 @@
               "type": "choice",
               "enableWhen": [{ "question": "drain-present", "operator": "=", "answerBoolean": true }],
               "answerOption": [
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "drain-serous", "display": "Serös" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "drain-serosanguineous", "display": "Serös-blutig" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "drain-bloody", "display": "Blutig" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "drain-turbid", "display": "Trüb" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "drain-bilious", "display": "Gallig" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "drain-faecal", "display": "Stuhlig" } }
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "drain-serous", "display": "Serös" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "drain-serosanguineous", "display": "Serös-blutig" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "drain-bloody", "display": "Blutig" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "drain-turbid", "display": "Trüb" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "drain-bilious", "display": "Gallig" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "drain-faecal", "display": "Stuhlig" } }
               ]
             }
           ]
@@ -246,12 +246,12 @@
           "type": "open-choice",
           "repeats": true,
           "answerOption": [
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "plan-advance-diet", "display": "Kostaufbau steigern" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "plan-increase-mobilisation", "display": "Mobilisation steigern" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "plan-remove-drain", "display": "Drainage entfernen" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "plan-remove-catheter", "display": "Blasenkatheter entfernen" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "plan-lab-check", "display": "Laborkontrolle" } },
-            { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "plan-remove-sutures", "display": "Fäden / Klammern entfernen" } }
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "plan-advance-diet", "display": "Kostaufbau steigern" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "plan-increase-mobilisation", "display": "Mobilisation steigern" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "plan-remove-drain", "display": "Drainage entfernen" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "plan-remove-catheter", "display": "Blasenkatheter entfernen" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "plan-lab-check", "display": "Laborkontrolle" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "plan-remove-sutures", "display": "Fäden / Klammern entfernen" } }
           ]
         },
         {
