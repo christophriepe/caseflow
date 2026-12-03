@@ -24,5 +24,6 @@ export const CONFIG = {
     { id: 'ed-general', main: true, path: '../../packages/form-definitions/questionnaires/ed-general.json' },
     { id: 'ed-surgery', path: '../../packages/form-definitions/questionnaires/ed-surgery.json' },
     { id: 'ed-respiratory' },
+    { id: 'thyroid-ultrasound', path: '../../packages/form-definitions/questionnaires/thyroid-ultrasound.json' },
   ],
 };

@@ -83,6 +83,8 @@ const STRINGS = {
   'template.more': { en: 'Specialty templates', de: 'Fachvorlagen' },
   'template.ed-respiratory': { en: 'Respiratory', de: 'Respiratorisch' },
   'template.ed-respiratory.hint': { en: 'Infection / respiratory clinic', de: 'Infekt- / Atemwegsambulanz' },
+  'template.thyroid-ultrasound': { en: 'Thyroid ultrasound', de: 'Schilddrüsen-Sonographie' },
+  'template.thyroid-ultrasound.hint': { en: 'Draft: nodules with TI-RADS, lymph nodes', de: 'Entwurf: Knoten mit TI-RADS, Lymphknoten' },
 
   // wizard & form
   'wiz.back': { en: 'Back', de: 'Zurück' },

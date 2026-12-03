@@ -35,7 +35,7 @@ MODULES = [
     "src/auth/login.js",
     "src/main.js",
 ]
-FORMS = ["ed-general", "ed-surgery"]
+FORMS = ["ed-general", "ed-surgery", "thyroid-ultrasound"]
 
 IMPORT_RE = re.compile(r"^import\s.*?from\s+['\"][^'\"]+['\"];\s*$", re.M)
 

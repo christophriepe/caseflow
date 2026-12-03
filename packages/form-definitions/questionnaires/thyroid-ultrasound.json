@@ -1,0 +1,1322 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "thyroid-ultrasound",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire",
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extr-obsn",
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-behave"
+    ]
+  },
+  "language": "de",
+  "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm", "valueCoding": { "system": "http://hl7.org/fhir/version-algorithm", "code": "semver", "display": "SemVer" } }],
+  "url": "https://caseflow.example/Questionnaire/thyroid-ultrasound",
+  "version": "0.1.0",
+  "name": "ThyroidUltrasound",
+  "title": "Sonographie – Schilddrüse",
+  "status": "draft",
+  "experimental": true,
+  "subjectType": ["Patient"],
+  "date": "2026-12-03",
+  "publisher": "CaseFlow",
+  "description": "Draft report form for a thyroid ultrasound: indication, history (surgery, radioiodine therapy, medication, lab), technique, lobe dimensions with ellipsoid volume (L × W × D × 0.5), parenchyma, retrosternal extension and tracheal displacement, nodules as a repeating group with ACR TI-RADS and EU-TIRADS, cysts, cervical lymph nodes by level, parathyroid glands, assessment and recommendation. Lobe and total volumes carry SDC calculatedExpressions; they are not readOnly, so renderers without FHIRPath (the web app, preview.html) let the volume be typed in. Nodule feature options carry the ACR TI-RADS points as ordinalValue. SNOMED CT and LOINC codes were checked against tx.fhir.org (SNOMED CT International 2026-07-01, LOINC): all exist and are active; their clinical fit is still to be confirmed by area 3. Answers coded with caseflow-local are placeholders.",
+  "code": [
+    { "system": "http://loinc.org", "code": "25010-0", "display": "US Thyroid gland" },
+    { "system": "http://snomed.info/sct", "code": "241455000", "display": "US scan of thyroid" }
+  ],
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "type": "group",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-definitionExtract",
+          "extension": [{ "url": "definition", "valueCanonical": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips" }]
+        }
+      ],
+      "item": [
+        { "linkId": "patient-id", "text": "Patientennummer (KIS)", "type": "string", "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.identifier.value" },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "type": "choice",
+          "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.gender",
+          "required": true,
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "male",
+                "display": "Male",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Männlich" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "female",
+                "display": "Female",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Weiblich" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "other",
+                "display": "Other",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Divers" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "unknown",
+                "display": "Unknown",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }] }
+              }
+            }
+          ]
+        },
+        { "linkId": "patient-given-name", "text": "Vorname", "type": "string", "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.name.given" },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "type": "string",
+          "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.name.family",
+          "required": true
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "type": "date",
+          "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.birthDate",
+          "required": true
+        },
+        { "linkId": "case-id", "text": "Fallnummer", "type": "string", "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value" }
+      ]
+    },
+    {
+      "linkId": "indication",
+      "text": "Indikation und Vorgeschichte",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "indication-reasons",
+          "text": "Indikation",
+          "type": "open-choice",
+          "repeats": true,
+          "required": true,
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-palpable", "display": "Tastbefund / sichtbare Schwellung" } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "3716002", "display": "Goiter", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Struma" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "34486009", "display": "Hyperthyroidism", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hyperthyreose" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "40930008", "display": "Hypothyroidism", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hypothyreose" }] }] } } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-tsh-abnormal", "display": "Auffälliger TSH-Wert" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-autoimmune", "display": "V. a. Autoimmunthyreoiditis" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-painful", "display": "Schmerzen / V. a. Thyreoiditis" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-incidental", "display": "Zufallsbefund in anderer Bildgebung (Inzidentalom)" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-nodule-follow-up", "display": "Verlaufskontrolle Knoten" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-cancer-follow-up", "display": "Nachsorge Schilddrüsenkarzinom" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-local-symptoms", "display": "Lokale Beschwerden (Druckgefühl, Dysphagie, Dyspnoe)" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-indication-lymph-node", "display": "Halslymphknotenschwellung" } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "66999008", "display": "Hyperparathyroidism", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hyperparathyreoidismus" }] }] } } }
+          ]
+        },
+        { "linkId": "clinical-question", "text": "Fragestellung", "type": "text" },
+        {
+          "linkId": "risk-factors",
+          "text": "Risikofaktoren für ein Schilddrüsenkarzinom",
+          "type": "open-choice",
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-risk-none", "display": "Keine bekannt" },
+              "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
+            },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-risk-neck-radiation", "display": "Bestrahlung Kopf / Hals (v. a. in der Kindheit)" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-risk-family-history", "display": "Familiäres Schilddrüsenkarzinom" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-risk-men2", "display": "MEN 2 / RET-Mutation" } }
+          ]
+        },
+        {
+          "linkId": "prior-surgery",
+          "text": "Schilddrüsenoperation",
+          "type": "group",
+          "item": [
+            { "linkId": "prior-thyroid-surgery", "text": "Z. n. Schilddrüsenoperation", "type": "boolean" },
+            {
+              "linkId": "prior-surgery-type",
+              "text": "Art der Operation",
+              "type": "choice",
+              "enableWhen": [{ "question": "prior-thyroid-surgery", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "744855001", "display": "Excision of right lobe of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hemithyreoidektomie rechts" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "744854002", "display": "Excision of left lobe of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hemithyreoidektomie links" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "24443003", "display": "Total thyroidectomy", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thyreoidektomie" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "30956003", "display": "Subtotal thyroidectomy", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Subtotale Resektion" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "91276009", "display": "Thyroid isthmectomy", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Isthmusresektion" }] }] } } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-surgery-unknown", "display": "Unbekannt" } }
+              ]
+            },
+            {
+              "linkId": "prior-surgery-year",
+              "text": "Jahr der Operation",
+              "type": "integer",
+              "enableWhen": [{ "question": "prior-thyroid-surgery", "operator": "=", "answerBoolean": true }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 1920 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 2100 }
+              ]
+            },
+            {
+              "linkId": "prior-surgery-histology",
+              "text": "Histologie",
+              "type": "choice",
+              "enableWhen": [{ "question": "prior-thyroid-surgery", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-histology-benign", "display": "Benigne" } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "255029007", "display": "Papillary thyroid carcinoma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Papilläres Karzinom" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "255028004", "display": "Follicular thyroid carcinoma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Follikuläres Karzinom" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "255032005", "display": "Medullary thyroid carcinoma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Medulläres Karzinom" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "255031003", "display": "Anaplastic thyroid carcinoma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Anaplastisches Karzinom" }] }] } } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-histology-unknown", "display": "Unbekannt" } }
+              ]
+            },
+            {
+              "linkId": "prior-neck-dissection",
+              "text": "Mit Lymphknotendissektion",
+              "type": "boolean",
+              "enableWhen": [{ "question": "prior-thyroid-surgery", "operator": "=", "answerBoolean": true }]
+            }
+          ]
+        },
+        {
+          "linkId": "prior-rit",
+          "text": "Radiojodtherapie",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "prior-rit-done",
+              "text": "Z. n. Radiojodtherapie (RIT)",
+              "type": "boolean",
+              "code": [{ "system": "http://snomed.info/sct", "code": "64291000052106", "display": "Radioactive iodine therapy" }]
+            },
+            {
+              "linkId": "prior-rit-indication",
+              "text": "Indikation der RIT",
+              "type": "choice",
+              "enableWhen": [{ "question": "prior-rit-done", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "rit-benign", "display": "Benigne Erkrankung (Autonomie, M. Basedow, Struma)" } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "431534004", "display": "Radionuclide ablation therapy of thyroid using iodine 131", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Ablation bei Schilddrüsenkarzinom" }] }] } } }
+              ]
+            },
+            {
+              "linkId": "prior-rit-year",
+              "text": "Jahr der letzten RIT",
+              "type": "integer",
+              "enableWhen": [{ "question": "prior-rit-done", "operator": "=", "answerBoolean": true }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 1940 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 2100 }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "thyroid-medication",
+          "text": "Schilddrüsenmedikation",
+          "type": "open-choice",
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-medication-none", "display": "Keine" },
+              "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
+            },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "710809001", "display": "Levothyroxine", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Levothyroxin" }] }] } } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-medication-iodide", "display": "Jodid" } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "418416001", "display": "Antithyroid agent", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thyreostatikum" }] }] } } }
+          ]
+        },
+        {
+          "linkId": "thyroid-lab",
+          "text": "Labor (falls vorhanden)",
+          "type": "group",
+          "extension": [
+            { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract", "valueBoolean": true },
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observation-extract-category",
+              "valueCodeableConcept": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "lab-tsh",
+              "text": "TSH",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "3016-3", "display": "Thyrotropin [Units/volume] in Serum or Plasma" }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "m[IU]/L", "display": "mU/l" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 500 }
+              ]
+            },
+            {
+              "linkId": "lab-ft4",
+              "text": "fT4",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "14920-3", "display": "Thyroxine (T4) free [Moles/volume] in Serum or Plasma" }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "pmol/L", "display": "pmol/l" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 200 }
+              ]
+            },
+            {
+              "linkId": "lab-ft3",
+              "text": "fT3",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "14928-6", "display": "Triiodothyronine (T3) Free [Moles/volume] in Serum or Plasma" }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "pmol/L", "display": "pmol/l" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 100 }
+              ]
+            },
+            {
+              "linkId": "lab-tpo-ab",
+              "text": "TPO-AK",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "8099-4", "display": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma" }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "[IU]/mL", "display": "IU/ml" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 }
+              ]
+            },
+            {
+              "linkId": "lab-trab",
+              "text": "TRAK",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "5385-0", "display": "Thyrotropin receptor Ab [Units/volume] in Serum" }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "[IU]/L", "display": "IU/l" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 }
+              ]
+            },
+            {
+              "linkId": "lab-calcitonin",
+              "text": "Calcitonin",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "1992-7", "display": "Calcitonin [Mass/volume] in Serum or Plasma" }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "pg/mL", "display": "pg/ml" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "technique",
+      "text": "Untersuchung",
+      "type": "group",
+      "item": [
+        { "linkId": "exam-date", "text": "Untersuchungsdatum", "type": "date", "required": true },
+        { "linkId": "device", "text": "Gerät", "type": "string" },
+        {
+          "linkId": "transducer",
+          "text": "Schallkopf",
+          "type": "open-choice",
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "transducer-linear", "display": "Linear" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "transducer-curved", "display": "Konvex" } }
+          ]
+        },
+        {
+          "linkId": "transducer-frequency",
+          "text": "Frequenz",
+          "type": "decimal",
+          "extension": [
+            { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "MHz", "display": "MHz" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 1 },
+            { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 30 }
+          ]
+        },
+        {
+          "linkId": "exam-modes",
+          "text": "Verfahren",
+          "type": "choice",
+          "repeats": true,
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "us-mode-b", "display": "B-Bild" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "us-mode-color-doppler", "display": "Farbdoppler" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "us-mode-power-doppler", "display": "Power-Doppler" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "us-mode-spectral-doppler", "display": "Spektraldoppler" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "us-mode-elastography", "display": "Elastographie" } }
+          ]
+        },
+        {
+          "linkId": "exam-conditions",
+          "text": "Untersuchungsbedingungen",
+          "type": "choice",
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-conditions-good", "display": "Gut" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-conditions-limited", "display": "Eingeschränkt" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-conditions-poor", "display": "Stark eingeschränkt" } }
+          ]
+        },
+        {
+          "linkId": "exam-limitations",
+          "text": "Einschränkung durch",
+          "type": "open-choice",
+          "repeats": true,
+          "enableWhen": [
+            { "question": "exam-conditions", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-conditions-limited" } },
+            { "question": "exam-conditions", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-conditions-poor" } }
+          ],
+          "enableBehavior": "any",
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-limit-obesity", "display": "Adipositas" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-limit-short-neck", "display": "Kurzer, breiter Hals" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-limit-reclination", "display": "Eingeschränkte Reklination" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-limit-large-goiter", "display": "Große Struma / retrosternale Anteile" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-limit-dressing-scar", "display": "Verband, Narbe oder Wunde" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "exam-limit-cooperation", "display": "Eingeschränkte Kooperation" } }
+          ]
+        },
+        { "linkId": "prior-exam-available", "text": "Vorbefund zum Vergleich", "type": "boolean" },
+        {
+          "linkId": "prior-exam-date",
+          "text": "Datum des Vorbefunds",
+          "type": "date",
+          "enableWhen": [{ "question": "prior-exam-available", "operator": "=", "answerBoolean": true }]
+        }
+      ]
+    },
+    {
+      "linkId": "thyroid",
+      "text": "Schilddrüse",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "thyroid-position",
+          "text": "Lage und Anlage",
+          "type": "choice",
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-orthotopic", "display": "Orthotop, regelrecht angelegt" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-postoperative", "display": "Z. n. Operation" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-hemiagenesis", "display": "Hemiagenesie" } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "268302006", "display": "Aberrant thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Dystop (z. B. Zungengrund)" }] }] } } }
+          ]
+        },
+        {
+          "linkId": "thyroid-bed",
+          "text": "Schilddrüsenloge",
+          "type": "choice",
+          "enableWhen": [
+            { "question": "prior-thyroid-surgery", "operator": "=", "answerBoolean": true },
+            { "question": "thyroid-position", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-postoperative" } }
+          ],
+          "enableBehavior": "any",
+          "answerOption": [
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-bed-empty", "display": "Kein Restgewebe, Loge frei" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-bed-remnant", "display": "Restgewebe" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-bed-mass", "display": "Raumforderung in der Loge" } }
+          ]
+        },
+        {
+          "linkId": "thyroid-size",
+          "text": "Größe",
+          "type": "group",
+          "extension": [
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "rightLength", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='right-lobe-length').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "rightWidth", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='right-lobe-width').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "rightDepth", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='right-lobe-depth').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "leftLength", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='left-lobe-length').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "leftWidth", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='left-lobe-width').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "leftDepth", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='left-lobe-depth').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "rightVolume", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='right-lobe-volume').answer.value" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/variable", "valueExpression": { "name": "leftVolume", "language": "text/fhirpath", "expression": "%resource.repeat(item).where(linkId='left-lobe-volume').answer.value" } }
+          ],
+          "item": [
+            {
+              "linkId": "right-lobe",
+              "text": "Rechter Lappen",
+              "type": "group",
+              "item": [
+                {
+                  "linkId": "right-lobe-length",
+                  "text": "Länge (kraniokaudal)",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 15 }
+                  ]
+                },
+                {
+                  "linkId": "right-lobe-width",
+                  "text": "Breite (transversal)",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 10 }
+                  ]
+                },
+                {
+                  "linkId": "right-lobe-depth",
+                  "text": "Tiefe (anteroposterior)",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 10 }
+                  ]
+                },
+                {
+                  "linkId": "right-lobe-volume",
+                  "text": "Volumen",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression", "valueExpression": { "description": "Ellipsoidformel L × B × T × 0,5", "language": "text/fhirpath", "expression": "(%rightLength * %rightWidth * %rightDepth * 0.5).round(1)" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mL", "display": "ml" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 500 }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "left-lobe",
+              "text": "Linker Lappen",
+              "type": "group",
+              "item": [
+                {
+                  "linkId": "left-lobe-length",
+                  "text": "Länge (kraniokaudal)",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 15 }
+                  ]
+                },
+                {
+                  "linkId": "left-lobe-width",
+                  "text": "Breite (transversal)",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 10 }
+                  ]
+                },
+                {
+                  "linkId": "left-lobe-depth",
+                  "text": "Tiefe (anteroposterior)",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 10 }
+                  ]
+                },
+                {
+                  "linkId": "left-lobe-volume",
+                  "text": "Volumen",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression", "valueExpression": { "description": "Ellipsoidformel L × B × T × 0,5", "language": "text/fhirpath", "expression": "(%leftLength * %leftWidth * %leftDepth * 0.5).round(1)" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mL", "display": "ml" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 500 }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "total-and-isthmus",
+              "text": "Gesamtvolumen und Isthmus",
+              "type": "group",
+              "item": [
+                {
+                  "linkId": "total-volume",
+                  "text": "Gesamtvolumen",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-calculatedExpression", "valueExpression": { "description": "Summe der Lappenvolumina (ohne Isthmus); ein fehlender Lappen zählt als 0", "language": "text/fhirpath", "expression": "iif(%rightVolume.exists() or %leftVolume.exists(), (iif(%rightVolume.exists(), %rightVolume, 0) + iif(%leftVolume.exists(), %leftVolume, 0)).round(1))" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mL", "display": "ml" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 1000 }
+                  ]
+                },
+                {
+                  "linkId": "isthmus-thickness",
+                  "text": "Isthmusdicke",
+                  "type": "decimal",
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 50 }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "volume-assessment",
+              "text": "Volumen",
+              "type": "choice",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-volume-normal", "display": "Normal" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-volume-enlarged", "display": "Vergrößert (Struma)" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-volume-reduced", "display": "Verkleinert" } }
+              ],
+              "item": [{ "linkId": "volume-assessment-help", "text": "Obere Normgrenze bei Erwachsenen: Frauen 18 ml, Männer 25 ml.", "type": "display" }]
+            }
+          ]
+        },
+        {
+          "linkId": "parenchyma",
+          "text": "Parenchym",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "parenchyma-echogenicity",
+              "text": "Echogenität",
+              "type": "choice",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-echo-normal", "display": "Normoechogen" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-echo-hypo-diffuse", "display": "Diffus echoarm" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-echo-hypo-patchy", "display": "Fleckig / landkartenartig echoarm" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-echo-hyper", "display": "Echoreich" } }
+              ]
+            },
+            {
+              "linkId": "parenchyma-echotexture",
+              "text": "Echotextur",
+              "type": "choice",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-texture-homogeneous", "display": "Homogen" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-texture-fine-inhomogeneous", "display": "Feinfleckig inhomogen" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-texture-coarse", "display": "Grob inhomogen / pseudonodulär" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-texture-septated", "display": "Septiert (fibrotische Stränge)" } }
+              ]
+            },
+            {
+              "linkId": "parenchyma-vascularity",
+              "text": "Vaskularisation (Farbdoppler)",
+              "type": "choice",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-vasc-reduced", "display": "Vermindert" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-vasc-normal", "display": "Normal" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-vasc-increased", "display": "Gesteigert" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parenchyma-vasc-markedly-increased", "display": "Stark gesteigert („Inferno“)" } }
+              ]
+            },
+            {
+              "linkId": "ita-peak-velocity",
+              "text": "Spitzengeschwindigkeit A. thyreoidea inferior",
+              "type": "decimal",
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm/s", "display": "cm/s" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 300 }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "extension-trachea",
+          "text": "Ausdehnung und Trachea",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "retrosternal-extension",
+              "text": "Retrosternale Ausdehnung",
+              "type": "boolean",
+              "code": [{ "system": "http://snomed.info/sct", "code": "66392007", "display": "Substernal goiter" }]
+            },
+            {
+              "linkId": "retrosternal-side",
+              "text": "Seite",
+              "type": "choice",
+              "enableWhen": [{ "question": "retrosternal-extension", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-right", "display": "Rechts" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-left", "display": "Links" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-both", "display": "Beidseits" } }
+              ]
+            },
+            {
+              "linkId": "retrosternal-lower-pole-visible",
+              "text": "Unterpol sonographisch abgrenzbar",
+              "type": "boolean",
+              "enableWhen": [{ "question": "retrosternal-extension", "operator": "=", "answerBoolean": true }]
+            },
+            {
+              "linkId": "tracheal-displacement",
+              "text": "Trachealverlagerung",
+              "type": "boolean",
+              "code": [{ "system": "http://snomed.info/sct", "code": "13206009", "display": "Trachea displaced" }]
+            },
+            {
+              "linkId": "tracheal-displacement-direction",
+              "text": "Verlagerung nach",
+              "type": "choice",
+              "enableWhen": [{ "question": "tracheal-displacement", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-right", "display": "Rechts" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-left", "display": "Links" } }
+              ]
+            },
+            {
+              "linkId": "tracheal-narrowing",
+              "text": "Trachealeinengung",
+              "type": "boolean",
+              "enableWhen": [{ "question": "tracheal-displacement", "operator": "=", "answerBoolean": true }]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "nodules-cysts",
+      "text": "Knoten und Zysten",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "nodules",
+          "text": "Knoten",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "nodules-present",
+              "text": "Knoten nachweisbar",
+              "type": "boolean",
+              "code": [{ "system": "http://snomed.info/sct", "code": "237495005", "display": "Thyroid nodule" }]
+            },
+            {
+              "linkId": "nodule-count",
+              "text": "Anzahl",
+              "type": "choice",
+              "enableWhen": [{ "question": "nodules-present", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-count-single", "display": "Solitär" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-count-2-4", "display": "2–4" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-count-multiple", "display": "Mehr als 4 (multinodös)" } }
+              ],
+              "item": [{ "linkId": "nodule-count-help", "text": "Bei vielen Knoten die bis zu 4 auffälligsten einzeln beschreiben.", "type": "display" }]
+            },
+            {
+              "linkId": "tirads-system",
+              "text": "Klassifikation",
+              "type": "choice",
+              "repeats": true,
+              "enableWhen": [{ "question": "nodules-present", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "40051000234103", "display": "Thyroid Imaging Reporting and Data System", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "ACR TI-RADS" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "1367632001", "display": "European Thyroid Imaging and Reporting Data System", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "EU-TIRADS" }] }] } } }
+              ]
+            },
+            {
+              "linkId": "nodule",
+              "text": "Knoten",
+              "type": "group",
+              "repeats": true,
+              "enableWhen": [{ "question": "nodules-present", "operator": "=", "answerBoolean": true }],
+              "item": [
+                { "linkId": "nodule-label", "text": "Bezeichnung (z. B. K1)", "type": "string" },
+                {
+                  "linkId": "nodule-lobe",
+                  "text": "Lage",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "29565003", "display": "Structure of right lobe of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Rechter Lappen" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "40867004", "display": "Structure of isthmus of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Isthmus" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "79163004", "display": "Structure of left lobe of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Linker Lappen" }] }] } } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-third",
+                  "text": "Höhe im Lappen",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lobe-upper-third", "display": "Oberes Drittel" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lobe-middle-third", "display": "Mittleres Drittel" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lobe-lower-third", "display": "Unteres Drittel" } }
+                  ]
+                },
+                { "linkId": "nodule-capsule-contact", "text": "Kapselkontakt (subkapsulär)", "type": "boolean" },
+                {
+                  "linkId": "nodule-size",
+                  "text": "Größe",
+                  "type": "group",
+                  "item": [
+                    {
+                      "linkId": "nodule-length",
+                      "text": "Länge (kraniokaudal)",
+                      "type": "decimal",
+                      "extension": [
+                        { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 150 }
+                      ]
+                    },
+                    {
+                      "linkId": "nodule-width",
+                      "text": "Breite (transversal)",
+                      "type": "decimal",
+                      "extension": [
+                        { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 150 }
+                      ]
+                    },
+                    {
+                      "linkId": "nodule-depth",
+                      "text": "Tiefe (anteroposterior)",
+                      "type": "decimal",
+                      "extension": [
+                        { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 150 }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "linkId": "nodule-course",
+                  "text": "Verlauf",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-course-new", "display": "Neu" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-course-stable", "display": "Größenkonstant" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-course-growing", "display": "Größenprogredient" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-course-shrinking", "display": "Regredient" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-course-no-prior", "display": "Kein Vorbefund" } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-composition",
+                  "text": "Zusammensetzung",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-composition-cystic", "display": "Zystisch / fast vollständig zystisch" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-composition-spongiform", "display": "Spongiform" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-composition-mixed", "display": "Gemischt zystisch-solide" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 1 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-composition-solid", "display": "Solide / fast vollständig solide" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 2 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-composition-indeterminate", "display": "Nicht beurteilbar (Verkalkung)" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 2 }] }
+                  ]
+                },
+                {
+                  "linkId": "nodule-echogenicity",
+                  "text": "Echogenität",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-echo-anechoic", "display": "Echofrei" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-echo-hyper-iso", "display": "Echoreich / echogleich" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 1 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-echo-hypo", "display": "Echoarm" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 2 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-echo-very-hypo", "display": "Sehr echoarm (echoärmer als Halsmuskulatur)" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 3 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-echo-indeterminate", "display": "Nicht beurteilbar" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 1 }] }
+                  ]
+                },
+                {
+                  "linkId": "nodule-shape",
+                  "text": "Form",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-shape-wider-than-tall", "display": "Breiter als hoch (wider-than-tall)" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-shape-taller-than-wide", "display": "Höher als breit (taller-than-wide)" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 3 }] }
+                  ]
+                },
+                {
+                  "linkId": "nodule-margin",
+                  "text": "Rand",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-margin-smooth", "display": "Glatt" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-margin-ill-defined", "display": "Unscharf" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-margin-irregular", "display": "Lobuliert / irregulär" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 2 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-margin-extrathyroidal", "display": "Extrathyreoidale Ausdehnung" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 3 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-margin-indeterminate", "display": "Nicht beurteilbar" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }] }
+                  ]
+                },
+                {
+                  "linkId": "nodule-echogenic-foci",
+                  "text": "Echogene Foci / Verkalkungen",
+                  "type": "choice",
+                  "repeats": true,
+                  "answerOption": [
+                    {
+                      "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-foci-none", "display": "Keine / große Kometenschweifartefakte" },
+                      "extension": [
+                        { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 0 }
+                      ]
+                    },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-foci-macrocalcification", "display": "Makroverkalkungen" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 1 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-foci-peripheral", "display": "Periphere (randständige) Verkalkungen" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 2 }] },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-foci-punctate", "display": "Punktförmige echogene Foci (Mikroverkalkungen)" }, "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/ordinalValue", "valueDecimal": 3 }] }
+                  ]
+                },
+                {
+                  "linkId": "nodule-halo",
+                  "text": "Halo",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-halo-none", "display": "Kein Halo" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-halo-thin-complete", "display": "Schmal, vollständig" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-halo-incomplete", "display": "Unvollständig / irregulär" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-halo-thick", "display": "Breit" } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-vascularity",
+                  "text": "Vaskularisation (Farbdoppler)",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-vasc-none", "display": "Avaskulär" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-vasc-perinodular", "display": "Überwiegend perinodulär" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-vasc-mixed", "display": "Peri- und intranodulär" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-vasc-intranodular", "display": "Überwiegend intranodulär" } }
+                  ]
+                },
+                { "linkId": "nodule-elastography", "text": "Elastographie durchgeführt", "type": "boolean" },
+                {
+                  "linkId": "nodule-elastography-method",
+                  "text": "Elastographie-Verfahren",
+                  "type": "choice",
+                  "enableWhen": [{ "question": "nodule-elastography", "operator": "=", "answerBoolean": true }],
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-strain", "display": "Strain-Elastographie" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-shear-wave", "display": "Scherwellen-Elastographie (SWE)" } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-elastography-strain-score",
+                  "text": "Strain-Score (1–5)",
+                  "type": "integer",
+                  "enableWhen": [{ "question": "nodule-elastography-method", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-strain" } }],
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 1 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 5 }
+                  ]
+                },
+                {
+                  "linkId": "nodule-elastography-stiffness",
+                  "text": "Steifigkeit (SWE, Mittelwert)",
+                  "type": "decimal",
+                  "enableWhen": [{ "question": "nodule-elastography-method", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-shear-wave" } }],
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "kPa", "display": "kPa" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 300 }
+                  ]
+                },
+                {
+                  "linkId": "nodule-elastography-result",
+                  "text": "Elastographie-Befund",
+                  "type": "choice",
+                  "enableWhen": [{ "question": "nodule-elastography", "operator": "=", "answerBoolean": true }],
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-soft", "display": "Weich" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-intermediate", "display": "Intermediär" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "elastography-hard", "display": "Hart" } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-acr-points",
+                  "text": "ACR TI-RADS Punkte",
+                  "type": "integer",
+                  "enableWhen": [{ "question": "tirads-system", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "40051000234103" } }],
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 0 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 17 }
+                  ],
+                  "item": [{ "linkId": "nodule-acr-points-help", "text": "Summe aus Zusammensetzung, Echogenität, Form, Rand und allen echogenen Foci.", "type": "display" }]
+                },
+                {
+                  "linkId": "nodule-acr-category",
+                  "text": "ACR TI-RADS",
+                  "type": "choice",
+                  "code": [{ "system": "http://snomed.info/sct", "code": "40161000234102", "display": "Thyroid Imaging Reporting and Data System score" }],
+                  "enableWhen": [{ "question": "tirads-system", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "40051000234103" } }],
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "acr-tirads-tr1", "display": "TR1 – benigne (0 Punkte)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "acr-tirads-tr2", "display": "TR2 – nicht suspekt (2 Punkte)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "acr-tirads-tr3", "display": "TR3 – gering suspekt (3 Punkte)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "acr-tirads-tr4", "display": "TR4 – mäßig suspekt (4–6 Punkte)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "acr-tirads-tr5", "display": "TR5 – hochsuspekt (≥ 7 Punkte)" } }
+                  ],
+                  "item": [{ "linkId": "nodule-acr-category-help", "text": "FNP ab TR3 ≥ 25 mm, TR4 ≥ 15 mm, TR5 ≥ 10 mm. Verlaufskontrolle ab TR3 ≥ 15 mm, TR4 ≥ 10 mm, TR5 ≥ 5 mm.", "type": "display" }]
+                },
+                {
+                  "linkId": "nodule-eu-tirads",
+                  "text": "EU-TIRADS",
+                  "type": "choice",
+                  "code": [{ "system": "http://snomed.info/sct", "code": "1367633006", "display": "European Thyroid Imaging and Reporting Data System score" }],
+                  "enableWhen": [{ "question": "tirads-system", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "1367632001" } }],
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "eu-tirads-2", "display": "EU-TIRADS 2 – benigne" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "eu-tirads-3", "display": "EU-TIRADS 3 – niedriges Risiko" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "eu-tirads-4", "display": "EU-TIRADS 4 – intermediäres Risiko" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "eu-tirads-5", "display": "EU-TIRADS 5 – hohes Risiko" } }
+                  ],
+                  "item": [{ "linkId": "nodule-eu-tirads-help", "text": "FNP bei EU-TIRADS 3 > 20 mm, EU-TIRADS 4 > 15 mm, EU-TIRADS 5 > 10 mm.", "type": "display" }]
+                },
+                {
+                  "linkId": "nodule-scintigraphy",
+                  "text": "Szintigraphie (falls bekannt)",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "scintigraphy-hot", "display": "Heiß (autonom)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "scintigraphy-warm", "display": "Warm" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "scintigraphy-indifferent", "display": "Indifferent" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "scintigraphy-cold", "display": "Kalt" } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-cytology",
+                  "text": "Zytologie (falls bekannt)",
+                  "type": "choice",
+                  "code": [{ "system": "http://snomed.info/sct", "code": "1388666002", "display": "Bethesda System for Reporting Thyroid Cytopathology category" }],
+                  "answerOption": [
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "1388669009", "display": "Bethesda thyroid cytopathology category I - nondiagnostic", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bethesda I – nicht diagnostisch" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "1388670005", "display": "Bethesda thyroid cytopathology category II - benign", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bethesda II – benigne" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "1388671009", "display": "Bethesda thyroid cytopathology category III - atypia of undetermined significance", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bethesda III – Atypie unklarer Signifikanz" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "1388672002", "display": "Bethesda thyroid cytopathology category IV - follicular neoplasm", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bethesda IV – follikuläre Neoplasie" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "1388673007", "display": "Bethesda thyroid cytopathology category V - suspicious for malignancy", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bethesda V – malignomverdächtig" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "1388674001", "display": "Bethesda thyroid cytopathology category VI - malignant", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bethesda VI – maligne" }] }] } } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-recommendation",
+                  "text": "Empfehlung für diesen Knoten",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-rec-none", "display": "Keine weitere Abklärung" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-rec-follow-up", "display": "Sonographische Verlaufskontrolle" } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "442865000", "display": "Fine needle aspiration biopsy of thyroid using ultrasound guidance", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Feinnadelpunktion (FNP), sonographisch gesteuert" }] }] } } },
+                    { "valueCoding": { "system": "http://snomed.info/sct", "code": "385443001", "display": "Radionuclide thyroid imaging", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Szintigraphie" }] }] } } }
+                  ]
+                },
+                {
+                  "linkId": "nodule-follow-up-interval",
+                  "text": "Kontrolle in",
+                  "type": "integer",
+                  "enableWhen": [{ "question": "nodule-recommendation", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "nodule-rec-follow-up" } }],
+                  "extension": [
+                    { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mo", "display": "Monaten" } },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 1 },
+                    { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 60 }
+                  ]
+                },
+                { "linkId": "nodule-notes", "text": "Bemerkung", "type": "string" }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "cysts",
+          "text": "Zysten",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "cysts-present",
+              "text": "Zysten nachweisbar",
+              "type": "boolean",
+              "code": [{ "system": "http://snomed.info/sct", "code": "72325004", "display": "Cyst of thyroid" }],
+              "item": [{ "linkId": "cysts-present-help", "text": "Nur rein zystische Befunde; Zysten mit soliden Anteilen als Knoten erfassen.", "type": "display" }]
+            },
+            {
+              "linkId": "cyst-count",
+              "text": "Anzahl",
+              "type": "choice",
+              "enableWhen": [{ "question": "cysts-present", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "cyst-count-single", "display": "Einzeln" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "cyst-count-multiple", "display": "Mehrere" } }
+              ]
+            },
+            {
+              "linkId": "cyst-location",
+              "text": "Lage",
+              "type": "choice",
+              "repeats": true,
+              "enableWhen": [{ "question": "cysts-present", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "29565003", "display": "Structure of right lobe of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Rechter Lappen" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "40867004", "display": "Structure of isthmus of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Isthmus" }] }] } } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "79163004", "display": "Structure of left lobe of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Linker Lappen" }] }] } } }
+              ]
+            },
+            {
+              "linkId": "cyst-max-diameter",
+              "text": "Größte Zyste, maximaler Durchmesser",
+              "type": "decimal",
+              "enableWhen": [{ "question": "cysts-present", "operator": "=", "answerBoolean": true }],
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 150 }
+              ]
+            },
+            {
+              "linkId": "cyst-type",
+              "text": "Art",
+              "type": "choice",
+              "repeats": true,
+              "enableWhen": [{ "question": "cysts-present", "operator": "=", "answerBoolean": true }],
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "cyst-simple", "display": "Einfach, echofrei" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "cyst-colloid", "display": "Kolloidzyste mit Kometenschweifartefakten" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "cyst-haemorrhagic", "display": "Eingeblutet / mit Sediment" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "cyst-septated", "display": "Septiert" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "neck",
+      "text": "Halsweichteile",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "lymph-nodes",
+          "text": "Halslymphknoten",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "lymph-nodes-finding",
+              "text": "Befund",
+              "type": "choice",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-normal", "display": "Unauffällig" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-reactive", "display": "Reaktiv / unspezifisch" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-indeterminate", "display": "Unklar" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-suspicious", "display": "Suspekt" } }
+              ]
+            },
+            {
+              "linkId": "lymph-node",
+              "text": "Lymphknoten",
+              "type": "group",
+              "repeats": true,
+              "enableWhen": [
+                { "question": "lymph-nodes-finding", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-reactive" } },
+                { "question": "lymph-nodes-finding", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-indeterminate" } },
+                { "question": "lymph-nodes-finding", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lymph-nodes-suspicious" } }
+              ],
+              "enableBehavior": "any",
+              "item": [
+                {
+                  "linkId": "lymph-node-side",
+                  "text": "Seite",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-right", "display": "Rechts" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-left", "display": "Links" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "side-midline", "display": "Zentral" } }
+                  ]
+                },
+                {
+                  "linkId": "lymph-node-level",
+                  "text": "Level",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-ia", "display": "IA" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-ib", "display": "IB" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-iia", "display": "IIA" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-iib", "display": "IIB" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-iii", "display": "III" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-iv", "display": "IV" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-va", "display": "VA" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-vb", "display": "VB" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-vi", "display": "VI (zentral)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "neck-level-vii", "display": "VII (oberes Mediastinum)" } }
+                  ]
+                },
+                {
+                  "linkId": "lymph-node-size",
+                  "text": "Größe",
+                  "type": "group",
+                  "item": [
+                    {
+                      "linkId": "lymph-node-short-axis",
+                      "text": "Kurzachse",
+                      "type": "decimal",
+                      "extension": [
+                        { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 100 }
+                      ]
+                    },
+                    {
+                      "linkId": "lymph-node-long-axis",
+                      "text": "Längsachse",
+                      "type": "decimal",
+                      "extension": [
+                        { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                        { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 150 }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "linkId": "lymph-node-features",
+                  "text": "Merkmale",
+                  "type": "choice",
+                  "repeats": true,
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-hilum-present", "display": "Echoreicher Hilus erhalten" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-hilum-absent", "display": "Hilus fehlt" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-round", "display": "Rundlich (Längs- / Kurzachse < 2)" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-microcalcifications", "display": "Mikroverkalkungen" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-cystic", "display": "Zystische Anteile" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-hyperechoic", "display": "Echoreiche, schilddrüsenähnliche Anteile" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-vasc-hilar", "display": "Hiläre Vaskularisation" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-vasc-peripheral", "display": "Periphere Vaskularisation" } }
+                  ]
+                },
+                {
+                  "linkId": "lymph-node-assessment",
+                  "text": "Bewertung",
+                  "type": "choice",
+                  "answerOption": [
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-assessment-reactive", "display": "Reaktiv" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-assessment-indeterminate", "display": "Unklar" } },
+                    { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "ln-assessment-suspicious", "display": "Suspekt" } }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "parathyroid",
+          "text": "Nebenschilddrüsen",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "parathyroid-finding",
+              "text": "Befund",
+              "type": "choice",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-not-visible", "display": "Nicht abgrenzbar (regelrecht)" } },
+                { "valueCoding": { "system": "http://snomed.info/sct", "code": "128474007", "display": "Parathyroid adenoma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Nebenschilddrüsenadenom" }] }] } } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-mass-unclear", "display": "Raumforderung, unklar" } }
+              ]
+            },
+            {
+              "linkId": "parathyroid-location",
+              "text": "Lage",
+              "type": "choice",
+              "repeats": true,
+              "enableWhen": [
+                { "question": "parathyroid-finding", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "128474007" } },
+                { "question": "parathyroid-finding", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-mass-unclear" } }
+              ],
+              "enableBehavior": "any",
+              "answerOption": [
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-right-upper", "display": "Rechts kranial" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-right-lower", "display": "Rechts kaudal" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-left-upper", "display": "Links kranial" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-left-lower", "display": "Links kaudal" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-ectopic", "display": "Ektop" } }
+              ]
+            },
+            {
+              "linkId": "parathyroid-max-diameter",
+              "text": "Maximaler Durchmesser",
+              "type": "decimal",
+              "enableWhen": [
+                { "question": "parathyroid-finding", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "128474007" } },
+                { "question": "parathyroid-finding", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "parathyroid-mass-unclear" } }
+              ],
+              "enableBehavior": "any",
+              "extension": [
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mm", "display": "mm" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 0 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 80 }
+              ]
+            }
+          ]
+        },
+        { "linkId": "other-neck-findings", "text": "Sonstige Befunde (z. B. Halsgefäße, Speicheldrüsen, mediane Halszyste)", "type": "text" }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung und Procedere",
+      "type": "group",
+      "item": [
+        { "linkId": "assessment-summary", "text": "Beurteilung", "type": "text" },
+        {
+          "linkId": "suspected-diagnoses",
+          "text": "(Verdachts-)Diagnosen",
+          "type": "open-choice",
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-us-normal", "display": "Normalbefund" },
+              "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
+            },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "237494009", "display": "Diffuse goiter", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Struma diffusa" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "237570007", "display": "Multinodular goiter", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Struma nodosa" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "237495005", "display": "Thyroid nodule", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schilddrüsenknoten" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "72325004", "display": "Cyst of thyroid", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schilddrüsenzyste" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "66392007", "display": "Substernal goiter", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Retrosternale Struma" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "21983002", "display": "Hashimoto thyroiditis", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hashimoto-Thyreoiditis" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "353295004", "display": "Graves' disease", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Morbus Basedow" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "428041004", "display": "Subacute granulomatous thyroiditis", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thyreoiditis de Quervain" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "190309006", "display": "Thyroid atrophy", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schilddrüsenatrophie" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "363478007", "display": "Malignant neoplasm of thyroid gland", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schilddrüsenkarzinom" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "314953008", "display": "Local recurrence of malignant neoplasm of thyroid", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Lokalrezidiv eines Schilddrüsenkarzinoms" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "94397007", "display": "Metastatic malignant neoplasm to lymph nodes of neck", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Zervikale Lymphknotenmetastasen" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "128474007", "display": "Parathyroid adenoma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Nebenschilddrüsenadenom" }] }] } } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-us-postop-no-recurrence", "display": "Z. n. Thyreoidektomie ohne Rezidivhinweis" } }
+          ]
+        },
+        {
+          "linkId": "recommendations",
+          "text": "Empfehlung / Procedere",
+          "type": "open-choice",
+          "repeats": true,
+          "answerOption": [
+            {
+              "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-none", "display": "Keine weitere Kontrolle erforderlich" },
+              "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
+            },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-us-follow-up", "display": "Sonographische Verlaufskontrolle" } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "442865000", "display": "Fine needle aspiration biopsy of thyroid using ultrasound guidance", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Feinnadelpunktion (FNP), sonographisch gesteuert" }] }] } } },
+            { "valueCoding": { "system": "http://snomed.info/sct", "code": "385443001", "display": "Radionuclide thyroid imaging", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Szintigraphie" }] }] } } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-lab-function", "display": "Laborkontrolle TSH, fT3, fT4" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-lab-antibodies", "display": "Antikörper (TPO-AK, TRAK)" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-lab-calcitonin", "display": "Calcitonin" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-cross-sectional", "display": "Schnittbildgebung Hals / Thorax (CT, MRT)" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-endocrinology", "display": "Vorstellung Endokrinologie / Nuklearmedizin" } },
+            { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-surgery", "display": "Vorstellung endokrine Chirurgie" } }
+          ]
+        },
+        {
+          "linkId": "follow-up-interval",
+          "text": "Kontrolle in",
+          "type": "integer",
+          "enableWhen": [{ "question": "recommendations", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "thyroid-rec-us-follow-up" } }],
+          "extension": [
+            { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "mo", "display": "Monaten" } },
+            { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 1 },
+            { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 60 }
+          ]
+        },
+        { "linkId": "assessment-notes", "text": "Notizen", "type": "text" }
+      ]
+    }
+  ]
+}
