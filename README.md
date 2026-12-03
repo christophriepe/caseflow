@@ -50,6 +50,7 @@ Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each c
 - [Roadmap](#roadmap)
 - [Open questions](#open-questions)
 - [Getting started](#getting-started)
+- [Disclaimer](#disclaimer)
 - [License](#license)
 
 ---
@@ -444,6 +445,10 @@ docker compose up -d --build
 ```
 
 Then open <http://localhost:8014/> (web app) and <http://localhost:8014/api/docs> (API).
+
+## Disclaimer
+
+**CaseFlow is not a medical device and not intended for clinical use.** It is a prototype from a course project. It has not been certified or approved as a medical device (e.g. under the EU MDR) and has not been clinically validated. Do not use it to document, diagnose or treat real patients. It is used with synthetic patients only (see [Hosting](#hosting)).
 
 ## License
 
