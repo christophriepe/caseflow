@@ -1,6 +1,6 @@
 # apps/backend
 
-The PulseNote backend: a **FastAPI** app in **Docker** that stores cases as FHIR R4 `QuestionnaireResponse`s, one JSON file per case.
+The CaseFlow backend: a **FastAPI** app in **Docker** that stores cases as FHIR R4 `QuestionnaireResponse`s, one JSON file per case.
 
 It also serves the web app ([`apps/web`](../web)) at `/`. The form preview [`packages/form-definitions/preview.html`](../../packages/form-definitions/preview.html) is not served; open it as a local file.
 
@@ -89,7 +89,7 @@ A stored case looks like this:
   "resourceType": "QuestionnaireResponse",
   "id": "3f2a9c1e-0b7d-4e1a-9a52-6c1d2e8f4b10",
   "meta": { "versionId": "2", "lastUpdated": "2026-11-23T14:35:12.408Z" },
-  "questionnaire": "https://pulsenote.example/Questionnaire/ed-surgery|0.1",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|0.1",
   "status": "in-progress",
   "authored": "2026-11-23T14:30:00Z",
   "item": [
@@ -110,8 +110,8 @@ Lists the stored cases, newest (`meta.lastUpdated`) first. Each entry contains t
 
 | Query parameter | Example | Effect |
 | --- | --- | --- |
-| `questionnaire` | `https://pulsenote.example/Questionnaire/ed-surgery` | Cases of this form, all versions |
-|                 | `https://pulsenote.example/Questionnaire/ed-surgery\|0.1` | Cases of exactly this form version |
+| `questionnaire` | `https://caseflow.example/Questionnaire/ed-surgery` | Cases of this form, all versions |
+|                 | `https://caseflow.example/Questionnaire/ed-surgery\|0.1` | Cases of exactly this form version |
 | `status`        | `in-progress`, `completed` | Cases with this `QuestionnaireResponse.status` |
 
 ```
@@ -153,7 +153,7 @@ Requirements for the body:
 
 - `resourceType` is `QuestionnaireResponse`.
 - `id` may be left out. If it is given, it must equal the id in the URL.
-- `questionnaire` names the exact form version as `<url>|<version>`, e.g. `https://pulsenote.example/Questionnaire/ed-surgery|0.1`. That version must be loaded by the server (see [Form versions](#form-versions)).
+- `questionnaire` names the exact form version as `<url>|<version>`, e.g. `https://caseflow.example/Questionnaire/ed-surgery|0.1`. That version must be loaded by the server (see [Form versions](#form-versions)).
 - `status` is one of `in-progress`, `completed`, `amended`, `entered-in-error`, `stopped`.
 - The answers pass the [validation](#validation).
 
@@ -259,11 +259,11 @@ Lists every loaded `Questionnaire`, **every version**, sorted by `url`, then ver
 
 | Query parameter | Example | Effect |
 | --- | --- | --- |
-| `url`     | `https://pulsenote.example/Questionnaire/ed-surgery` | Only this form |
+| `url`     | `https://caseflow.example/Questionnaire/ed-surgery` | Only this form |
 | `version` | `0.1` | Only this version |
 
 ```
-GET /api/questionnaires?url=https://pulsenote.example/Questionnaire/ed-surgery
+GET /api/questionnaires?url=https://caseflow.example/Questionnaire/ed-surgery
 
 200 OK
 {

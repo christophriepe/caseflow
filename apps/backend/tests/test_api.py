@@ -3,7 +3,7 @@ import copy
 import pytest
 
 CASE_ID = "3f2a9c1e-0b7d-4e1a-9a52-6c1d2e8f4b10"
-TEST_FORM = "https://pulsenote.example/Questionnaire/test-form|1.0"
+TEST_FORM = "https://caseflow.example/Questionnaire/test-form|1.0"
 
 
 def option(form, link_id, code):

@@ -25,7 +25,7 @@ export function renderLogin(root, onSignedIn) {
   clear(root, h('div', { class: 'login-page' },
     h('div', { class: 'login-card' },
       h('div', { class: 'login-top' },
-        h('div', { class: 'brand brand-lg' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'PulseNote'),
+        h('div', { class: 'brand brand-lg' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'CaseFlow'),
         langButton(rerender)),
       h('p', { class: 'muted' }, t('login.tagline')),
       form,

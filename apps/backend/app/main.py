@@ -27,7 +27,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="PulseNote API",
+    title="CaseFlow API",
     version="0.1.0",
     description="",
     docs_url="/api/docs",

@@ -246,7 +246,7 @@ const EXT = {
   min: "http://hl7.org/fhir/StructureDefinition/minValue",
   max: "http://hl7.org/fhir/StructureDefinition/maxValue",
 };
-const LOCAL = "https://pulsenote.example/CodeSystem/pulsenote-local";
+const LOCAL = "https://caseflow.example/CodeSystem/caseflow-local";
 const SYSTEMS = {
   "http://snomed.info/sct": "SNOMED",
   "http://loinc.org": "LOINC",
@@ -277,7 +277,7 @@ const translated = text => ({ extension: [{ url: TRANSLATION, extension: [{ url:
 
 // Synthetic example case (invented) for ed-surgery only: suspected appendicitis.
 // Answers inside a repeating group carry the entry number as "~0", "~1", ….
-const SAMPLE_FOR = "https://pulsenote.example/Questionnaire/ed-surgery";
+const SAMPLE_FOR = "https://caseflow.example/Questionnaire/ed-surgery";
 const SAMPLE = {
   "patient-id": "4711-0815", "patient-sex": ["female"], "patient-given-name": "Erika", "patient-family-name": "Musterfrau",
   "patient-birth-date": "1994-03-12", "body-height": "168", "body-weight": "62",

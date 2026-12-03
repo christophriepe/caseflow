@@ -12,8 +12,8 @@ import { DEMO_USERS } from '../auth/session.js';
 import { loadForm, formForCanonical } from '../features/case-form/forms.js';
 import { walkItems, displayAnswer, indexQuestionnaire, buildResponse, extValue, EXT, unitOf, answersFromResponse, plainCoding } from '../lib/questionnaire.js';
 
-const STATUS_SYSTEM = 'https://pulsenote.example/CodeSystem/case-status';
-const TRANSFER_EXT = 'https://pulsenote.example/StructureDefinition/his-transferred';
+const STATUS_SYSTEM = 'https://caseflow.example/CodeSystem/case-status';
+const TRANSFER_EXT = 'https://caseflow.example/StructureDefinition/his-transferred';
 
 export const mockNet = { offline: false, latencyMs: 350 };
 
@@ -152,7 +152,7 @@ async function extract(qr, format) {
       effectiveDateTime: qr.authored,
       ...(value != null ? { valueQuantity: { value, unit: unit?.display, system: unit?.system, code: unit?.code } } : {}) });
   }
-  // Export only the clinical content: PulseNote's own bookkeeping (workflow tag, version info,
+  // Export only the clinical content: CaseFlow's own bookkeeping (workflow tag, version info,
   // HIS-transfer marker) stays on the server and is not part of the exported resource.
   const { meta, extension, ...exportQr } = qr;
   const resources = format === 'qr' ? [exportQr] : [patient, encounter, ...obs, exportQr];

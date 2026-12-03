@@ -35,7 +35,7 @@
     }
   ],
   "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/artifact-versionAlgorithm", "valueCoding": { "system": "http://hl7.org/fhir/version-algorithm", "code": "semver", "display": "SemVer" } }],
-  "url": "https://pulsenote.example/Questionnaire/ed-surgery",
+  "url": "https://caseflow.example/Questionnaire/ed-surgery",
   "version": "0.2.0",
   "name": "EdSurgery",
   "title": "Notaufnahme – Chirurgie",
@@ -44,7 +44,7 @@
   "subjectType": ["Patient"],
   "date": "2026-11-26",
   "publisher": "PulseNote",
-  "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. Every field and its target in FHIR R4 and the IPS (2.0) is listed in docs/mapping/ed-surgery.csv; the backend extracts the resources from that table. SDC extraction extensions are set where SDC can express the mapping (vital signs, symptoms, exam findings, lab values, Patient). All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. Answers coded with pulsenote-local are placeholders.",
+  "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. Every field and its target in FHIR R4 and the IPS (2.0) is listed in docs/mapping/ed-surgery.csv; the backend extracts the resources from that table. SDC extraction extensions are set where SDC can express the mapping (vital signs, symptoms, exam findings, lab values, Patient). All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. Answers coded with caseflow-local are placeholders.",
   "item": [
     {
       "linkId": "patient",
@@ -839,12 +839,12 @@
                 }
               ],
               "answerOption": [
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "care-level-none", "display": "Kein Pflegegrad" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "care-level-1", "display": "Pflegegrad 1" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "care-level-2", "display": "Pflegegrad 2" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "care-level-3", "display": "Pflegegrad 3" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "care-level-4", "display": "Pflegegrad 4" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "care-level-5", "display": "Pflegegrad 5" } }
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-none", "display": "Kein Pflegegrad" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-1", "display": "Pflegegrad 1" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-2", "display": "Pflegegrad 2" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-3", "display": "Pflegegrad 3" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-4", "display": "Pflegegrad 4" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-5", "display": "Pflegegrad 5" } }
               ]
             },
             { "linkId": "legal-guardian", "text": "Betreuung", "type": "boolean" },
@@ -1055,9 +1055,9 @@
               "text": "Allgemeinzustand",
               "type": "choice",
               "answerOption": [
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "general-condition-good", "display": "Gut" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "general-condition-reduced", "display": "Reduziert" } },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "general-condition-severely-reduced", "display": "Schwer reduziert" } }
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-good", "display": "Gut" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-reduced", "display": "Reduziert" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-severely-reduced", "display": "Schwer reduziert" } }
               ]
             },
             {
@@ -1275,7 +1275,7 @@
                     }
                   }
                 },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "dre-douglas-pain", "display": "Douglasschmerz" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "dre-douglas-pain", "display": "Douglasschmerz" } },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
@@ -1394,10 +1394,10 @@
               "enableWhen": [{ "question": "lab-performed", "operator": "=", "answerBoolean": true }],
               "answerOption": [
                 {
-                  "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "lab-normal", "display": "Unauffällig" },
+                  "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-normal", "display": "Unauffällig" },
                   "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
                 },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "lab-inflammation-raised", "display": "Infektparameter erhöht" } },
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised", "display": "Infektparameter erhöht" } },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
@@ -1453,14 +1453,14 @@
                     }
                   }
                 },
-                { "valueCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "lab-lactate-raised", "display": "Laktat erhöht" } }
+                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-lactate-raised", "display": "Laktat erhöht" } }
               ]
             },
             {
               "linkId": "lab-crp",
               "text": "CRP",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "lab-inflammation-raised" } }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised" } }],
               "code": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }],
               "extension": [
                 {
@@ -1481,7 +1481,7 @@
               "linkId": "lab-leukocytes",
               "text": "Leukozyten",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "lab-inflammation-raised" } }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised" } }],
               "code": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }],
               "extension": [
                 {
@@ -1639,7 +1639,7 @@
               "linkId": "lab-lactate",
               "text": "Laktat",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://pulsenote.example/CodeSystem/pulsenote-local", "code": "lab-lactate-raised" } }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-lactate-raised" } }],
               "code": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactat [Mol/Volumen] in Blut" }],
               "extension": [
                 {

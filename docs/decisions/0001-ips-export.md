@@ -5,7 +5,7 @@
 
 ## Context
 
-PulseNote can export a case as an IPS document (`GET /api/cases/{id}/export`, see the [backend README](../../apps/backend/README.md#get-apicasesidexport)). Several things depend on which IPS version we target:
+CaseFlow can export a case as an IPS document (`GET /api/cases/{id}/export`, see the [backend README](../../apps/backend/README.md#get-apicasesidexport)). Several things depend on which IPS version we target:
 
 - the profiles the extracted resources declare in `meta.profile` and are validated against
 - the ValueSets bound to `AllergyIntolerance.code`, `Condition.code`, `MedicationStatement.medication[x]` and `Procedure.code`
@@ -13,7 +13,7 @@ PulseNote can export a case as an IPS document (`GET /api/cases/{id}/export`, se
 
 ## Decision 1: IPS version
 
-PulseNote targets **IPS v2.0.1 (STU 2), based on FHIR R4**.
+CaseFlow targets **IPS v2.0.1 (STU 2), based on FHIR R4**.
 
 ### Consequences
 
@@ -73,12 +73,12 @@ Based on the Composition profile (`Composition-uv-ips` 2.0.1) and the artifact l
   - [ ] Social history (`29762-2`): care level, nursing home, as plain `Observation`s
   - [ ] Results (`30954-2`): only with real LOINC lab values, not the current summary checkboxes
   - [ ] Alerts (`104605-1`): "CAVE Blutverdünner" (anticoagulants) as `Flag – Alert (IPS)`?
-- [ ] **Record the excluded artifacts and why:** pregnancy, immunization, devices, radiology/imaging, specimen and pathology, tobacco/alcohol, EDQM, `$summary` operation and CapabilityStatement (PulseNote is an IPS *Creator*, not an IPS Server).
+- [ ] **Record the excluded artifacts and why:** pregnancy, immunization, devices, radiology/imaging, specimen and pathology, tobacco/alcohol, EDQM, `$summary` operation and CapabilityStatement (CaseFlow is an IPS *Creator*, not an IPS Server).
 
 ### Composition header (area 2, with area 3)
 
 - [ ] `status`, `type` (LOINC `60591-5`), `subject` (Patient IPS), `date`, `title` (the IPS example uses `final` and "International Patient Summary")
-- [ ] `author` (1..*): no login yet, so decide on a fallback (`Device` "PulseNote" or `Organization`). The IPS example uses an `Organization` as author, so the hospital / ED as `Organization` is an accepted option.
+- [ ] `author` (1..*): no login yet, so decide on a fallback (`Device` "CaseFlow" or `Organization`). The IPS example uses an `Organization` as author, so the hospital / ED as `Organization` is an accepted option.
 - [ ] `identifier`: new UUID per export
 - [ ] `event:careProvisioningEvent` (`PCPR`) with the ED visit as `period`? (used the same way in the IPS example)
 - [ ] **`section.text` is required in every section:** decide how the readable narrative is generated (reuse the free-text report?). The published IPS example JSON shows only `"status": "generated"` without a `div`; our output still needs the HTML `div`, which FHIR requires.

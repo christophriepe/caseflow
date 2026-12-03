@@ -1,4 +1,4 @@
-<!-- Logo: CaseFlow wordmark for now. The final project name (PulseNote or CaseFlow) is not decided yet. -->
+<!-- Logo: CaseFlow wordmark, light and dark variants in docs/brand/. -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/caseflow-wordmark-dark.svg">
@@ -17,13 +17,13 @@
   <a href="https://caseflow.christophriepe.com"><img src="https://img.shields.io/badge/demo-live-16A34A" alt="Live demo"></a>
 </p>
 
-PulseNote lets ED physicians record history and physical examination at the bedside on their phone. Data is stored temporarily in a central repository. On a desktop PC, the same web app offers a dashboard where cases can be reviewed, edited and transferred into the hospital information system (HIS), either as **HL7 FHIR R4 resources** with standard terminologies or as a **free-text report**.
+CaseFlow lets ED physicians record history and physical examination at the bedside on their phone. Data is stored temporarily in a central repository. On a desktop PC, the same web app offers a dashboard where cases can be reviewed, edited and transferred into the hospital information system (HIS), either as **HL7 FHIR R4 resources** with standard terminologies or as a **free-text report**.
 
-Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each case's answers become standard FHIR resources, aligned with the **International Patient Summary (IPS)**. From these, PulseNote can generate an IPS document for further treatment. In German hospitals, the path into the HIS would be **ISiK**.
+Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each case's answers become standard FHIR resources, aligned with the **International Patient Summary (IPS)**. From these, CaseFlow can generate an IPS document for further treatment. In German hospitals, the path into the HIS would be **ISiK**.
 
-**The HIS remains the patient record.** PulseNote is an input tool: it holds a case only until it has been transferred to the HIS.
+**The HIS remains the patient record.** CaseFlow is an input tool: it holds a case only until it has been transferred to the HIS.
 
-> **Status:** Early planning. A local-only prototype (formerly *CaseFlow*) is live at [caseflow.christophriepe.com](https://caseflow.christophriepe.com). It stores all data in the browser and has no backend yet.
+> **Status:** Early planning. A local-only prototype is live at [caseflow.christophriepe.com](https://caseflow.christophriepe.com). It stores all data in the browser and has no backend yet.
 
 > **This repository** is the shared monorepo for the whole project: frontend (`apps/web`), backend (`apps/backend`) and shared packages (`packages/`). See [Repository structure](#repository-structure).
 
@@ -56,21 +56,21 @@ Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each c
 
 ## Workflow
 
-1. **At the bedside:** The physician signs in to PulseNote on their phone, opens a new case and picks the template that fits the patient (e.g. internal medicine, surgery, respiratory).
+1. **At the bedside:** The physician signs in to CaseFlow on their phone, opens a new case and picks the template that fits the patient (e.g. internal medicine, surgery, respiratory).
 2. **Documentation:** They work through the three form steps: patient → history → examination. Every input is saved locally on the phone right away, so nothing is lost if the app is closed or the connection drops.
-3. **Store:** When the case is complete, the phone's web app creates it on the central PulseNote backend. Without a connection, it stays on the phone as an unsent draft until it can be sent. Later edits on the phone update the case on the backend _(optional)_.
+3. **Store:** When the case is complete, the phone's web app creates it on the central CaseFlow backend. Without a connection, it stays on the phone as an unsent draft until it can be sent. Later edits on the phone update the case on the backend _(optional)_.
 4. **Review on the desktop (any time):** The physician signs in to the same web app on a desktop PC with the same credentials.
    - **Load & view:** open and review cases from the backend.
    - **Update:** complete or correct a case on the backend _(optional)_.
    - **Free text:** the desktop web app requests a free-text report for a case from the backend and copies it straight into the HIS.
    - **Patient document:** either web app can request the case as a patient document from the backend's export endpoint: FHIR R4 resources coded with SNOMED CT, LOINC and UCUM (plus ICD-10-GM for diagnoses), or an IPS document. In the future this file could be imported into the HIS, where the HIS only supports file import.
    - **Direct access:** the backend offers the same export endpoints to other systems, so an HIS could also fetch the data directly, without the web app.
-5. **Hand-over to the HIS:** Once the case is in the HIS, the HIS entry is the official record. PulseNote deletes the case after a defined retention period.
+5. **Hand-over to the HIS:** Once the case is in the HIS, the HIS entry is the official record. CaseFlow deletes the case after a defined retention period.
 6. **Analytics (planned):** statistics across cases, by accessing the backend directly, based on pseudonymized or aggregated data.
 
 ```mermaid
 flowchart LR
-    subgraph PN [PulseNote]
+    subgraph CF [CaseFlow]
         direction LR
         P[Web app on the phone]
         B[Backend<br/>case store, provide api endpoints]
@@ -92,7 +92,7 @@ flowchart LR
 
 ## Features
 
-PulseNote is **one web app with one login**, built as a Progressive Web App (PWA) that can be installed on the phone's home screen and works offline. It has two views:
+CaseFlow is **one web app with one login**, built as a Progressive Web App (PWA) that can be installed on the phone's home screen and works offline. It has two views:
 
 - the **case form**, optimized for phones
 - the **dashboard**, optimized for desktop monitors
@@ -196,7 +196,7 @@ Most problems happen where two areas meet, so these interfaces are agreed on tog
 
 ## Architecture
 
-PulseNote is a **prototype**. The stack is kept deliberately simple:
+CaseFlow is a **prototype**. The stack is kept deliberately simple:
 
 | Layer    | Technology                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -246,7 +246,7 @@ Draft. FastAPI generates the full OpenAPI spec at `/api/docs`. Details (validati
 The project is a single repository (monorepo). Everything that runs and is deployed lives in `apps/`. Data and libraries shared by several apps live in `packages/`.
 
 ```
-pulsenote/
+caseflow/
 ├── apps/
 │   ├── web/                    # web app in HTML, CSS, JS: case form + dashboard (area 4)
 │   └── backend/                # FastAPI backend in Docker, incl. docker-compose.yml (area 2)
@@ -267,7 +267,7 @@ Case data is not part of the repository. The backend writes it as JSON files to 
 
 > New to FHIR or the IPS? Start with the [FHIR & IPS guide](docs/fhir-ips-guide.md): the concepts, the field-by-field [mapping table](docs/fhir-ips-guide.md#7-the-mapping-table) and [where to look up codes](docs/fhir-ips-guide.md#where-to-look-things-up). This section is the summary. The mapping table is the detailed, binding version.
 
-PulseNote uses FHIR R4 on two layers: **capture** with `Questionnaire` / `QuestionnaireResponse` (see [guide, section 3](docs/fhir-ips-guide.md#3-forms-questionnaire-and-questionnaireresponse)), and **clinical data** with standard resources (see [guide, section 4](docs/fhir-ips-guide.md#4-clinical-resources)). The output targets (IPS, ISiK, KBV, free text) are described in [`packages/form-definitions`](packages/form-definitions/README.md).
+CaseFlow uses FHIR R4 on two layers: **capture** with `Questionnaire` / `QuestionnaireResponse` (see [guide, section 3](docs/fhir-ips-guide.md#3-forms-questionnaire-and-questionnaireresponse)), and **clinical data** with standard resources (see [guide, section 4](docs/fhir-ips-guide.md#4-clinical-resources)). The output targets (IPS, ISiK, KBV, free text) are described in [`packages/form-definitions`](packages/form-definitions/README.md).
 
 ```
 Questionnaire                 form definition as data, one per template
@@ -285,7 +285,7 @@ IPS document · ISiK (HIS in German hospitals) · free-text report
 
 - **ED documentation** lives in the extracted resources: an `Encounter` for the ED visit (class `EMER`), plus `Observation`s for vital signs, symptoms and examination findings. This covers everything the form records, including the physical examination.
 - **IPS alignment:** Wherever an IPS profile exists (`Patient`, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `Procedure`, results), the extracted resources follow it (see [guide, section 5](docs/fhir-ips-guide.md#5-profiles-and-the-ips-profiles)).
-- **IPS document:** For further treatment, e.g. at transfer or discharge, PulseNote can generate an IPS document from the same resources.
+- **IPS document:** For further treatment, e.g. at transfer or discharge, CaseFlow can generate an IPS document from the same resources.
 - **ISiK:** The German FHIR interface specifications for hospital information systems, published by gematik. A real import into a German HIS would most likely go through ISiK. This is an outlook beyond the course project.
 
 ### IPS document
@@ -376,11 +376,11 @@ A real deployment would run **on-premise in the hospital intranet**, so patient 
 
 ## Data protection & security
 
-PulseNote processes health data, a special category under Art. 9 GDPR. The legal basis is treatment by the treating physicians (Art. 9(2)(h) GDPR together with state hospital law).
+CaseFlow processes health data, a special category under Art. 9 GDPR. The legal basis is treatment by the treating physicians (Art. 9(2)(h) GDPR together with state hospital law).
 
 **Principles:**
 
-- **The HIS remains the patient record.** PulseNote is a temporary store. A case is deleted after a defined retention period once it has been transferred to the HIS.
+- **The HIS remains the patient record.** CaseFlow is a temporary store. A case is deleted after a defined retention period once it has been transferred to the HIS.
 - **In production: on-premise operation** by the hospital IT (see [Hosting](#hosting)). The prototype runs locally or on a private server with synthetic data only.
 - **Only unsent drafts on the device, temporarily** (see [Offline use & local drafts](#offline-use--local-drafts)):
   - A draft is deleted from the phone as soon as the server confirms receipt.
@@ -425,7 +425,7 @@ PulseNote processes health data, a special category under Art. 9 GDPR. The legal
 
 - **Authentication:** How do we connect to the hospital accounts (Active Directory / LDAP, or OIDC, e.g. via Keycloak)?
 - **Patient identification:** How are cases linked to the HIS (case number, patient ID, barcode scan)?
-- **Retention period:** How long does a case stay in PulseNote after it has been transferred to the HIS?
+- **Retention period:** How long does a case stay in CaseFlow after it has been transferred to the HIS?
 - **Draft expiry:** Do unsent drafts expire after 12 or 24 hours?
 - **Sign-off & history:** Saved cases can be edited on the PC. Is there a final sign-off after which a case is locked, and do we need a version history of edits?
 - **Language:** German only, or multilingual forms?
