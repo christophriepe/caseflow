@@ -1,6 +1,6 @@
 # FHIR & IPS guide
 
-The FHIR and IPS concepts PulseNote is built on, explained from the ground up and how they connect. Read it top to bottom: each section builds on the previous one.
+The FHIR and IPS concepts CaseFlow is built on, explained from the ground up and how they connect. Read it top to bottom: each section builds on the previous one.
 
 For the project itself, see the [root README](../README.md). Its [FHIR data model](../README.md#fhir-data-model) section summarizes what this guide explains; the [mapping table](#7-the-mapping-table) here is the detailed version.
 
@@ -194,7 +194,7 @@ Required sections must be present even when there is nothing to report. The IPS 
 
 A real IPS document also needs `identifier`, `timestamp`, `Composition.author`, `Composition.title` and `fullUrl` references.
 
-### What PulseNote returns
+### What CaseFlow returns
 
 In the draft API (see [API](../README.md#api)):
 

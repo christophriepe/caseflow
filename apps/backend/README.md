@@ -1,6 +1,6 @@
 # apps/backend
 
-The PulseNote backend: a **FastAPI** app in **Docker** that stores cases as FHIR R4 `QuestionnaireResponse`s, one JSON file per case.
+The CaseFlow backend: a **FastAPI** app in **Docker** that stores cases as FHIR R4 `QuestionnaireResponse`s, one JSON file per case.
 
 It also serves the web app ([`apps/web`](../web)) at `/`. The form preview [`packages/form-definitions/preview.html`](../../packages/form-definitions/preview.html) is not served; open it as a local file.
 

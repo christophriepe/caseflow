@@ -1,6 +1,6 @@
 # apps/web
 
-The PulseNote web app in **plain HTML, CSS and JavaScript** (ES modules, no framework, no build step): one app with one login and two views.
+The CaseFlow web app in **plain HTML, CSS and JavaScript** (ES modules, no framework, no build step): one app with one login and two views.
 
 > **Status: rough draft.** The backend is mocked in the browser (`src/api/mock-server.js`) so the UI can be built and demoed before `apps/api` exists. Synthetic patients only.
 

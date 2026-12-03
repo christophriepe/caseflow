@@ -152,7 +152,7 @@ async function extract(qr, format) {
       effectiveDateTime: qr.authored,
       ...(value != null ? { valueQuantity: { value, unit: unit?.display, system: unit?.system, code: unit?.code } } : {}) });
   }
-  // Export only the clinical content: PulseNote's own bookkeeping (workflow tag, version info,
+  // Export only the clinical content: CaseFlow's own bookkeeping (workflow tag, version info,
   // HIS-transfer marker) stays on the server and is not part of the exported resource.
   const { meta, extension, ...exportQr } = qr;
   const resources = format === 'qr' ? [exportQr] : [patient, encounter, ...obs, exportQr];

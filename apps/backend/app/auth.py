@@ -23,9 +23,9 @@ CHALLENGE = {"WWW-Authenticate": 'Basic realm="PulseNote", charset="UTF-8"'}
 
 # Shown by the browser only if the login prompt is cancelled (or the login keeps failing).
 LOGIN_PAGE = """<!doctype html><html lang="de"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>PulseNote</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>CaseFlow</title>
 <body style="font-family:system-ui,sans-serif;max-width:32rem;margin:4rem auto;padding:0 1rem">
-<h1>PulseNote</h1><p>Anmeldung erforderlich. Seite neu laden, um sich anzumelden.</p>
+<h1>CaseFlow</h1><p>Anmeldung erforderlich. Seite neu laden, um sich anzumelden.</p>
 <p lang="en">Login required. Reload the page to sign in.</p></body></html>"""
 
 # Successful logins, as SHA-256(user, password, stored hash), so a page load

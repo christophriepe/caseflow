@@ -69,8 +69,8 @@ function header(hash) {
   const expired = !session.isValid();
   const onDash = hash === '#dashboard';
   return h('header', { class: 'app-header' },
-    h('div', { class: 'brand' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'PulseNote'),
-    h('nav', { class: 'main-nav', 'aria-label': 'PulseNote' },
+    h('div', { class: 'brand' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }), 'CaseFlow'),
+    h('nav', { class: 'main-nav', 'aria-label': 'CaseFlow' },
       h('a', { href: '#shift', 'aria-current': !onDash ? 'page' : null }, t('nav.shift')),
       h('a', { href: '#dashboard', 'aria-current': onDash ? 'page' : null }, t('nav.dashboard'))),
     h('div', { class: 'header-right' },

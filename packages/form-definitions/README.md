@@ -76,7 +76,7 @@ Below the `Encounter`, vital signs, allergies and medication are modelled the sa
 
 An HL7 FHIR implementation guide (also ISO 27269) for a short, international summary of a person's key health data: problems, allergies and medication (required), plus results, procedures, vital signs and more. It is meant for further treatment, e.g. after transfer, at discharge or abroad.
 
-The IPS is a *summary of the person*, not documentation of one visit, so ED-specific content such as the physical examination has no place in it. PulseNote therefore:
+The IPS is a *summary of the person*, not documentation of one visit, so ED-specific content such as the physical examination has no place in it. CaseFlow therefore:
 
 - builds its extracted resources on the IPS profiles wherever they fit (`Condition`, `AllergyIntolerance`, `MedicationStatement`, …), so they are **IPS-aligned**
 - can generate an IPS document from them for further treatment
