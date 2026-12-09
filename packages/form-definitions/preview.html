@@ -112,6 +112,8 @@ h1 { margin: 2px 0 4px; font-size: 26px; line-height: 1.2; font-weight: 700; tex
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field.inline { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
 .field.inline .meta { flex-basis: 100%; order: 3; }
+/* Nested questions and help texts of a yes/no question go below the toggle, not beside it */
+.field.inline > :is(.field, .row2, .subgroup, .help) { flex-basis: 100%; order: 4; }
 .field.cond { border-left: 2px solid var(--accent-soft); padding-left: 10px; }
 .lbl { font-size: 14px; font-weight: 500; }
 .req { color: var(--warn); margin-left: 3px; }

@@ -87,13 +87,6 @@
       "resourceType": "Patient",
       "id": "tpl-patient",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips"] },
-      "identifier": [
-        {
-          "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "item.where(linkId = 'patient-id').answer.value" }],
-          "system": "https://caseflow.example/sid/patient-id",
-          "_value": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }
-        }
-      ],
       "name": [
         {
           "_family": {
@@ -122,19 +115,7 @@
         ]
       },
       "_birthDate": {
-        "extension": [
-          { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'patient-birth-date').answer.value" },
-          {
-            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
-            "extension": [
-              {
-                "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
-                "valueString": "item.where(linkId = 'patient-birth-date-unknown').answer.value.where($this = true)"
-              }
-            ],
-            "valueCode": "unknown"
-          }
-        ]
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'patient-birth-date').answer.value" }]
       },
       "generalPractitioner": [
         {
@@ -1224,7 +1205,7 @@
     }
   ],
   "url": "https://caseflow.example/Questionnaire/ed-surgery",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "name": "EdSurgery",
   "title": "Notaufnahme – Chirurgie",
   "status": "draft",
@@ -1245,7 +1226,7 @@
         }
       ],
       "item": [
-        { "linkId": "patient-id", "text": "Patientennummer (KIS)", "type": "string", "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.identifier.value" },
+        { "linkId": "case-id", "text": "Fallnummer (KIS)", "type": "string", "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value" },
         {
           "linkId": "patient-sex",
           "text": "Geschlecht",
@@ -1299,58 +1280,18 @@
           "text": "Nachname",
           "type": "string",
           "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.name.family",
-          "required": true,
-          "item": [{ "linkId": "patient-family-name-help", "text": "„Unbekannt“ eintragen, wenn der Name nicht zu ermitteln ist.", "type": "display" }]
+          "required": true
         },
-        { "linkId": "patient-birth-date-unknown", "text": "Geburtsdatum unbekannt", "type": "boolean" },
         {
           "linkId": "patient-birth-date",
           "text": "Geburtsdatum",
           "type": "date",
           "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.birthDate",
-          "required": true,
-          "enableWhen": [{ "question": "patient-birth-date-unknown", "operator": "!=", "answerBoolean": true }]
-        },
-        {
-          "linkId": "clinical-data",
-          "text": "Klinische Daten",
-          "type": "group",
-          "item": [
-            {
-              "linkId": "body-height",
-              "text": "Größe",
-              "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Körpergröße" }],
-              "extension": [
-                {
-                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
-                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-body-height" } }]
-                },
-                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
-                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 30 },
-                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 250 }
-              ]
-            },
-            {
-              "linkId": "body-weight",
-              "text": "Gewicht",
-              "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Körpergewicht" }],
-              "extension": [
-                {
-                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
-                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-body-weight" } }]
-                },
-                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "kg", "display": "kg" } },
-                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 1 },
-                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 400 }
-              ]
-            }
-          ]
+          "required": true
         },
         {
           "linkId": "location",
-          "text": "Fall und Aufenthaltsort",
+          "text": "Aufenthaltsort",
           "type": "group",
           "extension": [
             {
@@ -1359,7 +1300,6 @@
             }
           ],
           "item": [
-            { "linkId": "case-id", "text": "Fallnummer", "type": "string", "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value" },
             { "linkId": "location-room", "text": "Zimmer / Ort", "type": "string" },
             { "linkId": "location-stretcher", "text": "Tragennummer", "type": "string" }
           ]
@@ -2217,6 +2157,43 @@
       "text": "Untersuchung",
       "type": "group",
       "item": [
+        {
+          "linkId": "clinical-data",
+          "text": "Körpermesswerte",
+          "type": "group",
+          "item": [
+            {
+              "linkId": "body-height",
+              "text": "Größe",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Körpergröße" }],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-body-height" } }]
+                },
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "cm", "display": "cm" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 30 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 250 }
+              ]
+            },
+            {
+              "linkId": "body-weight",
+              "text": "Gewicht",
+              "type": "decimal",
+              "code": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Körpergewicht" }],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-body-weight" } }]
+                },
+                { "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit", "valueCoding": { "system": "http://unitsofmeasure.org", "code": "kg", "display": "kg" } },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 1 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 400 }
+              ]
+            }
+          ]
+        },
         {
           "linkId": "vital-signs",
           "text": "Vitalparameter",
