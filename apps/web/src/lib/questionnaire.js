@@ -12,6 +12,7 @@ export const EXT = {
   sliderStep: SD + 'questionnaire-sliderStepValue',
   optionExclusive: SD + 'questionnaire-optionExclusive',
   observationExtract: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract',
+  templateExtract: 'http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract',
 };
 
 export function extValue(item, url) {
@@ -19,6 +20,15 @@ export function extValue(item, url) {
   if (!e) return undefined;
   const k = Object.keys(e).find((x) => x.startsWith('value'));
   return e[k];
+}
+
+// The contained resource templates an item is extracted with (SDC template-based extraction).
+export function extractTemplates(q, item) {
+  return (item.extension || [])
+    .filter((e) => e.url === EXT.templateExtract)
+    .map((e) => (e.extension || []).find((s) => s.url === 'template')?.valueReference?.reference)
+    .map((ref) => (q.contained || []).find((r) => `#${r.id}` === ref))
+    .filter(Boolean);
 }
 
 // ---------- translations ----------
