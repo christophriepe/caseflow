@@ -47,7 +47,7 @@ def hash_password(password: str) -> str:
 def check_format(stored: str) -> None:
     """Raise ValueError if ``stored`` is not a hash made by hash_password().
 
-    Used at startup, so a plain password pasted into PULSENOTE_PASSWORD_HASH
+    Used at startup, so a plain password pasted into CASEFLOW_PASSWORD_HASH
     stops the server instead of locking everyone out.
     """
     parts = stored.split(":")
@@ -75,10 +75,10 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 if __name__ == "__main__":
-    # python3 -m app.passwords: prints the PULSENOTE_PASSWORD_HASH=... line for .env
+    # python3 -m app.passwords: prints the CASEFLOW_PASSWORD_HASH=... line for .env
     first = getpass.getpass("New password: ")
     if first != getpass.getpass("Repeat: "):
         raise SystemExit("Passwords do not match")
     if len(first) < MIN_LENGTH:
         raise SystemExit(f"Use at least {MIN_LENGTH} characters")
-    print(f"PULSENOTE_PASSWORD_HASH={hash_password(first)}")
+    print(f"CASEFLOW_PASSWORD_HASH={hash_password(first)}")

@@ -17,7 +17,6 @@
 
 # Area 2: Backend & FHIR / IPS modelling
 /apps/backend/                @TODO-area2-backend
-/packages/fhir-mapping/       @TODO-area2-backend
 
 # Area 3: Terminologies
 /packages/terminology/        @TODO-area3-terminology

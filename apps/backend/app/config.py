@@ -22,5 +22,5 @@ CASES_DIR = DATA_DIR / "cases"
 # Login (HTTP Basic, one user for now; see auth.py). The password is stored only
 # as an scrypt hash: create it with `python3 -m app.passwords`. Both unset = auth
 # off, for local development only. docker-compose.yml requires both.
-AUTH_USER = os.environ.get("PULSENOTE_USER", "")
-AUTH_PASSWORD_HASH = os.environ.get("PULSENOTE_PASSWORD_HASH", "")
+AUTH_USER = os.environ.get("CASEFLOW_USER", "")
+AUTH_PASSWORD_HASH = os.environ.get("CASEFLOW_PASSWORD_HASH", "")

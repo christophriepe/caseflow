@@ -1,7 +1,7 @@
 [project]
-name = "pulsenote-backend"
+name = "caseflow-backend"
 version = "0.1.0"
-description = "PulseNote backend: case store for FHIR QuestionnaireResponses (FastAPI)"
+description = "CaseFlow backend: case store for FHIR QuestionnaireResponses (FastAPI)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.0",

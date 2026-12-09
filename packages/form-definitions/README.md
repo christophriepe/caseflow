@@ -139,7 +139,7 @@ packages/form-definitions/
 └── README.md
 ```
 
-Answer lists that are shared across forms (ValueSets, CodeSystems) live in `packages/terminology`, and the extraction logic lives in `packages/fhir-mapping`.
+Answer lists that are shared across forms (ValueSets, CodeSystems) live in `packages/terminology`, and the extraction logic lives in the backend (`apps/backend/app/fhir_mapping`).
 
 ## Preview
 

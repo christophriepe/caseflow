@@ -32,7 +32,7 @@ SDC 4.0.0 (STU 4, FHIR R4) defines four extraction mechanisms:
 
 ## Consequences
 
-- **The backend needs a generic extractor** (`packages/fhir-mapping`) for the subset used here:
+- **The backend needs a generic extractor** (`apps/backend/app/fhir_mapping`) for the subset used here:
   - `extractAllocateId`
   - `templateExtract` on the root and on items
   - `templateExtractContext` and `templateExtractValue` on elements, on `_primitive` siblings and, as described above, on a template's root

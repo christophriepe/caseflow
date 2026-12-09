@@ -14,7 +14,7 @@
   <a href="https://hl7.org/fhir/R4/"><img src="https://img.shields.io/badge/FHIR-R4-2563EB" alt="FHIR R4"></a>
   <a href="https://hl7.org/fhir/uv/ips/"><img src="https://img.shields.io/badge/IPS-aligned-2563EB" alt="IPS aligned"></a>
   <img src="https://img.shields.io/badge/status-prototype-64748B" alt="Status: prototype">
-  <a href="https://caseflow.christophriepe.com"><img src="https://img.shields.io/badge/demo-live-16A34A" alt="Live demo"></a>
+  <a href="https://caseflow.mijas.space"><img src="https://img.shields.io/badge/demo-live-16A34A" alt="Live demo"></a>
 </p>
 
 CaseFlow lets ED physicians record history and physical examination at the bedside on their phone. Data is stored temporarily in a central repository. On a desktop PC, the same web app offers a dashboard where cases can be reviewed, edited and transferred into the hospital information system (HIS), either as **HL7 FHIR R4 resources** with standard terminologies or as a **free-text report**.
@@ -23,7 +23,7 @@ Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each c
 
 **The HIS remains the patient record.** CaseFlow is an input tool: it holds a case only until it has been transferred to the HIS.
 
-> **Status:** Early planning. A local-only prototype is live at [caseflow.christophriepe.com](https://caseflow.christophriepe.com). It stores all data in the browser and has no backend yet.
+> **Status:** Prototype in development. A demo is live at [caseflow.mijas.space](https://caseflow.mijas.space) (synthetic patients only). The backend (case store, validation, login) is running; extraction to FHIR resources, the IPS document and the free-text report are not implemented yet.
 
 > **This repository** is the shared monorepo for the whole project: frontend (`apps/web`), backend (`apps/backend`) and shared packages (`packages/`). See [Repository structure](#repository-structure).
 
@@ -165,7 +165,7 @@ The team has four people. The four areas follow the course's team assessment cri
 | # | Area                                     | Assessment criterion    | Owner       | Responsibilities                                                                                                                                                                         |
 | - | ---------------------------------------- | ----------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1 | **Medical domain & use case**      | Use case and user focus | Christoph   | Clinical problem and user needs, clinical content of the forms (fields, answer options, templates), free-text report content and wording, test cases and sample patients, dashboard KPIs |
-| 2 | **Backend & FHIR / IPS modelling** | FHIR / IPS modelling    | Jeremias??? | API, data model and storage, extraction from `QuestionnaireResponse` to FHIR resources, IPS document, validation, free-text generation in code, deployment |
+| 2 | **Backend & FHIR / IPS modelling** | FHIR / IPS modelling    | Jeremias    | API, data model and storage, extraction from `QuestionnaireResponse` to FHIR resources, IPS document, validation, free-text generation in code, deployment |
 | 3 | **Terminologies**                  | Terminologies           | Heinrich??? | SNOMED CT, LOINC, UCUM, ICD-10-GM, ATC; ValueSets for every answer option; ConceptMaps; code bindings in the FHIR resources; IPS "absent/unknown" codes                                  |
 | 4 | **Frontend & prototype**           | Prototype and demo      | Chad???     | Web app in HTML, CSS and JavaScript (case form and dashboard), login UI, mobile and desktop UX, demo build                                                                                                     |
 
@@ -251,10 +251,10 @@ caseflow/
 ├── apps/
 │   ├── web/                    # web app in HTML, CSS, JS: case form + dashboard (area 4)
 │   └── backend/                # FastAPI backend in Docker, incl. docker-compose.yml (area 2)
+│       └── app/fhir_mapping/   # QuestionnaireResponse → FHIR resources, IPS (area 2)
 ├── packages/
 │   ├── form-definitions/       # FHIR Questionnaires (area 1, codes with area 3)
-│   ├── terminology/            # ValueSets, ConceptMaps (area 3)
-│   └── fhir-mapping/           # QuestionnaireResponse → FHIR resources, IPS (area 2, used by the API)
+│   └── terminology/            # ValueSets, ConceptMaps (area 3)
 ├── docs/
 │   └── decisions/              # architecture decision records
 └── README.md
@@ -405,10 +405,11 @@ CaseFlow processes health data, a special category under Art. 9 GDPR. The legal 
 
 - [X] Local prototype with General, Surgery and Respiratory templates
 - [X] Decide architecture: FHIR as the shared data model, FastAPI backend in Docker, JSON file storage, plain HTML/CSS/JS web app
-- [ ] First form definition as FHIR `Questionnaire` (`ed-general`), with codes
+- [X] First form definition as FHIR `Questionnaire` (`ed-surgery`), with codes and SDC extraction templates
 - [ ] Data protection concept for on-premise operation (DPIA, retention period)
-- [ ] Authentication and user management
-- [ ] FastAPI backend with case endpoints (create, update, fetch) and Docker setup
+- [X] Authentication (HTTP Basic, one shared login)
+- [ ] User management
+- [X] FastAPI backend with case endpoints (create, update, fetch, delete), validation and Docker setup
 - [ ] Case form with three steps, sending to the backend
 - [ ] Local drafts with autosave and offline use (PWA)
 - [ ] Case list on the phone (drafts and sent cases)

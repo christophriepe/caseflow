@@ -11,8 +11,8 @@ It also serves the web app ([`apps/web`](../web)) at `/`. The form preview [`pac
 With Docker (from this folder):
 
 ```bash
-cp .env.example .env              # set PULSENOTE_USER and PULSENOTE_PASSWORD_HASH (required); APP_PORT optional (default 8014)
-python3 -m app.passwords          # asks for the password, prints the PULSENOTE_PASSWORD_HASH=... line for .env
+cp .env.example .env              # set CASEFLOW_USER and CASEFLOW_PASSWORD_HASH (required); APP_PORT optional (default 8014)
+python3 -m app.passwords          # asks for the password, prints the CASEFLOW_PASSWORD_HASH=... line for .env
 docker compose up -d --build
 ```
 
@@ -34,7 +34,7 @@ uv run uvicorn app.main:app --reload --port 8014
 uv run pytest
 ```
 
-Without `PULSENOTE_USER`/`PULSENOTE_PASSWORD_HASH` in the environment, the local server runs **without** auth and logs a warning. Docker Compose refuses to start without them.
+Without `CASEFLOW_USER`/`CASEFLOW_PASSWORD_HASH` in the environment, the local server runs **without** auth and logs a warning. Docker Compose refuses to start without them.
 
 Questionnaires are loaded at startup, so restart after changing a form. The web app is read from disk on every request, so edits to them need no restart.
 
@@ -61,7 +61,7 @@ All routes are under `/api`. The interactive OpenAPI docs are at `/api/docs`, th
   ```
 
 - **Lists:** returned as a FHIR `Bundle` of type `searchset`. Each `entry` holds the full resource, plus its URL in `fullUrl`.
-- **Auth:** HTTP Basic, one user (`PULSENOTE_USER` / `PULSENOTE_PASSWORD_HASH`, an scrypt hash; the password itself is not stored), required on every request, including the web app, static files and WebSockets. Without it the server answers `401` with `WWW-Authenticate: Basic`: under `/api` with an `OperationOutcome` (code `login`), elsewhere with a short HTML page. Use HTTPS (the reverse proxy), since Basic auth sends the password with every request. There are no roles yet: the user sees and may change every case. See [`app/auth.py`](app/auth.py); `authenticate()` is the place to plug in a user store later.
+- **Auth:** HTTP Basic, one user (`CASEFLOW_USER` / `CASEFLOW_PASSWORD_HASH`, an scrypt hash; the password itself is not stored), required on every request, including the web app, static files and WebSockets. Without it the server answers `401` with `WWW-Authenticate: Basic`: under `/api` with an `OperationOutcome` (code `login`), elsewhere with a short HTML page. Use HTTPS (the reverse proxy), since Basic auth sends the password with every request. There are no roles yet: the user sees and may change every case. See [`app/auth.py`](app/auth.py); `authenticate()` is the place to plug in a user store later.
 
 | Endpoint                                 | Purpose                                                    |
 | ---------------------------------------- | ---------------------------------------------------------- |
@@ -312,6 +312,7 @@ apps/backend/
 │   ├── questionnaires.py   loads and indexes the Questionnaires
 │   ├── validation.py       QuestionnaireResponse validation
 │   ├── storage.py          one JSON file per case
+│   ├── fhir_mapping/       extraction QuestionnaireResponse → FHIR resources (not implemented yet)
 │   └── routes/
 │       ├── cases.py            /api/cases
 │       └── questionnaires.py   /api/questionnaires
@@ -350,7 +351,7 @@ What each module does (details are in the docstrings at function level):
 | `FORM_DEFINITIONS_DIR` | `../../packages/form-definitions`    | `/backend/form-definitions` |
 | `WEB_DIR`              | `../web`                             | `/backend/web`          |
 | `DATA_DIR`             | `./data`                             | `/data` (= `./data` on the host) |
-| `PULSENOTE_USER`       | unset (auth off)                     | from `.env`, required   |
-| `PULSENOTE_PASSWORD_HASH` | unset (auth off)                  | from `.env`, required   |
+| `CASEFLOW_USER`       | unset (auth off)                     | from `.env`, required   |
+| `CASEFLOW_PASSWORD_HASH` | unset (auth off)                  | from `.env`, required   |
 | `FORWARDED_ALLOW_IPS`  | `127.0.0.1,::1` (read by uvicorn)    | from `.env`: the reverse proxy's IP, so links use `https` and logs show the client IP |
 | `APP_PORT` (compose)   |                                      | `8014`                  |

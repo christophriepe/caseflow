@@ -141,7 +141,7 @@ def test_auth_off_when_not_configured(client, monkeypatch):
 @pytest.mark.parametrize("user, password_hash, message", [
     ("someone", "", "or neither"),
     ("", hash_password("x" * 12), "or neither"),
-    ("someone", "my-plain-password", "PULSENOTE_PASSWORD_HASH is invalid"),
+    ("someone", "my-plain-password", "CASEFLOW_PASSWORD_HASH is invalid"),
 ])
 def test_bad_config_refuses_to_start(monkeypatch, user, password_hash, message):
     monkeypatch.setattr(config, "AUTH_USER", user)

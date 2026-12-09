@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 # Browsers show their login prompt on this header and resend the credentials
 # on every later request to the same origin, including the web app's fetch() calls.
 # The realm is shown in some browsers' login dialog; charset tells them to send UTF-8.
-CHALLENGE = {"WWW-Authenticate": 'Basic realm="PulseNote", charset="UTF-8"'}
+CHALLENGE = {"WWW-Authenticate": 'Basic realm="CaseFlow", charset="UTF-8"'}
 
 # Shown by the browser only if the login prompt is cancelled (or the login keeps failing).
 LOGIN_PAGE = """<!doctype html><html lang="de"><meta charset="utf-8">
@@ -36,7 +36,7 @@ _VERIFIED_MAX = 64
 
 
 def auth_enabled() -> bool:
-    """False only if neither PULSENOTE_USER nor PULSENOTE_PASSWORD_HASH is set
+    """False only if neither CASEFLOW_USER nor CASEFLOW_PASSWORD_HASH is set
     (local ``uv run`` only; docker-compose.yml requires both)."""
     return bool(config.AUTH_USER or config.AUTH_PASSWORD_HASH)
 
@@ -49,14 +49,14 @@ def check_config() -> None:
     Logs a warning if auth is off.
     """
     if bool(config.AUTH_USER) != bool(config.AUTH_PASSWORD_HASH):
-        raise RuntimeError("Set both PULSENOTE_USER and PULSENOTE_PASSWORD_HASH, or neither")
+        raise RuntimeError("Set both CASEFLOW_USER and CASEFLOW_PASSWORD_HASH, or neither")
     if not auth_enabled():
-        log.warning("PULSENOTE_USER/PULSENOTE_PASSWORD_HASH not set: auth is OFF, everyone can read and change all cases")
+        log.warning("CASEFLOW_USER/CASEFLOW_PASSWORD_HASH not set: auth is OFF, everyone can read and change all cases")
         return
     try:
         check_format(config.AUTH_PASSWORD_HASH)
     except ValueError as e:
-        raise RuntimeError(f"PULSENOTE_PASSWORD_HASH is invalid: {e}") from None
+        raise RuntimeError(f"CASEFLOW_PASSWORD_HASH is invalid: {e}") from None
 
 
 def _credentials(header: str | None) -> tuple[str, str] | None:

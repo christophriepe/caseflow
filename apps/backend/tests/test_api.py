@@ -30,9 +30,6 @@ def surgery_case(ed_surgery):
                 {"linkId": "patient-sex", "answer": [{"valueCoding": option(ed_surgery, "patient-sex", "female")}]},
                 {"linkId": "patient-family-name", "answer": [{"valueString": "Muster"}]},
                 {"linkId": "patient-birth-date", "answer": [{"valueDate": "1950-04-01"}]},
-                {"linkId": "clinical-data", "item": [
-                    {"linkId": "body-height", "answer": [{"valueDecimal": 168.5}]},
-                ]},
             ]},
             {"linkId": "history", "item": [
                 {"linkId": "chief-complaint-group", "item": [
@@ -50,6 +47,9 @@ def surgery_case(ed_surgery):
                 ]},
             ]},
             {"linkId": "examination", "item": [
+                {"linkId": "clinical-data", "item": [
+                    {"linkId": "body-height", "answer": [{"valueDecimal": 168.5}]},
+                ]},
                 {"linkId": "lab", "item": [
                     {"linkId": "lab-performed", "answer": [{"valueBoolean": True}]},
                     {"linkId": "lab-findings", "answer": [
@@ -170,7 +170,7 @@ def set_answer(path, answer):
     (set_answer([0, 1], [{"valueString": "a", "valueInteger": 5}]), "got multiple"),
     (set_answer([0, 1], [{"valueString": "a"}, {"valueString": "b"}]), "does not repeat"),
     (set_answer([0, 0], [{"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "bogus"}}]), "not one of the answer options"),
-    (set_answer([0, 3, 0], [{"valueDecimal": 400}]), "greater than the maximum"),
+    (set_answer([2, 0, 0], [{"valueDecimal": 400}]), "greater than the maximum"),
     (set_answer([1, 0, 1], [{"valueBoolean": False}]), "disabled by enableWhen"),
     (lambda c: c["item"][0]["item"].append({"linkId": "bogus", "answer": [{"valueString": "x"}]}), "does not exist in this Questionnaire"),
     (lambda c: c["item"][0]["item"].append({"linkId": "pain", "answer": [{"valueBoolean": True}]}), "at this position"),

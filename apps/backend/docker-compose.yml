@@ -1,8 +1,8 @@
 # Run from this folder: docker compose up -d --build
-name: pulsenote
+name: caseflow
 services:
   backend:
-    container_name: pulsenote_backend
+    container_name: caseflow_backend
     build:
       context: ../..
       dockerfile: apps/backend/Dockerfile
@@ -10,8 +10,8 @@ services:
       - "${APP_PORT:-8014}:8000"
     environment:
       # Login for the web app and the API (HTTP Basic). Set both in .env; compose refuses to start without them.
-      PULSENOTE_USER: ${PULSENOTE_USER:?set PULSENOTE_USER in .env}
-      PULSENOTE_PASSWORD_HASH: ${PULSENOTE_PASSWORD_HASH:?set PULSENOTE_PASSWORD_HASH in .env}
+      CASEFLOW_USER: ${CASEFLOW_USER:?set CASEFLOW_USER in .env}
+      CASEFLOW_PASSWORD_HASH: ${CASEFLOW_PASSWORD_HASH:?set CASEFLOW_PASSWORD_HASH in .env}
       # Read by uvicorn: from which IPs to trust X-Forwarded-Proto/-For (set by the reverse proxy),
       # so generated links use https and logs show the real client IP. Default: localhost only.
       FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1,::1}
