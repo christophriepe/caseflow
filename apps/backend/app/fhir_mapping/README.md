@@ -8,7 +8,7 @@ Part of the backend (`apps/backend`), used by the API. Formerly planned as `pack
 
 **Owner:** Area 2 (Backend & FHIR / IPS modelling)
 
-**Status:** not implemented yet.
+**Status:** not implemented yet. Implementation plan: [PLAN.md](PLAN.md).
 
 ---
 
