@@ -10,7 +10,7 @@ import { CONFIG } from '../config.js';
 import { clock, uuid } from '../lib/dom.js';
 import { DEMO_USERS } from '../auth/session.js';
 import { loadForm, formForCanonical } from '../features/case-form/forms.js';
-import { walkItems, displayAnswer, indexQuestionnaire, buildResponse, extValue, EXT, unitOf, answersFromResponse, plainCoding } from '../lib/questionnaire.js';
+import { walkItems, displayAnswer, indexQuestionnaire, buildResponse, extValue, extractTemplates, EXT, unitOf, answersFromResponse, plainCoding } from '../lib/questionnaire.js';
 
 const STATUS_SYSTEM = 'https://caseflow.example/CodeSystem/case-status';
 const TRANSFER_EXT = 'https://caseflow.example/StructureDefinition/his-transferred';
@@ -142,7 +142,8 @@ async function extract(qr, format) {
     subject: { reference: `Patient/${patientId}` } };
   const obs = [];
   for (const it of index.byId.values()) {
-    if (!extValue(it, EXT.observationExtract) || !answers[it.linkId] || !it.code) continue;
+    const toObservation = extValue(it, EXT.observationExtract) || extractTemplates(q, it).some((t) => t.resourceType === 'Observation');
+    if (!toObservation || !answers[it.linkId] || !it.code) continue;
     const a = answers[it.linkId][0];
     const unit = unitOf(it);
     const value = a.valueInteger ?? a.valueDecimal;

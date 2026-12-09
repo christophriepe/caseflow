@@ -242,6 +242,7 @@ const EXT = {
   unit: "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
   exclusive: "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive",
   obsExtract: "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+  templateExtract: "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
   itemControl: "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
   min: "http://hl7.org/fhir/StructureDefinition/minValue",
   max: "http://hl7.org/fhir/StructureDefinition/maxValue",
@@ -461,6 +462,11 @@ function metaFor(it) {
   for (const c of it.code || []) m.append(h("span", { class: "tag code", title: c.display || "" }, `${sysLabel(c.system)} ${c.code}`));
   if (it.definition) m.append(h("span", { class: "tag", title: it.definition }, "→ " + (it.definition.split("#")[1] || it.definition)));
   if (ext(it, EXT.obsExtract)) m.append(h("span", { class: "tag extract" }, "→ Observation"));
+  for (const e of (it.extension || []).filter(x => x.url === EXT.templateExtract)) {
+    const ref = (e.extension || []).find(s => s.url === "template")?.valueReference?.reference;
+    const tpl = (Q.contained || []).find(r => "#" + r.id === ref);
+    m.append(h("span", { class: "tag extract", title: `Template ${ref}` }, "→ " + (tpl ? tpl.resourceType : ref)));
+  }
   if (controlCode(it)) m.append(h("span", { class: "tag" }, `itemControl ${controlCode(it)}`));
   const u = ext(it, EXT.unit);
   if (u) m.append(h("span", { class: "tag" }, `UCUM ${u.valueCoding.code}`));

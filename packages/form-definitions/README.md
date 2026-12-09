@@ -52,11 +52,21 @@ FHIR R4 and the Structured Data Capture (SDC) implementation guide already cover
 | Required fields, repeating groups            | `required`, `repeats`, `group` items                                  |
 | Calculated fields (e.g. BMI)                 | SDC `calculatedExpression`                                            |
 | Link an item to a clinical code              | `item.code` (SNOMED CT, LOINC)                                        |
-| Turn answers into resources                  | SDC extraction: observation-based (`item.code`), definition-based (`item.definition`) or StructureMap-based |
+| Turn answers into resources                  | SDC template-based extraction: contained resource templates, `templateExtract` on the items |
 
 ## Extraction: from answers to resources
 
-Which answer becomes which FHIR resource, with which code, is defined field by field in the [mapping table](../../docs/fhir-ips-guide.md#7-the-mapping-table) of the FHIR & IPS guide.
+Which answer becomes which FHIR resource, with which code, is defined **in the Questionnaire itself**, with SDC template-based extraction ([decision 0002](../../docs/decisions/0002-template-based-extraction.md)). The backend extracts every form with the same generic code.
+
+- Every resource a case can become has a **template** in `Questionnaire.contained`: a FHIR resource with its fixed content (profile, codes, status), plus FHIRPath expressions where the answers go (`templateExtractValue`).
+- The item the resource comes from carries a **`templateExtract`** extension pointing to the template. On a repeating group, one resource is extracted per entry.
+- A `templateExtractContext` on the template's root element makes the resource conditional. Examples:
+  - `where(answer.value.code = 'N')` → "No known allergy" only for "No"
+  - `answer.value` → one resource per selected answer
+- `extractAllocateId` on the root gives Patient, Encounter and other referenced resources their `fullUrl`. The other templates refer to them as `%PatientId`, `%EncounterId`, ….
+- Templates refer to items by **linkId**. Renaming a linkId changes the mapping.
+
+The [mapping table](../../docs/fhir-ips-guide.md#7-the-mapping-table) documents every field, its template and its IPS section. In `ed-surgery` the templates are binding. `ward-round-visceral` and `thyroid-ultrasound` still use observation-based extraction.
 
 Modelling negative findings cleanly is one of the most demanding parts of this project, and a good place to show terminology and modelling skills.
 
