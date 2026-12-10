@@ -1,4 +1,4 @@
-// In-browser stand-in for the FastAPI backend (apps/api), so the frontend can be built and demoed
+// In-browser stand-in for the FastAPI backend (apps/backend), so the frontend can be built and demoed
 // before the backend exists. It follows the draft API in the root README; endpoints marked
 // "proposed" are not in the README yet and need agreement with area 2.
 //
@@ -12,8 +12,8 @@ import { DEMO_USERS } from '../auth/session.js';
 import { loadForm, formForCanonical } from '../features/case-form/forms.js';
 import { walkItems, displayAnswer, indexQuestionnaire, buildResponse, extValue, extractTemplates, EXT, unitOf, answersFromResponse, plainCoding } from '../lib/questionnaire.js';
 
-const STATUS_SYSTEM = 'https://caseflow.example/CodeSystem/case-status';
-const TRANSFER_EXT = 'https://caseflow.example/StructureDefinition/his-transferred';
+export const STATUS_SYSTEM = 'https://caseflow.example/CodeSystem/case-status';
+export const TRANSFER_EXT = 'https://caseflow.example/StructureDefinition/his-transferred';
 
 export const mockNet = { offline: false, latencyMs: 350 };
 
@@ -50,7 +50,8 @@ function purgeExpired() {
 export async function mockFetch(method, path, body, token) {
   await new Promise((r) => setTimeout(r, mockNet.latencyMs));
   if (mockNet.offline) throw Object.assign(new TypeError('Failed to fetch'), { offline: true });
-  await (db.seeded ||= seed());
+  // Sample cases are written for specific form versions; if the forms changed, start empty instead of failing.
+  await (db.seeded ||= seed().catch((e) => console.warn('Mock: sample cases skipped:', e.message)));
   purgeExpired();
   const user = userFromToken(token);
   const [, , id, sub] = path.split('?')[0].split('/'); // /cases/{id}/{sub}

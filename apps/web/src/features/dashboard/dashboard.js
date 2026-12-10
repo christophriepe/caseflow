@@ -43,10 +43,12 @@ export async function renderDashboard(root, nav, selectId) {
 
   let cases = [];
   try {
-    cases = await Promise.all((await api.listCases()).map(async (c) => {
-      const { questionnaire } = await formForCanonical(c.qr.questionnaire);
-      return { ...c, questionnaire, summary: summaryText(caseSummary(questionnaire, answersFromResponse(c.qr))) };
-    }));
+    // Cases of forms this app does not offer (the backend may hold others) are left out.
+    cases = (await Promise.all((await api.listCases()).map(async (c) => {
+      const form = await formForCanonical(c.qr.questionnaire).catch(() => null);
+      if (!form) return null;
+      return { ...c, questionnaire: form.questionnaire, summary: summaryText(caseSummary(form.questionnaire, answersFromResponse(c.qr))) };
+    }))).filter(Boolean);
   } catch (e) {
     listEl.removeAttribute('aria-busy');
     clear(listEl, h('div', { class: 'banner banner-offline' }, e instanceof OfflineError ? t('dash.offline') : e.message));
@@ -166,8 +168,8 @@ async function renderDetail(el, c, actions) {
     const dirtyNote = h('span', { class: 'muted small' }, t('dash.sameFields'));
     const saveBtn = h('button', { class: 'btn btn-primary', disabled: true, onclick: async () => {
       saveBtn.disabled = true;
-      const qr = buildResponse(q, answers, { id: c.id, authored: c.authored, author: { id: c.authorId, name: c.authorName } });
-      try { actions.updated(await api.putCase(c.id, qr)); toast(t('dash.saved'), 'ok'); }
+      const qr = buildResponse(q, answers, { id: c.id, status: 'amended', authored: c.authored, author: { id: c.authorId, name: c.authorName } });
+      try { actions.updated(await api.putCase(c.id, qr, c.qr)); toast(t('dash.saved'), 'ok'); }
       catch (e) { saveBtn.disabled = false; toast(e instanceof OfflineError ? t('dash.notSaved') : e.message, 'error'); }
     } }, t('dash.save'));
     const r = createRenderer(q, answers, () => {
@@ -198,31 +200,20 @@ async function renderDetail(el, c, actions) {
       pre);
   }
 
+  // The QuestionnaireResponse exactly as stored on the server.
   async function paintFhir() {
-    let format = 'bundle';
-    const out = h('pre', { class: 'json', tabindex: '0' });
-    let req = 0;
-    const load = async () => {
-      const mine = ++req, fmt = format; // ignore responses that arrive after the user switched views
-      out.textContent = t('loading');
-      const b = await api.getFhir(c.id, fmt === 'qr' ? 'qr' : undefined);
-      if (mine !== req) return;
-      out.textContent = JSON.stringify(fmt === 'qr' ? b.entry[0].resource : b, null, 2);
-    };
+    const json = JSON.stringify((await api.getCase(c.id)).qr, null, 2);
     clear(tabBody,
       h('div', { class: 'tab-actions' },
-        segmented([['bundle', t('dash.fhirBundle')], ['qr', 'QuestionnaireResponse'], ['ips', t('dash.fhirIps'), { disabled: true, title: t('dash.fhirIpsSoon') }]],
-          format, (v) => { format = v; load(); }, 'FHIR'),
         h('button', { class: 'btn btn-sm', onclick: async () => {
-          try { await navigator.clipboard.writeText(out.textContent); toast(t('dash.jsonCopied'), 'ok'); } catch { toast(t('dash.copyFail'), 'error'); }
+          try { await navigator.clipboard.writeText(json); toast(t('dash.jsonCopied'), 'ok'); } catch { toast(t('dash.copyFail'), 'error'); }
         } }, t('dash.copyJson')),
         h('button', { class: 'btn btn-sm', onclick: () => {
-          const a = h('a', { href: URL.createObjectURL(new Blob([out.textContent], { type: 'application/fhir+json' })), download: `case-${c.id.slice(0, 8)}.fhir.json` });
+          const a = h('a', { href: URL.createObjectURL(new Blob([json], { type: 'application/fhir+json' })), download: `case-${c.id.slice(0, 8)}.fhir.json` });
           a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         } }, t('dash.download'))),
-      h('p', { class: 'muted small' }, t('dash.fhirNote')),
-      out);
-    await load();
+      h('p', { class: 'muted small' }, t('dash.fhirNote'), ' ', h('code', null, 'QuestionnaireResponse')),
+      h('pre', { class: 'json', tabindex: '0' }, json));
   }
 
   async function paintAudit() {

@@ -1,9 +1,10 @@
 // App-wide settings. Values marked "open question" are still to be decided by the team (see root README).
 
 export const CONFIG = {
-  // null = use the in-browser mock backend (src/api/mock-server.js).
-  // Set to e.g. "/api" once the FastAPI backend from apps/api is running.
-  apiBase: null,
+  // Where the FastAPI backend (apps/backend) answers. The backend serves this app at /, so the API
+  // is on the same origin under /api. null = use the in-browser mock (src/api/mock-server.js):
+  // automatic for the single-file demo (window.PN_FORMS) and file://, or force it with ?mock in the URL.
+  apiBase: location.protocol.startsWith('http') && !window.PN_FORMS && !new URLSearchParams(location.search).has('mock') ? '/api' : null,
 
   // Unsent drafts expire this long after they were created (about one shift). Open question: 12 or 24 h.
   draftTtlMs: 12 * 60 * 60 * 1000,
@@ -19,11 +20,12 @@ export const CONFIG = {
   // Phone vs. desktop layout breakpoint (px)
   desktopMinWidth: 900,
 
-  // Templates offered in "New case" (labels in lib/i18n.js). Forms are data: a new template is a new Questionnaire JSON file.
-  forms: [
-    { id: 'ed-general', main: true, path: '../../packages/form-definitions/questionnaires/ed-general.json' },
-    { id: 'ed-surgery', path: '../../packages/form-definitions/questionnaires/ed-surgery.json' },
-    { id: 'ed-respiratory' },
-    { id: 'thyroid-ultrasound', path: '../../packages/form-definitions/questionnaires/thyroid-ultrasound.json' },
+  // "New case" lists every form the backend has (GET /api/questionnaires). This one is shown first.
+  mainForm: 'ed-general',
+  // Forms used without the backend (mock mode). Paths relative to index.html.
+  localForms: [
+    '../../packages/form-definitions/questionnaires/ed-general.json',
+    '../../packages/form-definitions/questionnaires/ed-surgery.json',
+    '../../packages/form-definitions/questionnaires/thyroid-ultrasound.json',
   ],
 };

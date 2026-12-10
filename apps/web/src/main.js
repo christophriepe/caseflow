@@ -24,9 +24,9 @@ const nav = {
   dashboard: () => route('#dashboard'),
   openDraft: (id) => { ui.draftId = id; ui.wizard = null; route('#case'); },
   openCase: (id) => { ui.caseId = id; route('#dashboard'); },
-  async newDraft(formId) {
-    const q = await loadForm(formId);
-    const d = drafts.create(session.user, { id: formId }, q);
+  async newDraft(formRef) { // Questionnaire id or exact "url|version"
+    const q = await loadForm(formRef);
+    const d = drafts.create(session.user, { id: q.id }, q);
     await drafts.put(d);
     nav.openDraft(d.id);
   },

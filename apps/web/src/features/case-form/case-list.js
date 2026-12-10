@@ -3,11 +3,11 @@
 //   Sent   – loaded fresh from the server every time, never cached on the phone
 
 import { h, clear, clock, fmtTime, fmtDuration, confirmDialog, toast } from '../../lib/dom.js';
-import { t } from '../../lib/i18n.js';
+import { t, hasText } from '../../lib/i18n.js';
 import { CONFIG } from '../../config.js';
 import { api, OfflineError } from '../../api/client.js';
 import { session } from '../../auth/session.js';
-import { caseSummary, answersFromResponse, formTitle } from '../../lib/questionnaire.js';
+import { caseSummary, answersFromResponse, formTitle, itemText } from '../../lib/questionnaire.js';
 import { summaryText } from '../../components/case-summary.js';
 import { drafts } from './drafts.js';
 import { loadForm, availableForms, formForCanonical } from './forms.js';
@@ -29,7 +29,7 @@ export async function renderCaseList(root, nav) {
   const { drafts: list, expired } = await drafts.list(user.id);
   if (expired) toast(t('list.expired', { n: expired }), 'warn');
   const cards = [];
-  for (const d of list) cards.push(draftCard(d, await loadForm(d.formId), nav, reload));
+  for (const d of list) cards.push(draftCard(d, await loadForm(d.questionnaire || d.formId), nav, reload));
   const soon = list.filter((d) => d.expiresAt - clock.now() < CONFIG.draftWarnMs);
   draftSection.removeAttribute('aria-busy');
   clear(draftSection,
@@ -42,9 +42,12 @@ export async function renderCaseList(root, nav) {
     const since = clock.now() - CONFIG.sessionMs;
     const sent = (await api.listCases({ mine: true })).filter((c) => c.authored >= since).sort((a, b) => b.updated - a.updated);
     const sentCards = [];
-    for (const c of sent) sentCards.push(sentCard(c, (await formForCanonical(c.qr.questionnaire)).questionnaire, nav));
+    for (const c of sent) {
+      const form = await formForCanonical(c.qr.questionnaire).catch(() => null); // skip forms this app does not offer
+      if (form) sentCards.push(sentCard(c, form.questionnaire, nav));
+    }
     clear(sentSection,
-      h('h2', { class: 'section-title' }, t('list.sent'), h('span', { class: 'count' }, sent.length)),
+      h('h2', { class: 'section-title' }, t('list.sent'), h('span', { class: 'count' }, sentCards.length)),
       sentCards.length ? h('div', { class: 'cards' }, sentCards) : h('p', { class: 'empty' }, t('list.noSent')),
       h('p', { class: 'muted small center' }, t('list.older')));
   } catch (e) {
@@ -93,19 +96,30 @@ function sentCard(c, q, nav) {
         s.location && h('span', null, s.location), h('span', null, fmtTime(c.updated)))));
 }
 
+// Subtitle in "New case": a short hint from i18n.js if there is one, otherwise the form's sections.
+// (Questionnaire.description is a technical note for developers, not meant for this list.)
+function templateHint(q) {
+  if (hasText(`template.${q.id}.hint`)) return t(`template.${q.id}.hint`);
+  return (q.item || []).filter((it) => it.type === 'group').map(itemText).join(' · ');
+}
+
 async function pickTemplate(nav) {
   let chosen = null;
-  const button = (f) => h('button', { class: `template ${f.main ? 'template-main' : ''}`, disabled: !f.available,
+  let forms;
+  try { forms = await availableForms(); }
+  catch (e) { toast(e instanceof OfflineError ? t('template.offline') : t('list.loadError', { m: e.message }), 'error'); return; }
+  if (!forms.length) { toast(t('template.none'), 'warn'); return; }
+  const button = (f) => h('button', { class: `template ${f.main ? 'template-main' : ''}`,
     onclick: () => { chosen = f; document.querySelector('.modal-actions .btn:last-child').click(); } },
   h('span', { class: 'template-text' },
-    h('strong', null, t(`template.${f.id}`)),
-    h('span', { class: 'muted small' }, f.available ? t(`template.${f.id}.hint`) : `${t(`template.${f.id}.hint`)} · ${t('template.notYet')}`)),
+    h('strong', null, formTitle(f.questionnaire)),
+    h('span', { class: 'muted small' }, templateHint(f.questionnaire))),
   f.main && h('span', { class: 'pill pill-received' }, t('template.main')));
-  const forms = availableForms();
+  const main = forms.filter((f) => f.main), more = forms.filter((f) => !f.main);
   const list = h('div', { class: 'template-list' },
-    forms.filter((f) => f.main).map(button),
-    h('div', { class: 'template-sep muted small' }, t('template.more')),
-    forms.filter((f) => !f.main).map(button));
+    main.map(button),
+    main.length && more.length && h('div', { class: 'template-sep muted small' }, t('template.more')),
+    more.map(button));
   await confirmDialog({ title: t('template.title'), body: list, confirm: t('cancel'), cancel: null, quiet: true });
-  if (chosen) nav.newDraft(chosen.id);
+  if (chosen) nav.newDraft(chosen.canonical);
 }

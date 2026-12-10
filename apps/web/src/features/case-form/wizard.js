@@ -12,7 +12,7 @@ import { loadForm } from './forms.js';
 import { sendDraft } from './send.js';
 
 export async function renderWizard(root, draft, nav, startStep = 0) {
-  const q = await loadForm(draft.formId);
+  const q = await loadForm(draft.questionnaire || draft.formId);
   const steps = q.item.filter((i) => i.type === 'group');
   let stepIdx = Math.min(startStep, steps.length - 1);
 

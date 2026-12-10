@@ -11,7 +11,7 @@ import { loadForm } from './forms.js';
 
 export async function sendDraft(draft) {
   if (!session.isValid() && !(await reauth())) return false;
-  const q = await loadForm(draft.formId);
+  const q = await loadForm(draft.questionnaire || draft.formId);
   const qr = buildResponse(q, draft.answers, { id: draft.id, status: 'completed', authored: draft.createdAt, author: session.user });
   try {
     await api.putCase(draft.id, qr);

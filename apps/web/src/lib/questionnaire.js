@@ -82,7 +82,8 @@ export function sameValue(a, b) {
 function conditionHolds(cond, answers) {
   const given = answers[cond.question] || [];
   if (cond.operator === 'exists') return (given.length > 0) === cond.answerBoolean;
-  if (!given.length) return false;
+  // No answer: "!=" holds (FHIR R4 spec, and what the backend validates), every other operator fails.
+  if (!given.length) return cond.operator === '!=';
   const exp = fhirValue(cond, 'answer');
   const vals = given.map((a) => fhirValue(a, 'value')?.v);
   switch (cond.operator) {
