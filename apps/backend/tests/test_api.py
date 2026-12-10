@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 
 import pytest
 
@@ -240,3 +242,14 @@ def test_exclusive_option_in_real_form(client, surgery_case, ed_surgery):
     r = client.put(f"/api/cases/{CASE_ID}", json=mutate(surgery_case, fn))
     assert r.status_code == 422
     assert "exclusive" in diagnostics(r)
+
+
+SAMPLE = Path(__file__).parent / "fixtures" / "ed-surgery-sample.json"
+
+
+def test_ed_surgery_sample_is_valid(client):
+    """The sample case for the extractor (tests/fixtures, written by the stack tests) stays valid
+    for the current form. If this fails after a form change, run the stack tests: uv run pytest -m stack"""
+    qr = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    r = client.put(f"/api/cases/{qr['id']}", json=qr)
+    assert r.status_code == 201, diagnostics(r)

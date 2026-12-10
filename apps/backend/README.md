@@ -36,6 +36,15 @@ uv run pytest
 
 Without `CASEFLOW_USER`/`CASEFLOW_PASSWORD_HASH` in the environment, the local server runs **without** auth and logs a warning. Docker Compose refuses to start without them.
 
+### Stack tests
+
+[`tests/stack`](tests/stack) tests the whole stack end to end: a real browser uses the web app, which talks to this backend. They fill and send every form, and check drafts, offline sending, the dashboard and the login. They also write the sample case for the FHIR extractor ([`tests/fixtures/ed-surgery-sample.json`](tests/fixtures/ed-surgery-sample.json)). What each test checks, how forms are filled and how to read failures: [tests/stack/README.md](tests/stack/README.md).
+
+```bash
+uv run playwright install --with-deps chromium   # once
+uv run pytest -m stack                            # plain `uv run pytest` skips them
+```
+
 Questionnaires are loaded at startup, so restart after changing a form. The web app is read from disk on every request, so edits to them need no restart.
 
 ## API
@@ -316,7 +325,8 @@ apps/backend/
 │   └── routes/
 │       ├── cases.py            /api/cases
 │       └── questionnaires.py   /api/questionnaires
-├── tests/                  pytest (test_api.py: endpoints, test_auth.py: login on every route)
+├── tests/                  pytest (test_api.py: endpoints, test_auth.py: login on every route,
+│                           stack/: browser → web app → backend, fixtures/: sample case for the extractor)
 ├── data/                   stored cases (ignored by git), /data in Docker
 ├── Dockerfile              build context: repository root
 ├── docker-compose.yml      + docker-compose.dev.yml for live editing

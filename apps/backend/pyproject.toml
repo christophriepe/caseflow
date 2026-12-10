@@ -12,6 +12,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "httpx>=0.28.1",
+    "playwright>=1.49",
     "pytest>=9.2.0",
 ]
 
@@ -21,3 +22,8 @@ python-preference = "only-managed"
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# The stack tests (tests/stack: real browser -> web app -> backend) need Chromium; run them with
+#   uv run playwright install --with-deps chromium   (once)
+#   uv run pytest -m stack
+addopts = "-m 'not stack'"
+markers = ["stack: end-to-end tests of the whole stack in a real browser (tests/stack)"]
