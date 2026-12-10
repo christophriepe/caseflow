@@ -1,21 +1,23 @@
-// API client. Speaks FHIR over REST to the FastAPI backend (apps/backend, see its README → API).
-// With CONFIG.apiBase = null it talks to the in-browser mock instead (single-file demo, plain file server).
+// API client. Speaks FHIR over REST to the FastAPI backend (apps/backend, see its README → API),
+// with the login from auth/session.js as HTTP Basic auth.
 // Case ids are random UUIDs, never patient data, so URLs stay free of patient data.
 //
-// What the backend does not have yet is handled here, so the UI works the same against both:
-// - Auth: the backend has none and returns every case. Who sees which case is filtered here.
+// What the backend does not have yet is handled here:
 // - Workflow status ("transferred to HIS"): kept on the case itself, in meta.tag and an extension,
 //   which the backend stores as sent. Marking a case as transferred is a GET + PUT.
 // - Free text (/text) answers 501 until the backend implements it.
-// - Audit log: no endpoint yet.
 
 import { CONFIG } from '../config.js';
 import { session } from '../auth/session.js';
-import { mockFetch, mockNet, caseStatus, transferredAt, STATUS_SYSTEM, TRANSFER_EXT } from './mock-server.js';
 
 export class OfflineError extends Error {}
-// The backend answered, but cannot do this yet (501, or no endpoint at all).
+// The backend answered, but cannot do this yet (501).
 export class NotAvailableError extends Error {}
+// The backend rejected the login (401): sign in again.
+export class AuthError extends Error {}
+
+export const STATUS_SYSTEM = 'https://caseflow.example/CodeSystem/case-status';
+export const TRANSFER_EXT = 'https://caseflow.example/StructureDefinition/his-transferred';
 
 const FHIR_JSON = 'application/fhir+json';
 
@@ -28,26 +30,35 @@ function outcomeMessage(body, fallback) {
 }
 
 async function call(method, path, body) {
+  if (!session.authorization) throw new AuthError('Not signed in');
+  let res;
   try {
-    if (!CONFIG.apiBase) return await mockFetch(method, path, body, session.token);
-    if (mockNet.offline) throw Object.assign(new TypeError('Failed to fetch'), { offline: true }); // demo bar switch
-    const res = await fetch(CONFIG.apiBase + path, {
+    res = await fetch(CONFIG.apiBase + path, {
       method,
-      headers: { Accept: FHIR_JSON, ...(body ? { 'Content-Type': FHIR_JSON } : {}) },
+      headers: {
+        Accept: FHIR_JSON,
+        Authorization: session.authorization,
+        // Tells the backend not to answer 401 with a challenge, so the browser shows no login popup.
+        'X-Requested-With': 'XMLHttpRequest',
+        ...(body ? { 'Content-Type': FHIR_JSON } : {}),
+      },
       body: body ? JSON.stringify(body) : undefined,
     });
-    const isJson = /json/.test(res.headers.get('content-type') || '');
-    const data = res.status === 204 ? null : isJson ? await res.json() : { text: await res.text() };
-    if (!res.ok) {
-      const msg = outcomeMessage(data, `${res.status} ${res.statusText}`);
-      throw Object.assign(res.status === 501 ? new NotAvailableError(msg) : new Error(msg), { status: res.status, outcome: data });
-    }
-    return data;
-  } catch (e) {
-    if (e.offline || e instanceof TypeError) throw new OfflineError('No connection');
-    throw e;
+  } catch {
+    throw new OfflineError('No connection');
   }
+  const isJson = /json/.test(res.headers.get('content-type') || '');
+  const data = res.status === 204 ? null : isJson ? await res.json() : { text: await res.text() };
+  if (!res.ok) {
+    const msg = outcomeMessage(data, `${res.status} ${res.statusText}`);
+    if (res.status === 401) { window.dispatchEvent(new Event('caseflow:auth-required')); throw new AuthError(msg); }
+    throw Object.assign(res.status === 501 ? new NotAvailableError(msg) : new Error(msg), { status: res.status, outcome: data });
+  }
+  return data;
 }
+
+export const caseStatus = (qr) => qr.meta?.tag?.find((t) => t.system === STATUS_SYSTEM)?.code || 'received';
+export const transferredAt = (qr) => qr.extension?.find((e) => e.url === TRANSFER_EXT)?.valueDateTime;
 
 // Normalized view of a case for lists
 export function caseView(qr) {
@@ -63,27 +74,23 @@ export function caseView(qr) {
   };
 }
 
-// Same rule as the mock: physicians see their own cases, attendings all cases.
-const visibleToUser = (qr) => session.user?.role === 'attending' || qr.author?.identifier?.value === session.user?.id;
-
 // Keep CaseFlow's bookkeeping (workflow tag, HIS-transfer marker) when a case is saved again.
 // The server sets meta.versionId and meta.lastUpdated itself.
-function withBookkeeping(qr, prev, status) {
-  const tag = prev?.meta?.tag?.length ? prev.meta.tag : [{ system: STATUS_SYSTEM, code: status || 'received' }];
+function withBookkeeping(qr, prev) {
+  const tag = prev?.meta?.tag?.length ? prev.meta.tag : [{ system: STATUS_SYSTEM, code: 'received' }];
   const out = { ...qr, meta: { ...(qr.meta || {}), tag } };
   delete out.meta.versionId;
   delete out.meta.lastUpdated;
   if (prev?.extension) out.extension = prev.extension;
-  if (prev?.author) out.author = prev.author; // author stays the creating physician
+  if (prev?.author) out.author = prev.author; // author stays the one who created the case
   return out;
 }
 
-const real = {
-  async listCases({ mine = false } = {}) {
+export const api = {
+  // Every case on the server (one shared login: everyone sees all cases)
+  async listCases() {
     const b = await call('GET', '/cases');
-    return (b.entry || []).map((e) => e.resource)
-      .filter((qr) => (mine ? qr.author?.identifier?.value === session.user?.id : visibleToUser(qr)))
-      .map(caseView);
+    return (b.entry || []).map((e) => caseView(e.resource));
   },
   async getCase(id) { return caseView(await call('GET', `/cases/${id}`)); },
   // prev: the case as last loaded from the server (null for a new case)
@@ -101,20 +108,5 @@ const real = {
     };
     return caseView(await call('PUT', `/cases/${id}`, next));
   },
-  async audit() { throw new NotAvailableError('The backend has no audit log yet.'); },
   async listQuestionnaires() { return ((await call('GET', '/questionnaires')).entry || []).map((e) => e.resource); },
 };
-
-const mock = {
-  async listCases({ mine = false } = {}) {
-    const b = await call('GET', `/cases${mine ? '?author=me' : ''}`);
-    return (b.entry || []).map((e) => caseView(e.resource));
-  },
-  getCase: async (id) => caseView(await call('GET', `/cases/${id}`)),
-  putCase: async (id, qr) => caseView(await call('PUT', `/cases/${id}`, qr)),
-  getText: async (id) => (await call('GET', `/cases/${id}/text`)).text,
-  markTransferred: async (id) => caseView(await call('POST', `/cases/${id}/transfer`)), // proposed endpoint
-  audit: (id) => call('GET', `/audit?case=${id}`), // proposed endpoint
-};
-
-export const api = new Proxy({}, { get: (_, k) => (CONFIG.apiBase ? real : mock)[k] });

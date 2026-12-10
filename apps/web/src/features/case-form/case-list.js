@@ -1,4 +1,4 @@
-// Phone home screen: the physician's own cases of the current shift.
+// Phone home screen: the cases of the current shift.
 //   Drafts – stored on this phone, not sent yet (clearly marked)
 //   Sent   – loaded fresh from the server every time, never cached on the phone
 
@@ -40,7 +40,7 @@ export async function renderCaseList(root, nav) {
   // Sent (server only)
   try {
     const since = clock.now() - CONFIG.sessionMs;
-    const sent = (await api.listCases({ mine: true })).filter((c) => c.authored >= since).sort((a, b) => b.updated - a.updated);
+    const sent = (await api.listCases()).filter((c) => c.authored >= since).sort((a, b) => b.updated - a.updated);
     const sentCards = [];
     for (const c of sent) {
       const form = await formForCanonical(c.qr.questionnaire).catch(() => null); // skip forms this app does not offer
@@ -109,17 +109,12 @@ async function pickTemplate(nav) {
   try { forms = await availableForms(); }
   catch (e) { toast(e instanceof OfflineError ? t('template.offline') : t('list.loadError', { m: e.message }), 'error'); return; }
   if (!forms.length) { toast(t('template.none'), 'warn'); return; }
-  const button = (f) => h('button', { class: `template ${f.main ? 'template-main' : ''}`,
+  const button = (f) => h('button', { class: 'template',
     onclick: () => { chosen = f; document.querySelector('.modal-actions .btn:last-child').click(); } },
   h('span', { class: 'template-text' },
     h('strong', null, formTitle(f.questionnaire)),
-    h('span', { class: 'muted small' }, templateHint(f.questionnaire))),
-  f.main && h('span', { class: 'pill pill-received' }, t('template.main')));
-  const main = forms.filter((f) => f.main), more = forms.filter((f) => !f.main);
-  const list = h('div', { class: 'template-list' },
-    main.map(button),
-    main.length && more.length && h('div', { class: 'template-sep muted small' }, t('template.more')),
-    more.map(button));
+    h('span', { class: 'muted small' }, templateHint(f.questionnaire))));
+  const list = h('div', { class: 'template-list' }, forms.map(button));
   await confirmDialog({ title: t('template.title'), body: list, confirm: t('cancel'), cancel: null, quiet: true });
   if (chosen) nav.newDraft(chosen.canonical);
 }

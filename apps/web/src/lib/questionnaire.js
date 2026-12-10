@@ -157,7 +157,7 @@ export function answersFromResponse(qr) {
   return answers;
 }
 
-// Human-readable answer, used in summaries and the free-text mock.
+// Human-readable answer, used in summaries.
 // base = true: always in the form's own language (used for the free-text report that goes into the HIS)
 export function displayAnswer(a, item, { base = false } = {}) {
   const v = fhirValue(a, 'value');

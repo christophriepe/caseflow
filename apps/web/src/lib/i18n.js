@@ -6,10 +6,10 @@ const STRINGS = {
   // shell
   'nav.shift': { en: 'My Shift', de: 'Meine Schicht' },
   'nav.dashboard': { en: 'Dashboard', de: 'Dashboard' },
-  'net.online': { en: 'Online', de: 'Online' },
   'net.offline': { en: 'Offline', de: 'Offline' },
   'net.label': { en: 'Connection', de: 'Verbindung' },
   'session.expired': { en: 'Session expired', de: 'Sitzung abgelaufen' },
+  'session.signInAgain': { en: 'Please sign in again. Your drafts are still on this device.', de: 'Bitte erneut anmelden. Ihre Entwürfe sind noch auf diesem Gerät.' },
   'session.expiredHint': { en: 'Drafts stay editable. Sign in again to send.', de: 'Entwürfe bleiben bearbeitbar. Zum Senden erneut anmelden.' },
   'signout': { en: 'Sign out', de: 'Abmelden' },
   'signout.title': { en: 'Sign out and delete drafts?', de: 'Abmelden und Entwürfe löschen?' },
@@ -17,31 +17,19 @@ const STRINGS = {
     en: '{n} unsent draft(s) on this device will be deleted, so the next person on this device never sees them. Send first if you still need them.',
     de: '{n} nicht gesendete(r) Entwurf/Entwürfe auf diesem Gerät werden gelöscht, damit die nächste Person am Gerät sie nie sieht. Vorher senden, falls noch benötigt.' },
   'signout.confirm': { en: 'Delete drafts and sign out', de: 'Entwürfe löschen und abmelden' },
-  'role.physician': { en: 'Physician', de: 'Ärztin/Arzt' },
-  'role.attending': { en: 'Attending', de: 'Oberärztin/-arzt' },
   'lang.switch': { en: 'Deutsch', de: 'English' },
   'lang.label': { en: 'Sprache wechseln', de: 'Switch language' },
   'cancel': { en: 'Cancel', de: 'Abbrechen' },
   'loading': { en: 'Loading …', de: 'Lädt …' },
 
-  // demo controls
-  'demo.title': { en: 'Demo controls', de: 'Demo-Steuerung' },
-  'demo.offline': { en: 'Simulate offline', de: 'Offline simulieren' },
-  'demo.offlineOn': { en: 'Simulating: no connection', de: 'Simuliert: keine Verbindung' },
-  'demo.offlineOff': { en: 'Back online', de: 'Wieder online' },
-  'demo.reset': { en: 'Reset', de: 'Zurücksetzen' },
-  'demo.clock': { en: 'Clock', de: 'Uhr' },
-  'demo.note': { en: 'Synthetic patients only. Backend is mocked in the browser.', de: 'Nur synthetische Patient:innen. Backend im Browser simuliert.' },
-
   // login
   'login.tagline': { en: 'Bedside history & examination.', de: 'Anamnese und Untersuchung am Patientenbett.' },
-  'login.account': { en: 'Username or email', de: 'Benutzername oder E-Mail' },
+  'login.account': { en: 'Username', de: 'Benutzername' },
   'login.password': { en: 'Password', de: 'Passwort' },
-  'login.placeholder': { en: 'e.g. weber', de: 'z. B. weber' },
   'login.submit': { en: 'Sign in', de: 'Anmelden' },
   'login.error': { en: 'Unknown user or wrong password', de: 'Unbekanntes Konto oder falsches Passwort' },
-  'login.demo': { en: 'Demo accounts', de: 'Demo-Konten' },
-  'login.demoHint': { en: 'Any password works. Tap to fill in.', de: 'Jedes Passwort funktioniert. Antippen zum Ausfüllen.' },
+  'login.offline': { en: 'No connection to the server.', de: 'Keine Verbindung zum Server.' },
+  'login.failed': { en: 'The server could not be reached. Please try again.', de: 'Der Server ist nicht erreichbar. Bitte erneut versuchen.' },
   'login.fine': {
     en: 'Course prototype. Synthetic patients only, never real patient data. In a hospital this would be the hospital login (SSO).',
     de: 'Kursprototyp. Nur synthetische Patient:innen, niemals echte Patientendaten. In der Klinik wäre dies die Klinik-Anmeldung (SSO).' },
@@ -76,10 +64,7 @@ const STRINGS = {
   'template.title': { en: 'New case: choose a template', de: 'Neuer Fall: Vorlage wählen' },
   'template.offline': { en: 'No connection, and no forms loaded on this device yet.', de: 'Keine Verbindung, und auf diesem Gerät sind noch keine Formulare geladen.' },
   'template.none': { en: 'The server has no forms.', de: 'Der Server hat keine Formulare.' },
-  'template.main': { en: 'Main template', de: 'Hauptvorlage' },
-  'template.more': { en: 'Specialty templates', de: 'Fachvorlagen' },
   // Optional short subtitle per form in "New case", by Questionnaire.id. Forms without one show their sections.
-  'template.ed-general.hint': { en: 'History and examination', de: 'Anamnese und Untersuchung' },
   'template.ed-surgery.hint': { en: 'Surgical patients', de: 'Chirurgische Patient:innen' },
   'template.thyroid-ultrasound.hint': { en: 'Draft: nodules with TI-RADS, lymph nodes', de: 'Entwurf: Knoten mit TI-RADS, Lymphknoten' },
 
@@ -115,14 +100,11 @@ const STRINGS = {
 
   // dashboard
   'dash.title': { en: 'Cases', de: 'Fälle' },
-  'dash.subAttending': { en: 'All cases of the department', de: 'Alle Fälle der Abteilung' },
-  'dash.subPhysician': { en: 'Your cases', de: 'Ihre Fälle' },
+  'dash.sub': { en: 'All cases on the server', de: 'Alle Fälle auf dem Server' },
   'dash.search': { en: 'Search name, complaint, room …', de: 'Name, Leitsymptom, Zimmer suchen …' },
   'dash.open': { en: 'Open', de: 'Offen' },
   'dash.inHis': { en: 'In HIS', de: 'Im KIS' },
   'dash.all': { en: 'All', de: 'Alle' },
-  'dash.allPhysicians': { en: 'All physicians', de: 'Alle Ärzt:innen' },
-  'dash.mine': { en: 'My cases', de: 'Meine Fälle' },
   'dash.kpiOpen': { en: 'open', de: 'offen' },
   'dash.kpiToday': { en: 'created in the last 12 h', de: 'in den letzten 12 h erstellt' },
   'dash.kpiHis': { en: 'in HIS, awaiting deletion', de: 'im KIS, Löschung ausstehend' },
@@ -130,7 +112,7 @@ const STRINGS = {
   'dash.col.complaint': { en: 'Chief complaint', de: 'Leitsymptom' },
   'dash.col.location': { en: 'Location', de: 'Ort' },
   'dash.col.template': { en: 'Template', de: 'Vorlage' },
-  'dash.col.physician': { en: 'Physician', de: 'Ärzt:in' },
+  'dash.col.physician': { en: 'Created by', de: 'Erstellt von' },
   'dash.col.updated': { en: 'Updated', de: 'Geändert' },
   'dash.col.status': { en: 'Status', de: 'Status' },
   'dash.noMatch': { en: 'No cases match.', de: 'Keine passenden Fälle.' },
@@ -148,7 +130,6 @@ const STRINGS = {
   'dash.tab.case': { en: 'Case', de: 'Fall' },
   'dash.tab.text': { en: 'Free text', de: 'Freitext' },
   'dash.tab.fhir': { en: 'FHIR', de: 'FHIR' },
-  'dash.tab.audit': { en: 'Audit log', de: 'Protokoll' },
   'dash.locked': { en: 'This case is in the HIS and locked here. The HIS entry is the official record.', de: 'Dieser Fall ist im KIS und hier gesperrt. Der KIS-Eintrag ist die offizielle Dokumentation.' },
   'dash.save': { en: 'Save changes', de: 'Änderungen speichern' },
   'dash.saved': { en: 'Changes saved on the server', de: 'Änderungen auf dem Server gespeichert' },
@@ -163,10 +144,6 @@ const STRINGS = {
   'dash.copyJson': { en: 'Copy JSON', de: 'JSON kopieren' },
   'dash.jsonCopied': { en: 'JSON copied', de: 'JSON kopiert' },
   'dash.fhirNote': { en: 'The QuestionnaireResponse as stored on the server.', de: 'Die QuestionnaireResponse, wie sie auf dem Server gespeichert ist.' },
-  'dash.auditNote': { en: 'Every access and change is logged with user and time. The log holds case ids only, no patient data.', de: 'Jeder Zugriff und jede Änderung wird mit Nutzer:in und Zeit protokolliert. Das Protokoll enthält nur Fall-IDs, keine Patientendaten.' },
-  'dash.col.time': { en: 'Time', de: 'Zeit' },
-  'dash.col.user': { en: 'User', de: 'Nutzer:in' },
-  'dash.col.action': { en: 'Action', de: 'Aktion' },
 };
 
 function initialLang() {

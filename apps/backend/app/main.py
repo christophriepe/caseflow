@@ -78,16 +78,11 @@ NO_CACHE = {"Cache-Control": "no-cache"}
 
 @app.get("/", include_in_schema=False)
 def web_app() -> FileResponse:
-    """The web app (apps/web/index.html)."""
+    """The web app (apps/web/index.html). Served without login; the app has its own login form."""
     return FileResponse(config.WEB_DIR / "index.html", headers=NO_CACHE)
 
 
 # Only the folders the web app loads, so README.md and tools/ are not served.
+# Served without login (see auth.is_public): they hold no data. The forms come from /api/questionnaires.
 app.mount("/src", StaticFiles(directory=config.WEB_DIR / "src"), name="web-src")
 app.mount("/styles", StaticFiles(directory=config.WEB_DIR / "styles"), name="web-styles")
-# src/config.js fetches forms from ../../packages/form-definitions/questionnaires/*.json
-app.mount(
-    "/packages/form-definitions/questionnaires",
-    StaticFiles(directory=config.QUESTIONNAIRE_DIR),
-    name="questionnaire-files",
-)

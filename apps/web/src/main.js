@@ -1,8 +1,8 @@
-// App shell: header, routing, demo controls.
+// App shell: header, routing.
 // Routes hold no patient data and no case ids (#login, #shift, #case, #dashboard); the current
 // draft or case lives in memory only.
 
-import { h, clear, clock, confirmDialog, toast, fmtTime } from './lib/dom.js';
+import { h, clear, confirmDialog, toast } from './lib/dom.js';
 import { t } from './lib/i18n.js';
 import { CONFIG } from './config.js';
 import { session } from './auth/session.js';
@@ -13,7 +13,6 @@ import { loadForm } from './features/case-form/forms.js';
 import { renderCaseList } from './features/case-form/case-list.js';
 import { renderWizard } from './features/case-form/wizard.js';
 import { renderDashboard } from './features/dashboard/dashboard.js';
-import { mockNet } from './api/mock-server.js';
 
 const ui = { draftId: null, caseId: undefined, wizard: null };
 const appRoot = document.getElementById('app');
@@ -61,7 +60,6 @@ function showLogin() {
   const main = h('main', { id: 'main' });
   clear(appRoot, main);
   renderLogin(main, () => route(isDesktop() ? '#dashboard' : '#shift'));
-  paintDemoBar();
 }
 
 function header(hash) {
@@ -75,12 +73,12 @@ function header(hash) {
       h('a', { href: '#dashboard', 'aria-current': onDash ? 'page' : null }, t('nav.dashboard'))),
     h('div', { class: 'header-right' },
       // Connection status only when it matters: offline (sending and sent cases unavailable)
-      mockNet.offline && h('span', { class: 'net off', role: 'status', title: t('net.label') }, t('net.offline')),
+      !navigator.onLine && h('span', { class: 'net off', role: 'status', title: t('net.label') }, t('net.offline')),
       expired && h('span', { class: 'pill pill-draft', title: t('session.expiredHint') }, t('session.expired')),
-      langButton(() => { render(); paintDemoBar(); }),
+      langButton(() => render()),
       h('span', { class: 'user-chip' },
         h('span', { class: 'avatar', 'aria-hidden': 'true' }, initials(u.name)),
-        h('span', { class: 'user-text' }, h('strong', null, u.name), h('span', { class: 'muted small' }, t(`role.${u.role}`)))),
+        h('span', { class: 'user-text' }, h('strong', null, u.name))),
       h('button', { class: 'btn btn-ghost btn-sm', onclick: signOut }, t('signout'))));
 }
 
@@ -100,32 +98,17 @@ async function signOut() {
   showLogin();
 }
 
-// Demo controls: simulate dropped connections and fast-forward time to show draft expiry.
-let demoBar = null;
-function paintDemoBar() {
-  const open = demoBar?.open || false;
-  demoBar?.remove();
-  const label = h('span', { class: 'small' });
-  const paint = () => { label.textContent = `${t('demo.clock')} ${fmtTime(clock.now())}${clock.offset ? ` (+${Math.round(clock.offset / 3600000)} h)` : ''}`; };
-  const shift = (ms) => { clock.offset = ms == null ? 0 : clock.offset + ms; paint(); if (session.user) render(); };
-  demoBar = h('details', { class: 'demo-bar', open },
-    h('summary', null, t('demo.title')),
-    h('div', { class: 'demo-bar-body' },
-      h('label', { class: 'toggle' }, h('input', { type: 'checkbox', checked: mockNet.offline, onchange: (e) => {
-        mockNet.offline = e.target.checked;
-        toast(mockNet.offline ? t('demo.offlineOn') : t('demo.offlineOff'));
-        if (session.user) render();
-      } }), ` ${t('demo.offline')}`),
-      h('div', { class: 'row' },
-        h('button', { class: 'btn btn-sm', onclick: () => shift(3600000) }, '+1 h'),
-        h('button', { class: 'btn btn-sm', onclick: () => shift(11 * 3600000) }, '+11 h'),
-        h('button', { class: 'btn btn-sm btn-ghost', onclick: () => shift(null) }, t('demo.reset'))),
-      label,
-      h('p', { class: 'muted small' }, t('demo.note'))));
-  paint();
-  document.body.append(demoBar);
-}
+// The backend rejected the login (e.g. the password was changed on the server): sign in again.
+// Drafts stay on the device and are shown again after signing in with the same user.
+window.addEventListener('caseflow:auth-required', () => {
+  if (!session.user) return;
+  session.signOut();
+  toast(t('session.signInAgain'), 'warn');
+  showLogin();
+});
+// Show or hide the offline marker in the header
+window.addEventListener('online', () => session.user && render());
+window.addEventListener('offline', () => session.user && render());
 
 window.addEventListener('hashchange', render);
-paintDemoBar();
 render();

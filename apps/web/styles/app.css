@@ -154,10 +154,6 @@ textarea.input { resize: vertical; min-height: 5.5rem; }
 .login-card { width: min(420px, 100%); background: var(--surface); border-radius: 16px; padding: 1.75rem 1.5rem; box-shadow: var(--shadow); display: grid; gap: .75rem; }
 .login-form { display: grid; gap: .4rem; margin-top: .5rem; }
 .login-form .btn { margin-top: .75rem; }
-.demo-accounts { border-top: 1px solid var(--line); padding-top: .75rem; }
-.demo-accounts summary { cursor: pointer; font-weight: 600; color: var(--ink-2); }
-.demo-user { color: var(--ink); display: grid; width: 100%; text-align: left; padding: .55rem .75rem; margin-top: .35rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); font: inherit; cursor: pointer; }
-.demo-user:hover { border-color: var(--primary); }
 .fineprint { font-size: .78rem; color: var(--ink-3); margin: 0; }
 
 /* ---------- form fields (shared by phone and desktop) ---------- */
@@ -244,7 +240,6 @@ textarea.input { resize: vertical; min-height: 5.5rem; }
 .case-table tbody tr:hover { background: var(--surface-2); }
 .case-table tr.selected { background: var(--primary-soft); box-shadow: inset 3px 0 0 var(--primary); }
 .case-table .clip { max-width: 220px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.case-table.audit tbody tr { cursor: default; }
 @media (max-width: 1700px) { .case-table th:nth-child(4), .case-table td:nth-child(4) { display: none; } }
 @media (max-width: 1350px) and (min-width: 900px) { .case-table th:nth-child(3), .case-table td:nth-child(3) { display: none; } }
 @media (max-width: 600px) { .case-table th:nth-child(5), .case-table td:nth-child(5), .case-table th:nth-child(6), .case-table td:nth-child(6) { display: none; } }
@@ -270,15 +265,6 @@ textarea.input { resize: vertical; min-height: 5.5rem; }
 .report { min-height: 420px; white-space: pre-wrap; }
 .json { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); padding: 1rem; border-radius: var(--radius-sm); font: .8rem/1.5 var(--mono); overflow: auto; max-height: 60vh; margin: 0; }
 
-/* ---------- demo controls ---------- */
-.demo-bar { position: fixed; right: .75rem; bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 30; background: var(--surface); color: var(--ink); border: 1px solid var(--line-2); border-radius: var(--radius); box-shadow: var(--shadow); font-size: .88rem; max-width: 240px; }
-.demo-bar summary { padding: .45rem .8rem; cursor: pointer; font-weight: 600; list-style: none; }
-.demo-bar summary::before { content: "⚙ "; }
-.demo-bar-body { padding: 0 .8rem .8rem; display: grid; gap: .5rem; }
-.demo-bar .btn { background: var(--surface-2); }
-.demo-bar .row { display: flex; gap: .35rem; }
-.toggle { display: flex; align-items: center; gap: .35rem; cursor: pointer; }
-@media (min-width: 900px) { .demo-bar { bottom: 1rem; right: auto; left: 1rem; } }
 
 /* ---------- polish ---------- */
 .skip-link { position: absolute; left: -999px; top: .5rem; z-index: 60; background: var(--surface); color: var(--ink); border: 2px solid var(--primary); padding: .5rem .75rem; border-radius: var(--radius-sm); }
@@ -293,8 +279,6 @@ textarea.input { resize: vertical; min-height: 5.5rem; }
 .avatar { width: 32px; height: 32px; border-radius: 50%; display: inline-grid; place-items: center; flex: none; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: .8rem; }
 .user-chip { display: flex; align-items: center; gap: .5rem; text-align: left; }
 .user-text { display: grid; line-height: 1.15; text-align: center; }
-.demo-user { display: flex; align-items: center; gap: .65rem; }
-.demo-user-text { display: grid; }
 
 .new-case { gap: .5rem; }
 .plus { position: relative; width: 14px; height: 14px; flex: none; }
@@ -353,9 +337,6 @@ textarea.input { resize: vertical; min-height: 5.5rem; }
 
 .template { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
 .template-text { display: grid; gap: .15rem; }
-.template-main { border: 1.5px solid var(--primary); background: var(--primary-soft); min-height: 72px; }
-.template-main strong { font-size: 1.05rem; }
-.template-sep { margin-top: .5rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
 
 /* ordinal slider (choice with slider control) */
 .slider-track { flex: 1; display: grid; }

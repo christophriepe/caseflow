@@ -6,6 +6,7 @@ from starlette.routing import Mount, WebSocketRoute
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
 from app import config
+from app.auth import is_public
 from app.main import app
 from app.passwords import check_format, hash_password, verify_password
 
@@ -58,6 +59,7 @@ def every_request():
 
 
 def test_every_route_needs_login(client):
+    """Everything except the web app's own files (GET/HEAD of /, /src, /styles)."""
     client.auth = None
     requests = every_request()
     # Safety net for the walk itself: every documented API path must have been found.
@@ -65,12 +67,50 @@ def test_every_route_needs_login(client):
     for path in app.openapi()["paths"]:
         assert path.replace("{", "").replace("}", "") in found, f"every_request() missed {path}"
     for method, path in requests:
-        assert_challenge(client.request(method, path))
+        if not is_public(method, path):
+            assert_challenge(client.request(method, path))
+
+
+@pytest.mark.parametrize("path", ["/", "/src/main.js", "/styles/app.css"])
+def test_web_app_files_need_no_login(client, path):
+    """The app shell holds no data; the app shows its own login form."""
+    client.auth = None
+    assert client.get(path).status_code == 200
+    assert client.head(path).status_code != 401  # "/" has no HEAD route (405), but no login either
 
 
 @pytest.mark.parametrize("path", [
-    "/", "/src/main.js", "/styles/app.css",
-    "/packages/form-definitions/questionnaires/ed-surgery.json",
+    "/src/../api/cases", "/src/%2e%2e/api/cases",  # no way out of the public folders
+    "/styles/../../app/data",
+])
+def test_public_folders_do_not_leak(client, path):
+    client.auth = None
+    r = client.get(path)
+    assert r.status_code in (401, 404)
+    assert "entry" not in r.text
+
+
+@pytest.mark.parametrize("method", ["POST", "PUT", "DELETE", "PATCH"])
+def test_web_app_files_only_get(client, method):
+    client.auth = None
+    assert client.request(method, "/src/main.js").status_code == 401
+
+
+def test_app_requests_get_no_browser_popup(client):
+    """With X-Requested-With: XMLHttpRequest (sent by the web app) a 401 has no challenge,
+    so the browser shows no login dialog of its own."""
+    client.auth = None
+    r = client.get("/api/cases", headers={"X-Requested-With": "XMLHttpRequest"})
+    assert r.status_code == 401
+    assert "www-authenticate" not in r.headers
+    assert r.json()["issue"][0]["code"] == "login"
+    bad = {**basic(f"{TEST_USER}:wrong"), "X-Requested-With": "XMLHttpRequest"}
+    assert "www-authenticate" not in client.get("/api/cases", headers=bad).headers
+    good = {**GOOD, "X-Requested-With": "XMLHttpRequest"}
+    assert client.get("/api/cases", headers=good).status_code == 200
+
+
+@pytest.mark.parametrize("path", [
     "/api/docs", "/api/openapi.json",
     "/api/cases/abc.js",   # what NPM's "Cache Assets" let through
     "/does-not-exist",     # no route at all: still 401, not 404
@@ -103,7 +143,6 @@ def test_bad_credentials(client, headers):
 
 def test_good_credentials(client):
     assert client.get("/api/cases").status_code == 200
-    assert client.get("/").status_code == 200
 
 
 def test_scheme_is_case_insensitive(client):

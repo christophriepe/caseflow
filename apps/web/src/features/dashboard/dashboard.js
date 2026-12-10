@@ -5,13 +5,12 @@ import { h, clear, clock, fmtDateTime, toast, confirmDialog } from '../../lib/do
 import { t } from '../../lib/i18n.js';
 import { CONFIG } from '../../config.js';
 import { api, OfflineError } from '../../api/client.js';
-import { session } from '../../auth/session.js';
 import { caseSummary, answersFromResponse, buildResponse, itemText, formTitle } from '../../lib/questionnaire.js';
 import { summaryText } from '../../components/case-summary.js';
 import { createRenderer } from '../case-form/renderer.js';
 import { formForCanonical } from '../case-form/forms.js';
 
-const state = { filter: 'open', scope: 'all', search: '', selected: null, tab: 'case' };
+const state = { filter: 'open', search: '', selected: null, tab: 'case' };
 
 function segmented(options, current, onPick, label) {
   const wrap = h('div', { class: 'seg seg-sm', role: 'group', 'aria-label': label });
@@ -22,7 +21,6 @@ function segmented(options, current, onPick, label) {
 
 export async function renderDashboard(root, nav, selectId) {
   if (selectId !== undefined) state.selected = selectId;
-  const user = session.user;
   const listEl = h('div', { class: 'dash-list', 'aria-busy': 'true' }, h('p', { class: 'muted pad' }, t('loading')));
   const detailEl = h('div', { class: 'dash-detail' });
   const kpiEl = h('div', { class: 'kpis' });
@@ -30,14 +28,12 @@ export async function renderDashboard(root, nav, selectId) {
   const toolbar = h('div', { class: 'dash-toolbar' },
     h('input', { class: 'input search', type: 'search', placeholder: t('dash.search'), 'aria-label': t('dash.search'), value: state.search,
       oninput: (e) => { state.search = e.target.value; paintList(); } }),
-    segmented([['open', t('dash.open')], ['transferred', t('dash.inHis')], ['all', t('dash.all')]], state.filter, (v) => { state.filter = v; paintList(); }, t('dash.col.status')),
-    user.role === 'attending' && h('select', { class: 'input input-sm', 'aria-label': t('dash.col.physician'), onchange: (e) => { state.scope = e.target.value; paintList(); } },
-      h('option', { value: 'all', selected: state.scope === 'all' }, t('dash.allPhysicians')), h('option', { value: 'mine', selected: state.scope === 'mine' }, t('dash.mine'))));
+    segmented([['open', t('dash.open')], ['transferred', t('dash.inHis')], ['all', t('dash.all')]], state.filter, (v) => { state.filter = v; paintList(); }, t('dash.col.status')));
 
   clear(root, h('div', { class: `page dashboard ${state.selected ? 'has-selection' : ''}` },
     h('div', { class: 'dash-left' },
       h('div', { class: 'page-head' }, h('div', null, h('h1', null, t('dash.title')),
-        h('p', { class: 'muted' }, user.role === 'attending' ? t('dash.subAttending') : t('dash.subPhysician')))),
+        h('p', { class: 'muted' }, t('dash.sub')))),
       kpiEl, toolbar, listEl),
     detailEl));
 
@@ -69,7 +65,6 @@ export async function renderDashboard(root, nav, selectId) {
     const term = state.search.toLowerCase();
     const shown = cases
       .filter((c) => state.filter === 'all' || (state.filter === 'open' ? c.status !== 'transferred' : c.status === 'transferred'))
-      .filter((c) => state.scope === 'all' || c.authorId === user.id)
       .filter((c) => !term || [c.summary.name, c.summary.complaint, c.summary.location, c.authorName].join(' ').toLowerCase().includes(term))
       .sort((a, b) => b.updated - a.updated);
     const cols = ['patient', 'complaint', 'location', 'template', 'physician', 'updated', 'status'];
@@ -123,7 +118,7 @@ function statusPill(c) {
 async function renderDetail(el, c, actions) {
   const q = c.questionnaire;
   const deleteAt = c.transferredAt ? c.transferredAt + CONFIG.retentionDays * 86400000 : null;
-  const tabs = ['case', 'text', 'fhir', 'audit'];
+  const tabs = ['case', 'text', 'fhir'];
   const tabBody = h('div', { class: 'tab-body', role: 'tabpanel' });
   const tabBar = h('div', { class: 'tabs', role: 'tablist' }, tabs.map((k) =>
     h('button', { role: 'tab', 'aria-selected': String(state.tab === k), onclick: () => {
@@ -156,7 +151,6 @@ async function renderDetail(el, c, actions) {
       if (state.tab === 'case') return paintCase();
       if (state.tab === 'text') return await paintText();
       if (state.tab === 'fhir') return await paintFhir();
-      if (state.tab === 'audit') return await paintAudit();
     } catch (e) {
       clear(tabBody, h('div', { class: 'banner banner-offline' }, e instanceof OfflineError ? t('dash.needsConn') : e.message));
     }
@@ -214,15 +208,6 @@ async function renderDetail(el, c, actions) {
         } }, t('dash.download'))),
       h('p', { class: 'muted small' }, t('dash.fhirNote'), ' ', h('code', null, 'QuestionnaireResponse')),
       h('pre', { class: 'json', tabindex: '0' }, json));
-  }
-
-  async function paintAudit() {
-    const events = await api.audit(c.id);
-    clear(tabBody,
-      h('p', { class: 'muted small' }, t('dash.auditNote')),
-      h('table', { class: 'case-table audit' },
-        h('thead', null, h('tr', null, ['time', 'user', 'action'].map((k) => h('th', { scope: 'col' }, t(`dash.col.${k}`))))),
-        h('tbody', null, events.map((e) => h('tr', null, h('td', { class: 'nowrap' }, fmtDateTime(e.at)), h('td', null, e.userName), h('td', { class: 'mono' }, e.action))))));
   }
 
   paintTab();
