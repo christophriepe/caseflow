@@ -3872,180 +3872,180 @@
             }
           ]
         },
-        { "linkId": "examination-other", "text": "Weitere Befunde", "type": "text" },
+        { "linkId": "examination-other", "text": "Weitere Befunde", "type": "text" }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung",
+      "type": "group",
+      "item": [
         {
-          "linkId": "assessment",
-          "text": "Beurteilung und Procedere",
-          "type": "group",
-          "item": [
+          "linkId": "working-diagnosis",
+          "text": "Verdachtsdiagnose",
+          "type": "open-choice",
+          "answerOption": [
             {
-              "linkId": "working-diagnosis",
-              "text": "Verdachtsdiagnose",
-              "type": "open-choice",
-              "answerOption": [
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "85189001",
-                    "display": "Acute appendicitis",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Appendizitis" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "65275009",
-                    "display": "Acute cholecystitis",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Cholezystitis" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "37389005",
-                    "display": "Biliary colic",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Gallenkolik (Cholezystolithiasis)" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "30093007",
-                    "display": "Calculus of bile duct",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Choledocholithiasis" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "197456007",
-                    "display": "Acute pancreatitis",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Pankreatitis" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "111359004",
-                    "display": "Diverticulitis of colon",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Divertikulitis" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "81060008",
-                    "display": "Intestinal obstruction",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Ileus" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "196809009",
-                    "display": "Irreducible inguinal hernia",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Inkarzerierte Leistenhernie" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "396232000",
-                    "display": "Inguinal hernia",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leistenhernie" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "88169003",
-                    "display": "Peptic ulcer with perforation",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Ulkusperforation" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "91489000",
-                    "display": "Acute vascular insufficiency of intestine",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Mesenterialischämie" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "74474003",
-                    "display": "Gastrointestinal hemorrhage",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Gastrointestinale Blutung" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "31928004",
-                    "display": "Abscess of skin and/or subcutaneous tissue",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hautabszess" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "82127005",
-                    "display": "Perianal abscess",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Perianalabszess" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "30037006",
-                    "display": "Anal fissure",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Analfissur" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "26373009",
-                    "display": "Thrombosed external hemorrhoids",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Perianalvenenthrombose" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "125643001",
-                    "display": "Open wound",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Offene Wunde" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "267064002",
-                    "display": "Retention of urine",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Harnverhalt" }] }] }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "21522001",
-                    "display": "Abdominal pain",
-                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unklare Bauchschmerzen" }] }] }
-                  }
-                }
-              ],
-              "extension": [
-                {
-                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
-                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-working-diagnosis" } }]
-                }
-              ]
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "85189001",
+                "display": "Acute appendicitis",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Appendizitis" }] }] }
+              }
             },
-            { "linkId": "procedure-plan", "text": "Procedere", "type": "text" }
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "65275009",
+                "display": "Acute cholecystitis",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Cholezystitis" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "37389005",
+                "display": "Biliary colic",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Gallenkolik (Cholezystolithiasis)" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "30093007",
+                "display": "Calculus of bile duct",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Choledocholithiasis" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "197456007",
+                "display": "Acute pancreatitis",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Pankreatitis" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "111359004",
+                "display": "Diverticulitis of colon",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Divertikulitis" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "81060008",
+                "display": "Intestinal obstruction",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Ileus" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "196809009",
+                "display": "Irreducible inguinal hernia",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Inkarzerierte Leistenhernie" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "396232000",
+                "display": "Inguinal hernia",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leistenhernie" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "88169003",
+                "display": "Peptic ulcer with perforation",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Ulkusperforation" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "91489000",
+                "display": "Acute vascular insufficiency of intestine",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Akute Mesenterialischämie" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "74474003",
+                "display": "Gastrointestinal hemorrhage",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Gastrointestinale Blutung" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "31928004",
+                "display": "Abscess of skin and/or subcutaneous tissue",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hautabszess" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "82127005",
+                "display": "Perianal abscess",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Perianalabszess" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "30037006",
+                "display": "Anal fissure",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Analfissur" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "26373009",
+                "display": "Thrombosed external hemorrhoids",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Perianalvenenthrombose" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "125643001",
+                "display": "Open wound",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Offene Wunde" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "267064002",
+                "display": "Retention of urine",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Harnverhalt" }] }] }
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "21522001",
+                "display": "Abdominal pain",
+                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unklare Bauchschmerzen" }] }] }
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+              "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-working-diagnosis" } }]
+            }
           ]
-        }
+        },
+        { "linkId": "procedure-plan", "text": "Procedere", "type": "text" }
       ]
     }
   ]
