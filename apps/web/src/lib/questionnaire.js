@@ -111,6 +111,32 @@ export function isEnabled(item, answers, index) {
 
 export function canonical(q) { return `${q.url}|${q.version}`; }
 
+// "YYYY-MM-DDTHH:MM" (datetime-local input, local time) -> FHIR dateTime with seconds and offset
+export function localToFhirDateTime(local) {
+  const d = new Date(local);
+  const off = -d.getTimezoneOffset();
+  const pad = (n) => String(Math.trunc(Math.abs(n))).padStart(2, '0');
+  return `${local.slice(0, 16)}:00${off >= 0 ? '+' : '-'}${pad(off / 60)}:${pad(off % 60)}`;
+}
+
+// FHIR dateTime -> "YYYY-MM-DDTHH:MM" in local time for a datetime-local input ('' if none)
+export function fhirDateTimeToLocal(v) {
+  if (!v) return '';
+  if (!v.includes('T')) return `${v.slice(0, 10)}T00:00`; // date only
+  const d = new Date(v);
+  if (Number.isNaN(d.getTime())) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+// Item types with exactly one answer value type. Answers of another type (e.g. text typed into a
+// dateTime field by an older app version) are not sent, because the backend rejects them.
+const VALUE_KEY = {
+  boolean: 'valueBoolean', integer: 'valueInteger', decimal: 'valueDecimal', date: 'valueDate',
+  dateTime: 'valueDateTime', time: 'valueTime', string: 'valueString', text: 'valueString',
+};
+const fitsType = (it) => (a) => !VALUE_KEY[it.type] || VALUE_KEY[it.type] in a;
+
 // Answers -> QuestionnaireResponse.item. Disabled items and empty groups are left out (SDC behaviour);
 // the draft itself keeps them, so toggling a question back on does not lose input.
 export function buildItems(items, answers, index) {
@@ -122,8 +148,8 @@ export function buildItems(items, answers, index) {
       if (children.length) out.push({ linkId: it.linkId, text: it.text, item: children });
       continue;
     }
-    const ans = answers[it.linkId];
-    if (!ans?.length) continue;
+    const ans = (answers[it.linkId] || []).filter(fitsType(it));
+    if (!ans.length) continue;
     // FHIR R4: child items of a question go under answer.item, never next to answer (qrs-1)
     const nested = buildItems(it.item, answers, index);
     out.push({ linkId: it.linkId, text: it.text, answer: nested.length ? ans.map((a) => ({ ...a, item: nested })) : ans });
@@ -172,6 +198,10 @@ export function displayAnswer(a, item, { base = false } = {}) {
       return opt ? codingDisplay(opt.valueCoding) : v.v.display || v.v.code;
     }
     case 'Date': return new Date(v.v).toLocaleDateString(de ? 'de-DE' : 'en-GB');
+    case 'DateTime': return v.v.includes('T')
+      ? new Date(v.v).toLocaleString(de ? 'de-DE' : 'en-GB', { dateStyle: 'short', timeStyle: 'short' })
+      : new Date(v.v).toLocaleDateString(de ? 'de-DE' : 'en-GB');
+    case 'Time': return v.v.slice(0, 5);
     case 'Integer':
     case 'Decimal': return `${de ? String(v.v).replace('.', ',') : v.v}${unit ? ' ' + unit : ''}`;
     default: return String(v.v);

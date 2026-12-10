@@ -3,7 +3,7 @@
 
 import { h } from '../../lib/dom.js';
 import { t } from '../../lib/i18n.js';
-import { EXT, extValue, itemControl, unitOf, isEnabled, indexQuestionnaire, sameValue, itemText, codingDisplay, plainCoding, setFormLanguage } from '../../lib/questionnaire.js';
+import { EXT, extValue, itemControl, unitOf, isEnabled, indexQuestionnaire, sameValue, itemText, codingDisplay, plainCoding, setFormLanguage, fhirDateTimeToLocal, localToFhirDateTime } from '../../lib/questionnaire.js';
 
 export function createRenderer(questionnaire, answers, onChange, { readOnly = false } = {}) {
   const index = indexQuestionnaire(questionnaire);
@@ -68,6 +68,11 @@ export function createRenderer(questionnaire, answers, onChange, { readOnly = fa
       case 'decimal': return isSlider(item) ? sliderControl(item, id, cur) : numberControl(item, id, cur);
       case 'date': return h('input', { id, type: 'date', class: 'input', value: cur[0]?.valueDate || '', disabled: readOnly,
         onchange: (e) => set(item.linkId, e.target.value ? [{ valueDate: e.target.value }] : []) });
+      // FHIR dateTime with time needs seconds and a time zone; the input gives local "YYYY-MM-DDTHH:MM"
+      case 'dateTime': return h('input', { id, type: 'datetime-local', class: 'input', value: fhirDateTimeToLocal(cur[0]?.valueDateTime), disabled: readOnly,
+        onchange: (e) => set(item.linkId, e.target.value ? [{ valueDateTime: localToFhirDateTime(e.target.value) }] : []) });
+      case 'time': return h('input', { id, type: 'time', class: 'input', value: (cur[0]?.valueTime || '').slice(0, 5), disabled: readOnly,
+        onchange: (e) => set(item.linkId, e.target.value ? [{ valueTime: `${e.target.value}:00` }] : []) });
       case 'text': return h('textarea', { id, class: 'input', rows: 3, value: cur[0]?.valueString || '', disabled: readOnly,
         oninput: (e) => set(item.linkId, e.target.value.trim() ? [{ valueString: e.target.value }] : []) });
       default: return h('input', { id, type: 'text', class: 'input', value: cur[0]?.valueString || '', autocomplete: 'off', disabled: readOnly,
