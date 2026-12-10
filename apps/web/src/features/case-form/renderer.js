@@ -3,7 +3,7 @@
 
 import { h } from '../../lib/dom.js';
 import { t } from '../../lib/i18n.js';
-import { EXT, extValue, itemControl, unitOf, isEnabled, indexQuestionnaire, sameValue, itemText, codingDisplay, plainCoding, setFormLanguage, fhirDateTimeToLocal, localToFhirDateTime } from '../../lib/questionnaire.js';
+import { EXT, extValue, itemControl, unitOf, isEnabled, indexQuestionnaire, sameValue, itemText, codingDisplay, plainCoding, setFormLanguage, answerOptions, fhirDateTimeToLocal, localToFhirDateTime } from '../../lib/questionnaire.js';
 
 export function createRenderer(questionnaire, answers, onChange, { readOnly = false } = {}) {
   const index = indexQuestionnaire(questionnaire);
@@ -101,7 +101,7 @@ export function createRenderer(questionnaire, answers, onChange, { readOnly = fa
 
   // Choice: chips (single or multi). Long lists fall back to a <select>. open-choice adds a free-text "other".
   function choiceControl(item, id, cur) {
-    const opts = (item.answerOption || []).map((o) => ({
+    const opts = answerOptions(item, questionnaire).map((o) => ({
       value: o.valueCoding ? plainCoding(o.valueCoding) : o.valueString,
       key: o.valueCoding ? 'valueCoding' : 'valueString',
       label: o.valueCoding ? codingDisplay(o.valueCoding) : o.valueString,
@@ -120,6 +120,7 @@ export function createRenderer(questionnaire, answers, onChange, { readOnly = fa
       return sel;
     }
 
+    let otherInput = null;
     const wrap = h('div', { class: 'chips', id, role: multi ? 'group' : 'radiogroup' });
     const paint = () => wrap.querySelectorAll('.chip').forEach((b, i) =>
       b.setAttribute('aria-pressed', String(coded().some((a) => sameValue(a[opts[i].key], opts[i].value)))));
@@ -131,20 +132,25 @@ export function createRenderer(questionnaire, answers, onChange, { readOnly = fa
         else if (isOn) next = coded().filter((a) => !sameValue(a[o.key], o.value));
         else if (o.exclusive) next = [{ [o.key]: o.value }];
         else next = [...coded().filter((a) => !opts.some((x) => x.exclusive && sameValue(a[x.key], x.value))), { [o.key]: o.value }];
-        const oth = other();
+        // An exclusive option stands alone, so it also clears the free-text "other"
+        const oth = o.exclusive && !isOn ? null : other();
+        if (!oth && otherInput) otherInput.value = '';
         set(item.linkId, oth && (multi || !next.length) ? [...next, oth] : next);
         paint();
       } }, o.label)));
     paint();
 
     if (item.type === 'open-choice') {
-      wrap.append(h('input', { type: 'text', class: 'input chip-other', placeholder: t('form.other'), value: other()?.valueString || '', disabled: readOnly,
+      const isExclusive = (a) => opts.some((x) => x.exclusive && sameValue(a[x.key], x.value));
+      otherInput = h('input', { type: 'text', class: 'input chip-other', placeholder: t('form.other'), value: other()?.valueString || '', disabled: readOnly,
         oninput: (e) => {
           const txt = e.target.value.trim();
-          const base = multi ? coded() : txt ? [] : coded();
+          // Free text next to other options, but never next to an exclusive one (e.g. "normal")
+          const base = multi ? (txt ? coded().filter((a) => !isExclusive(a)) : coded()) : txt ? [] : coded();
           set(item.linkId, txt ? [...base, { valueString: txt }] : base);
-          if (!multi) paint();
-        } }));
+          paint();
+        } });
+      wrap.append(otherInput);
     }
     return wrap;
   }

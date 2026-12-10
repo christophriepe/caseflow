@@ -36,7 +36,8 @@ export function extractTemplates(q, item) {
 // Questionnaire._title and Coding._display. The form's base language is Questionnaire.language.
 const TRANSLATION = 'http://hl7.org/fhir/StructureDefinition/translation';
 let baseLang = 'de';
-export function setFormLanguage(q) { baseLang = (q.language || 'de').slice(0, 2); }
+let currentForm = null; // for answer options from contained ValueSets in displayAnswer
+export function setFormLanguage(q) { baseLang = (q.language || 'de').slice(0, 2); currentForm = q; }
 
 function translated(base, primitiveExt, lang = i18n.lang) {
   if (!primitiveExt || lang === baseLang) return base;
@@ -49,6 +50,29 @@ export const formTitle = (q) => translated(q.title, q._title);
 export const codingDisplay = (c) => translated(c.display || c.code, c._display);
 // Coding for storing in answers: without the translation extensions
 export const plainCoding = (c) => ({ system: c.system, code: c.code, display: c.display });
+
+// The answer options of a choice item: its answerOption, or the concepts of a ValueSet contained in
+// the form (answerValueSet "#id"). A concept becomes a Coding like an answerOption's: display in the
+// form's base language (from its designations), the other languages as translations.
+export function answerOptions(item, q) {
+  if (item.answerOption?.length) return item.answerOption;
+  const ref = item.answerValueSet;
+  if (!ref?.startsWith('#')) return [];
+  const vs = (q?.contained || []).find((r) => r.resourceType === 'ValueSet' && r.id === ref.slice(1));
+  if (!vs) return [];
+  const base = (q.language || 'de').slice(0, 2);
+  return (vs?.compose?.include || []).flatMap((inc) => (inc.concept || []).map((c) => {
+    // concept.display has no language of its own; terminologies such as SNOMED CT use English
+    const texts = { en: c.display, ...Object.fromEntries((c.designation || [])
+      .filter((d) => d.language && d.value).map((d) => [d.language.slice(0, 2), d.value])) };
+    const others = Object.entries(texts).filter(([l, v]) => l !== base && v);
+    return { valueCoding: {
+      system: inc.system, code: c.code, display: texts[base] || c.display || c.code,
+      ...(others.length && { _display: { extension: others.map(([l, v]) => ({ url: TRANSLATION,
+        extension: [{ url: 'lang', valueCode: l }, { url: 'content', valueString: v }] })) } }),
+    } };
+  }));
+}
 
 export const itemControl = (item) => extValue(item, EXT.itemControl)?.coding?.[0]?.code;
 export const unitOf = (item) => extValue(item, EXT.unit);
@@ -194,7 +218,7 @@ export function displayAnswer(a, item, { base = false } = {}) {
     case 'Boolean': return v.v ? (de ? 'ja' : 'yes') : (de ? 'nein' : 'no');
     case 'Coding': {
       if (base) return v.v.display || v.v.code;
-      const opt = item?.answerOption?.find((o) => o.valueCoding && sameValue(o.valueCoding, v.v));
+      const opt = answerOptions(item || {}, currentForm).find((o) => o.valueCoding && sameValue(o.valueCoding, v.v));
       return opt ? codingDisplay(opt.valueCoding) : v.v.display || v.v.code;
     }
     case 'Date': return new Date(v.v).toLocaleDateString(de ? 'de-DE' : 'en-GB');
