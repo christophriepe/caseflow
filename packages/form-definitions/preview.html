@@ -900,7 +900,7 @@ function renderStats() {
   })(Q.item);
   const stat = (n, l, cls) => h("div", { class: "stat" + (cls ? " " + cls : "") }, h("b", {}, String(n)), " " + l);
   $("stats").replaceChildren(stat(fields, "Felder"), stat(groups, "Gruppen"), stat(coded, "mit Code"),
-    local ? stat(local, "mit Platzhalter-Codes", "warn") : null);
+    ...(local ? [stat(local, "mit Platzhalter-Codes", "warn")] : []));
 }
 
 function showError(msg) {

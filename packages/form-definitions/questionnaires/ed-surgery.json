@@ -408,14 +408,15 @@
     {
       "resourceType": "Observation",
       "id": "tpl-care-level",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(system = 'http://fhir.de/CodeSystem/bfarm/ops')" }],
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "social-history", "display": "Social History" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "80391-6", "display": "Pflegegrad [Typ]" }] },
+      "code": { "text": "Pflegegrad" },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
       "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
-      "valueCodeableConcept": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] }] }
+      "valueCodeableConcept": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }] }
     },
     {
       "resourceType": "Observation",
@@ -628,7 +629,7 @@
     {
       "resourceType": "Observation",
       "id": "tpl-lab-findings-coded",
-      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code != '17621005')" }],
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
       "code": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }] },
@@ -1271,7 +1272,7 @@
   "subjectType": ["Patient"],
   "date": "2026-12-09",
   "publisher": "CaseFlow",
-  "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. The FHIR R4 resources a case becomes are defined in this Questionnaire with SDC template-based extraction (SDC 4.0.0): every resource has a contained template, referenced by a templateExtract extension on the item it is extracted from (Encounter: on the root). Patient, Encounter, Location and the chief-complaint Condition get their fullUrl from extractAllocateId variables, so the other resources can reference them. Beyond SDC: a templateExtractContext on a template's root element decides whether the resource is extracted (no result: none, several: one per result). item.definition is kept as metadata only (the web app finds the identifying fields with it); it triggers no extraction. docs/mapping/ed-surgery.csv documents every field and its IPS section; the templates here are binding. All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. Answers coded with caseflow-local are placeholders.",
+  "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. The FHIR R4 resources a case becomes are defined in this Questionnaire with SDC template-based extraction (SDC 4.0.0): every resource has a contained template, referenced by a templateExtract extension on the item it is extracted from (Encounter: on the root). Patient, Encounter, Location and the chief-complaint Condition get their fullUrl from extractAllocateId variables, so the other resources can reference them. Beyond SDC: a templateExtractContext on a template's root element decides whether the resource is extracted (no result: none, several: one per result). item.definition is kept as metadata only (the web app finds the identifying fields with it); it triggers no extraction. docs/mapping/ed-surgery.csv documents every field and its IPS section; the templates here are binding. All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. There are no local codes: Pflegegrad uses OPS 9-984.x (ValueSet pflegegrad-de, OPS 2026); answers without a fitting standard code (Douglasschmerz, Infektparameter erhöht, Laktat erhöht) are text answers.",
   "item": [
     {
       "linkId": "patient",
@@ -2772,7 +2773,6 @@
               "linkId": "care-level",
               "text": "Pflegegrad",
               "type": "choice",
-              "code": [{ "system": "http://loinc.org", "code": "80391-6", "display": "Pflegegrad [Typ]" }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2780,12 +2780,68 @@
                 }
               ],
               "answerOption": [
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-none", "display": "Kein Pflegegrad" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-1", "display": "Pflegegrad 1" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-2", "display": "Pflegegrad 2" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-3", "display": "Pflegegrad 3" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-4", "display": "Pflegegrad 4" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-5", "display": "Pflegegrad 5" } }
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "N",
+                    "display": "No",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Kein Pflegegrad" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "version": "2026",
+                    "code": "9-984.6",
+                    "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 1",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Pflegegrad 1" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "version": "2026",
+                    "code": "9-984.7",
+                    "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 2",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Pflegegrad 2" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "version": "2026",
+                    "code": "9-984.8",
+                    "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 3",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Pflegegrad 3" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "version": "2026",
+                    "code": "9-984.9",
+                    "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 4",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Pflegegrad 4" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "version": "2026",
+                    "code": "9-984.a",
+                    "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 5",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Pflegegrad 5" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "version": "2026",
+                    "code": "9-984.b",
+                    "display": "Pflegebedürftigkeit: Erfolgter Antrag auf Einstufung in einen Pflegegrad",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Pflegegrad beantragt" }] }] }
+                  }
+                }
               ]
             },
             { "linkId": "legal-guardian", "text": "Betreuung", "type": "boolean" },
@@ -3073,9 +3129,30 @@
                 }
               ],
               "answerOption": [
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-good", "display": "Gut" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-reduced", "display": "Reduziert" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-severely-reduced", "display": "Schwer reduziert" } }
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135815002",
+                    "display": "General health good",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Gut" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135817005",
+                    "display": "General health fair",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Reduziert" }] }] }
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135818000",
+                    "display": "General health poor",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwer reduziert" }] }] }
+                  }
+                }
               ]
             },
             {
@@ -3367,7 +3444,7 @@
                     }
                   }
                 },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "dre-douglas-pain", "display": "Douglasschmerz" } },
+                { "valueString": "Douglasschmerz" },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
@@ -3495,10 +3572,15 @@
               ],
               "answerOption": [
                 {
-                  "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-normal", "display": "Unauffällig" },
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "17621005",
+                    "display": "Normal",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unauffällig" }] }] }
+                  },
                   "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
                 },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised", "display": "Infektparameter erhöht" } },
+                { "valueString": "Infektparameter erhöht" },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
@@ -3554,14 +3636,14 @@
                     }
                   }
                 },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-lactate-raised", "display": "Laktat erhöht" } }
+                { "valueString": "Laktat erhöht" }
               ]
             },
             {
               "linkId": "lab-crp",
               "text": "CRP",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised" } }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Infektparameter erhöht" }],
               "code": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-crp" } }] },
@@ -3583,7 +3665,7 @@
               "linkId": "lab-leukocytes",
               "text": "Leukozyten",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised" } }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Infektparameter erhöht" }],
               "code": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }],
               "extension": [
                 {
@@ -3767,7 +3849,7 @@
               "linkId": "lab-lactate",
               "text": "Laktat",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-lactate-raised" } }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Laktat erhöht" }],
               "code": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactat [Mol/Volumen] in Blut" }],
               "extension": [
                 {
