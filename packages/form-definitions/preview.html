@@ -430,8 +430,22 @@ function options(it) {
 
 /* ---------- enableWhen ---------- */
 
-function conditionHolds(c) {
-  const a = answers[c.question];
+// FHIR R4: if enableWhen depends on an item that is disabled (itself or through a parent group), the
+// condition is evaluated as though that item had no answer, even if its answer is kept for later.
+function isActive(it, path = new Set()) {
+  for (let x = it; x; x = parentOf[x.linkId]) {
+    if (path.has(x.linkId)) continue; // dependency cycle: do not follow it again
+    path.add(x.linkId);
+    const enabled = isEnabled(x, path);
+    path.delete(x.linkId);
+    if (!enabled) return false;
+  }
+  return true;
+}
+
+function conditionHolds(c, path) {
+  const q = byId[c.question];
+  const a = q && !isActive(q, path) ? undefined : answers[c.question];
   if (c.operator === "exists") return hasValue(a) === c.answerBoolean;
   const key = Object.keys(c).find(k => k.startsWith("answer"));
   if (!key) return true;
@@ -452,9 +466,9 @@ function conditionHolds(c) {
     default: return true;
   }
 }
-function isEnabled(it) {
+function isEnabled(it, path) {
   if (!it.enableWhen) return true;
-  const res = it.enableWhen.map(conditionHolds);
+  const res = it.enableWhen.map(c => conditionHolds(c, path));
   return it.enableBehavior === "any" ? res.some(Boolean) : res.every(Boolean);
 }
 
