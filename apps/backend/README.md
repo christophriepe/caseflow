@@ -6,7 +6,7 @@ It also serves the web app ([`apps/web`](../web)) at `/`. The form preview [`pac
 
 **Owner:** Area 2 (Backend & FHIR / IPS modelling)
 
-Known problems and proposed solutions: [BACKLOG.md](BACKLOG.md).
+Known problems and proposed solutions for the whole project: [docs/BACKLOG.md](../../docs/BACKLOG.md).
 
 ## Run
 
@@ -333,7 +333,6 @@ apps/backend/
 ├── Dockerfile              build context: repository root
 ├── docker-compose.yml      + docker-compose.dev.yml for live editing
 ├── .env.example            copy to .env: port, login, trusted proxy
-├── BACKLOG.md              known problems and proposed solutions, not scheduled yet
 └── pyproject.toml, uv.lock
 ```
 
