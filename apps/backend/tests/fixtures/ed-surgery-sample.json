@@ -250,7 +250,7 @@
                   "text": "Auslöser",
                   "answer": [
                     {
-                      "valueString": "Beispiel Auslöser"
+                      "valueString": "Beispiel Auslöser 1"
                     }
                   ]
                 },
@@ -259,7 +259,44 @@
                   "text": "Reaktion (z. B. Exanthem, Anaphylaxie)",
                   "answer": [
                     {
-                      "valueString": "Beispiel Reaktion (z. B. Exanthem, Anaphylaxie)"
+                      "valueString": "Beispiel Reaktion (z. B. Exanthem, Anaphylaxie) 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-criticality",
+                  "text": "Schweregrad",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+                        "code": "low",
+                        "display": "Low Risk"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "allergy",
+              "text": "Allergie",
+              "item": [
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Auslöser 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-reaction",
+                  "text": "Reaktion (z. B. Exanthem, Anaphylaxie)",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Reaktion (z. B. Exanthem, Anaphylaxie) 2"
                     }
                   ]
                 },
@@ -306,7 +343,31 @@
                   "text": "Erkrankung",
                   "answer": [
                     {
-                      "valueString": "Beispiel Erkrankung"
+                      "valueString": "Beispiel Erkrankung 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Erkrankung 2"
                     }
                   ]
                 },
@@ -343,7 +404,31 @@
                   "text": "Operation",
                   "answer": [
                     {
-                      "valueString": "Beispiel Operation"
+                      "valueString": "Beispiel Operation 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Operation 2"
                     }
                   ]
                 },
@@ -386,7 +471,7 @@
                   "text": "Präparat / Wirkstoff mit Stärke",
                   "answer": [
                     {
-                      "valueString": "Beispiel Präparat / Wirkstoff mit Stärke"
+                      "valueString": "Beispiel Präparat / Wirkstoff mit Stärke 1"
                     }
                   ]
                 },
@@ -395,7 +480,31 @@
                   "text": "Dosierung (z. B. 1-0-1)",
                   "answer": [
                     {
-                      "valueString": "Beispiel Dosierung (z. B. 1-0-1)"
+                      "valueString": "Beispiel Dosierung (z. B. 1-0-1) 1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Präparat / Wirkstoff mit Stärke",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Präparat / Wirkstoff mit Stärke 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Dosierung (z. B. 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Dosierung (z. B. 1-0-1) 2"
                     }
                   ]
                 }

@@ -80,7 +80,7 @@ A form without templates (e.g. `ward-round-visceral`) gives a Bundle with no ent
 
 ### 6. Tests
 - **`tests/test_extract.py`, the extractor alone:**
-  - **Fixture** `tests/fixtures/ed-surgery-sample.json` (exists; written by the stack tests, `uv run pytest -m stack`, from a case filled in the real web app and stored by the backend, so it follows form changes; `test_ed_surgery_sample_is_valid` checks it against the current form): one complete synthetic case built from the appendicitis `SAMPLE` in [packages/form-definitions/preview.html](../../../../packages/form-definitions/preview.html) (~line 284), with one entry in each repeating group and a free-text "other" answer. Asserted to pass `validate_response` ([app/validation.py](../../app/validation.py)).
+  - **Fixture** `tests/fixtures/ed-surgery-sample.json` (exists; written by the stack tests, `uv run pytest -m stack`, from a case filled in the real web app and stored by the backend, so it follows form changes; `test_ed_surgery_sample_is_valid` checks it against the current form): one complete synthetic case built from the appendicitis `SAMPLE` in [packages/form-definitions/preview.html](../../../../packages/form-definitions/preview.html) (~line 284), with two entries in each repeating group and a free-text "other" answer. Asserted to pass `validate_response` ([app/validation.py](../../app/validation.py)).
   - **Golden file** `tests/fixtures/ed-surgery-sample.bundle.json`: deterministic through a counter-based `new_id` and a fixed timestamp. Generated once, reviewed by hand, committed, and compared in full. `UPDATE_GOLDEN=1` rewrites it on purpose.
   - **Unit tests** on a small synthetic Questionnaire, one per rule:
     - value on a `_primitive`;

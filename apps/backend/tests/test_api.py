@@ -235,6 +235,35 @@ def test_repeating_group(client):
     assert "Required item 'med-name'" in diagnostics(r)
 
 
+def test_enable_when_per_entry(client):
+    """enableWhen inside a repeating group refers to the question in the same entry."""
+    def med(name, **answers):
+        items = [{"linkId": "med-name", "answer": [{"valueString": name}]}]
+        items += [{"linkId": k, "answer": [v]} for k, v in answers.items()]
+        return {"linkId": "meds", "item": items}
+    paused = {"valueBoolean": True}
+    since = {"valueDate": "2026-12-01"}
+    dose = {"valueString": "1-0-1"}
+
+    def put(*meds):
+        case = test_form_case(name=NAME)
+        case["item"] += list(meds)
+        return client.put(f"/api/cases/{CASE_ID}", json=case)
+
+    # paused entry with its date, an active entry with its dose: valid, though the other entry's
+    # answer would disable or require them if the whole response counted
+    r = put(med("ASS", **{"med-paused": paused, "med-paused-since": since}),
+            med("Ramipril", **{"med-paused": {"valueBoolean": False}, "med-dose": dose}),
+            med("Metformin", **{"med-dose": dose}))
+    assert r.status_code == 201, diagnostics(r)
+    # the date is required in the paused entry only
+    r = put(med("ASS", **{"med-paused": paused, "med-paused-since": since}), med("Ramipril", **{"med-paused": paused}))
+    assert r.status_code == 422 and "Required item 'med-paused-since'" in diagnostics(r)
+    # a dose in a paused entry is disabled there, whatever the other entries say
+    r = put(med("ASS", **{"med-paused": paused, "med-paused-since": since, "med-dose": dose}), med("Ramipril", **{"med-dose": dose}))
+    assert r.status_code == 422 and "'med-dose' is answered but disabled" in diagnostics(r)
+
+
 def test_exclusive_option_in_real_form(client, surgery_case, ed_surgery):
     def fn(case):
         case["item"][1]["item"][1]["item"][0]["answer"].append(

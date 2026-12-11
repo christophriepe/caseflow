@@ -80,7 +80,8 @@ class ResponseValidator:
     - answer type matches the item type, ``repeats`` is respected
     - choice answers are one of the answer options; exclusive options stand alone
     - ``minValue`` / ``maxValue`` / ``maxLength`` / ``minLength``, units of quantities
-    - items disabled by ``enableWhen`` carry no answers
+    - items disabled by ``enableWhen`` carry no answers; inside a repeating group a condition
+      refers to the question in the same entry (as the web app evaluates it)
     - every enabled ``required`` item is answered (whatever the ``status``),
       inside a group only if the group is present
     """
@@ -94,7 +95,9 @@ class ResponseValidator:
         for item in self._all_items(response.get("item", [])):
             for answer in item.get("answer", []):
                 self.answers.setdefault(item.get("linkId"), []).extend(value_entries(answer))
-        self._enabled: dict[str, bool] = {}
+        # (linkId, entries) -> enabled; entries: the response items of the repeating-group entries
+        # the item is in, outermost first (see ``_given``)
+        self._enabled: dict[tuple[str, tuple[int, ...]], bool] = {}
 
     def error(self, path: str, message: str, code: str = "invalid") -> None:
         self.issues.append(Issue(message, path, code))
@@ -109,24 +112,50 @@ class ResponseValidator:
 
     # ----- enableWhen -----
 
-    def enabled(self, link_id: str) -> bool:
-        """An item is enabled if its own enableWhen holds and its parent is enabled."""
-        if link_id not in self._enabled:
-            self._enabled[link_id] = True  # guards against cycles
+    def enabled(self, link_id: str, entries: tuple[dict[str, Any], ...] = ()) -> bool:
+        """An item is enabled if its own enableWhen holds and its parent is enabled.
+
+        ``entries``: the response items of the repeating-group entries the item is in. A condition
+        on a question inside one of them is checked against that entry only.
+        """
+        key = (link_id, tuple(id(e) for e in entries))
+        if key not in self._enabled:
+            self._enabled[key] = True  # guards against cycles
             item = self.q.items[link_id]
             parent = self.q.parents[link_id]
             own = True
             if item.get("enableWhen"):
-                results = [self._condition(c) for c in item["enableWhen"]]
+                results = [self._condition(c, entries) for c in item["enableWhen"]]
                 own = any(results) if item.get("enableBehavior") == "any" else all(results)
-            self._enabled[link_id] = own and (parent is None or self.enabled(parent))
-        return self._enabled[link_id]
+            self._enabled[key] = own and (parent is None or self.enabled(parent, entries))
+        return self._enabled[key]
 
-    def _condition(self, cond: dict[str, Any]) -> bool:
+    def _repeating_group(self, link_id: str) -> str | None:
+        """The linkId of the innermost repeating group the item is in, or None."""
+        parent = self.q.parents[link_id]
+        while parent is not None:
+            item = self.q.items[parent]
+            if item["type"] == "group" and item.get("repeats"):
+                return parent
+            parent = self.q.parents[parent]
+        return None
+
+    def _given(self, question: str, entries: tuple[dict[str, Any], ...]) -> list[tuple[str, Any]]:
+        """The answers to ``question`` as seen from inside ``entries``: in the same entry if the
+        question is in one of their repeating groups, otherwise anywhere in the response (a
+        question outside repeating groups appears only once)."""
+        group = self._repeating_group(question)
+        entry = next((e for e in reversed(entries) if e.get("linkId") == group), None) if group else None
+        if entry is None:
+            return self.answers.get(question, [])
+        return [v for item in self._all_items(entry.get("item", [])) if item.get("linkId") == question
+                for answer in item.get("answer", []) for v in value_entries(answer)]
+
+    def _condition(self, cond: dict[str, Any], entries: tuple[dict[str, Any], ...] = ()) -> bool:
         question = cond.get("question")
         # answers to disabled questions count as not given
-        given = self.answers.get(question, []) if question in self.q.items and self.enabled(
-            question
+        given = self._given(question, entries) if question in self.q.items and self.enabled(
+            question, entries
         ) else []
         op = cond.get("operator")
         expected = value_entries(cond, "answer")
@@ -148,11 +177,13 @@ class ResponseValidator:
     # ----- items -----
 
     def run(self) -> list[Issue]:
-        self.check_level(self.q.resource.get("item", []), self.qr.get("item", []), "QuestionnaireResponse")
+        self.check_level(self.q.resource.get("item", []), self.qr.get("item", []), "QuestionnaireResponse", ())
         return self.issues
 
-    def check_level(self, q_items: list[dict[str, Any]], r_items: list[dict[str, Any]], path: str) -> None:
-        """Check the response items below one parent against the Questionnaire items there."""
+    def check_level(self, q_items: list[dict[str, Any]], r_items: list[dict[str, Any]], path: str,
+                    entries: tuple[dict[str, Any], ...]) -> None:
+        """Check the response items below one parent against the Questionnaire items there.
+        ``entries``: the repeating-group entries these items are in (see ``enabled``)."""
         order = {it["linkId"]: n for n, it in enumerate(q_items)}
         last_pos = -1
         seen: set[str] = set()
@@ -170,20 +201,21 @@ class ResponseValidator:
             if link_id in seen and not (q_item["type"] == "group" and q_item.get("repeats")):
                 self.error(item_path, f"Item {link_id!r} appears more than once but is not a repeating group", "structure")
             seen.add(link_id)
-            self.check_item(q_item, r_item, item_path)
+            self.check_item(q_item, r_item, item_path, entries)
 
         for q_item in q_items:
             link_id = q_item["linkId"]
-            if q_item.get("required") and link_id not in seen and self.enabled(link_id):
+            if q_item.get("required") and link_id not in seen and self.enabled(link_id, entries):
                 self.error(path, f"Required item {link_id!r} ({q_item.get('text', '')}) is missing", "required")
 
-    def check_item(self, q_item: dict[str, Any], r_item: dict[str, Any], path: str) -> None:
+    def check_item(self, q_item: dict[str, Any], r_item: dict[str, Any], path: str,
+                   entries: tuple[dict[str, Any], ...]) -> None:
         link_id = q_item["linkId"]
         kind = q_item["type"]
         answers = r_item.get("answer", [])
         children = r_item.get("item", [])
 
-        if answers and not self.enabled(link_id):
+        if answers and not self.enabled(link_id, entries):
             self.error(path, f"Item {link_id!r} is answered but disabled by enableWhen", "business-rule")
 
         if kind in ("group", "display"):
@@ -194,7 +226,9 @@ class ResponseValidator:
             if kind == "group":
                 if not children and q_item.get("required"):
                     self.error(path, f"Required group {link_id!r} has no answered items", "required")
-                self.check_level(q_item.get("item", []), children, path)
+                # each response item of a repeating group is one entry
+                inner = entries + (r_item,) if q_item.get("repeats") else entries
+                self.check_level(q_item.get("item", []), children, path, inner)
             return
 
         # question items: nested items belong below the answer, not the item
@@ -217,7 +251,7 @@ class ResponseValidator:
             option = self.check_value(q_item, options, key, value, a_path)
             if option is not None and ext_value(option, EXT_OPTION_EXCLUSIVE):
                 exclusive_given = True
-            self.check_level(q_item.get("item", []), answer.get("item", []), a_path)
+            self.check_level(q_item.get("item", []), answer.get("item", []), a_path, entries)
         if exclusive_given and len(answers) > 1:
             self.error(path, f"Item {link_id!r}: an exclusive option must be the only answer", "business-rule")
 

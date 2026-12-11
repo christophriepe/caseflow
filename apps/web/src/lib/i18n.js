@@ -89,6 +89,11 @@ const STRINGS = {
   'form.required': { en: 'Required', de: 'Pflichtfeld' },
   'form.nan': { en: 'Not a number', de: 'Keine Zahl' },
   'form.range': { en: 'Outside the plausible range ({min}–{max})', de: 'Außerhalb des plausiblen Bereichs ({min}–{max})' },
+  'form.entry': { en: '{g} {n}', de: '{g} {n}' },
+  'form.addEntry': { en: '+ Add {g}', de: '+ {g} hinzufügen' },
+  'form.removeEntry': { en: 'Remove', de: 'Entfernen' },
+  'form.removeTitle': { en: 'Remove {g} {n}?', de: '{g} {n} entfernen?' },
+  'form.removeBody': { en: 'Its answers are deleted. The entries after it move up.', de: 'Die Angaben darin werden gelöscht. Die folgenden Einträge rücken nach.' },
   'form.notRecorded': { en: 'not recorded', de: 'nicht erhoben' },
 
   // send

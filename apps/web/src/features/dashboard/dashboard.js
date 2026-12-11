@@ -43,7 +43,7 @@ export async function renderDashboard(root, nav, selectId) {
     cases = (await Promise.all((await api.listCases()).map(async (c) => {
       const form = await formForCanonical(c.qr.questionnaire).catch(() => null);
       if (!form) return null;
-      return { ...c, questionnaire: form.questionnaire, summary: summaryText(caseSummary(form.questionnaire, answersFromResponse(c.qr))) };
+      return { ...c, questionnaire: form.questionnaire, summary: summaryText(caseSummary(form.questionnaire, answersFromResponse(c.qr, form.questionnaire))) };
     }))).filter(Boolean);
   } catch (e) {
     listEl.removeAttribute('aria-busy');
@@ -100,7 +100,7 @@ export async function renderDashboard(root, nav, selectId) {
     await renderDetail(detailEl, c, {
       close: () => select(null),
       updated: (nc) => {
-        Object.assign(c, nc, { summary: summaryText(caseSummary(c.questionnaire, answersFromResponse(nc.qr))) });
+        Object.assign(c, nc, { summary: summaryText(caseSummary(c.questionnaire, answersFromResponse(nc.qr, c.questionnaire))) });
         paintKpis(); paintList(); paintDetail();
       },
     });
@@ -158,7 +158,7 @@ async function renderDetail(el, c, actions) {
 
   function paintCase() {
     const locked = c.status === 'transferred';
-    const answers = answersFromResponse(c.qr);
+    const answers = answersFromResponse(c.qr, q); // every entry of a repeating group, as "~0", "~1", …
     const dirtyNote = h('span', { class: 'muted small' }, t('dash.sameFields'));
     const saveBtn = h('button', { class: 'btn btn-primary', disabled: true, onclick: async () => {
       saveBtn.disabled = true;

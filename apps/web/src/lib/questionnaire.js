@@ -1,5 +1,8 @@
 // Generic FHIR R4 Questionnaire helpers: indexing, enableWhen, QuestionnaireResponse build/parse.
-// Answers are kept as a map: linkId -> array of FHIR answer objects, e.g. [{ valueBoolean: true }].
+// Answers are kept as a map: answer key -> array of FHIR answer objects, e.g. [{ valueBoolean: true }].
+// The answer key is the linkId, except inside repeating groups: an answer in entry i of a repeating
+// group is stored under "linkId~i", in entry j of a repeating group inside that one under
+// "linkId~i~j". That suffix ("~i~j", "" outside repeating groups) is called `sfx` below.
 
 import { i18n } from './i18n.js';
 
@@ -84,11 +87,92 @@ export function walkItems(items, fn, parent = null) {
   }
 }
 
+export const isRepeatingGroup = (it) => it?.type === 'group' && !!it.repeats;
+
+// byId, parentOf, and for repeating groups: repeatDepth (linkId -> number of repeating groups around
+// the item, i.e. the number of entry numbers in its answer key) and inside (linkId of a repeating
+// group -> linkIds of all items in it).
 export function indexQuestionnaire(q) {
   const byId = new Map();
   const parentOf = new Map();
-  walkItems(q.item, (it, p) => { byId.set(it.linkId, it); parentOf.set(it.linkId, p); });
-  return { byId, parentOf };
+  const repeatDepth = new Map();
+  const inside = new Map();
+  walkItems(q.item, (it, p) => {
+    byId.set(it.linkId, it);
+    parentOf.set(it.linkId, p);
+    repeatDepth.set(it.linkId, p ? repeatDepth.get(p.linkId) + (isRepeatingGroup(p) ? 1 : 0) : 0);
+    if (isRepeatingGroup(it)) {
+      const ids = new Set();
+      walkItems(it.item, (c) => ids.add(c.linkId));
+      inside.set(it.linkId, ids);
+    }
+  });
+  return { byId, parentOf, repeatDepth, inside };
+}
+
+// ---------- answer keys of repeating groups ----------
+
+const sfxParts = (sfx) => (sfx ? sfx.split('~').slice(1) : []);
+const splitKey = (key) => { const [linkId, ...parts] = key.split('~'); return { linkId, parts }; };
+
+// The answer key of a question, as seen from an item in the entry `sfx`: the question keeps as many
+// entry numbers as it has repeating groups around it. So enableWhen inside an entry refers to the
+// question in the same entry, and a question outside the group to its single answer.
+function keyFrom(linkId, sfx, index) {
+  const d = index.repeatDepth.get(linkId) ?? 0;
+  return linkId + sfxParts(sfx).slice(0, d).map((i) => `~${i}`).join('');
+}
+
+// The entry number of an answer key in the repeating group `group` with suffix `sfx`, or -1 if the
+// key is not inside that group.
+function entryOf(key, group, sfx, index) {
+  const { linkId, parts } = splitKey(key);
+  const base = sfxParts(sfx);
+  if (!index.inside.get(group.linkId)?.has(linkId) || parts.length <= base.length) return -1;
+  if (base.some((p, i) => parts[i] !== p)) return -1;
+  return Number(parts[base.length]);
+}
+
+// Number of entries of a repeating group with answers in them (at least 1: an empty entry is shown).
+export function entryCount(group, answers, index, sfx = '') {
+  let n = 1;
+  for (const key of Object.keys(answers)) n = Math.max(n, entryOf(key, group, sfx, index) + 1);
+  return n;
+}
+
+export function entryHasAnswers(answers, group, index, sfx, i) {
+  return Object.keys(answers).some((key) => entryOf(key, group, sfx, index) === i && answers[key]?.length);
+}
+
+// Deletes entry i of a repeating group; the entries after it move up by one.
+export function removeEntry(answers, group, index, sfx, i) {
+  const depth = sfxParts(sfx).length;
+  const moved = [];
+  for (const key of Object.keys(answers)) {
+    const j = entryOf(key, group, sfx, index);
+    if (j < i) continue;
+    if (j > i) {
+      const { linkId, parts } = splitKey(key);
+      parts[depth] = String(j - 1);
+      moved.push([[linkId, ...parts].join('~'), answers[key]]);
+    }
+    delete answers[key];
+  }
+  for (const [key, v] of moved) answers[key] = v;
+}
+
+// Drafts saved before repeating groups were supported store answers inside a repeating group under the
+// plain linkId. They become entry 1 (suffix "~0"). Changes `answers` in place; running it again
+// changes nothing.
+export function migrateAnswers(answers, index) {
+  for (const key of Object.keys(answers)) {
+    const d = index.repeatDepth.get(key) ?? 0;
+    if (!d || key.includes('~')) continue;
+    const to = key + '~0'.repeat(d);
+    if (!(to in answers)) answers[to] = answers[key];
+    delete answers[key];
+  }
+  return answers;
 }
 
 // The value key of an answer or enableWhen ("valueBoolean", "answerCoding", ...)
@@ -103,8 +187,19 @@ export function sameValue(a, b) {
   return a === b;
 }
 
-function conditionHolds(cond, answers) {
-  const given = answers[cond.question] || [];
+const checking = new Set(); // questions whose enableWhen is being evaluated (guards against cycles)
+
+function conditionHolds(cond, answers, index, sfx) {
+  // The answer of a disabled question counts as not given (as in the backend): the draft keeps it, so
+  // switching the question back on does not lose input, but it must not enable further questions.
+  const question = index.byId.get(cond.question);
+  const key = keyFrom(cond.question, sfx, index);
+  let on = true;
+  if (question && !checking.has(key)) {
+    checking.add(key);
+    try { on = isEnabled(question, answers, index, sfx); } finally { checking.delete(key); }
+  }
+  const given = on ? answers[key] || [] : [];
   if (cond.operator === 'exists') return (given.length > 0) === cond.answerBoolean;
   // No answer: "!=" holds (FHIR R4 spec, and what the backend validates), every other operator fails.
   if (!given.length) return cond.operator === '!=';
@@ -122,11 +217,12 @@ function conditionHolds(cond, answers) {
 }
 
 // An item is enabled if its own enableWhen holds and all its ancestors are enabled.
-export function isEnabled(item, answers, index) {
+// sfx: the entry the item is in, if it is inside a repeating group.
+export function isEnabled(item, answers, index, sfx = '') {
   for (let it = item; it; it = index.parentOf.get(it.linkId)) {
     const conds = it.enableWhen;
     if (!conds?.length) continue;
-    const res = conds.map((c) => conditionHolds(c, answers));
+    const res = conds.map((c) => conditionHolds(c, answers, index, sfx));
     const ok = it.enableBehavior === 'any' ? res.some(Boolean) : res.every(Boolean);
     if (!ok) return false;
   }
@@ -163,19 +259,24 @@ const fitsType = (it) => (a) => !VALUE_KEY[it.type] || VALUE_KEY[it.type] in a;
 
 // Answers -> QuestionnaireResponse.item. Disabled items and empty groups are left out (SDC behaviour);
 // the draft itself keeps them, so toggling a question back on does not lose input.
-export function buildItems(items, answers, index) {
+// A repeating group appears once per entry, each time with the same linkId; empty entries are left out.
+export function buildItems(items, answers, index, sfx = '') {
   const out = [];
   for (const it of items || []) {
-    if (it.type === 'display' || !isEnabled(it, answers, index)) continue;
+    if (it.type === 'display' || !isEnabled(it, answers, index, sfx)) continue;
     if (it.type === 'group') {
-      const children = buildItems(it.item, answers, index);
-      if (children.length) out.push({ linkId: it.linkId, text: it.text, item: children });
+      const entries = isRepeatingGroup(it)
+        ? Array.from({ length: entryCount(it, answers, index, sfx) }, (_, i) => `${sfx}~${i}`) : [sfx];
+      for (const e of entries) {
+        const children = buildItems(it.item, answers, index, e);
+        if (children.length) out.push({ linkId: it.linkId, text: it.text, item: children });
+      }
       continue;
     }
-    const ans = (answers[it.linkId] || []).filter(fitsType(it));
+    const ans = (answers[it.linkId + sfx] || []).filter(fitsType(it));
     if (!ans.length) continue;
     // FHIR R4: child items of a question go under answer.item, never next to answer (qrs-1)
-    const nested = buildItems(it.item, answers, index);
+    const nested = buildItems(it.item, answers, index, sfx);
     out.push({ linkId: it.linkId, text: it.text, answer: nested.length ? ans.map((a) => ({ ...a, item: nested })) : ans });
   }
   return out;
@@ -183,6 +284,7 @@ export function buildItems(items, answers, index) {
 
 export function buildResponse(q, answers, { id, status = 'in-progress', authored, author }) {
   const index = indexQuestionnaire(q);
+  migrateAnswers(answers, index);
   return {
     resourceType: 'QuestionnaireResponse',
     id,
@@ -194,17 +296,75 @@ export function buildResponse(q, answers, { id, status = 'in-progress', authored
   };
 }
 
-export function answersFromResponse(qr) {
+// QuestionnaireResponse -> answers. The entries of a repeating group (items with the same linkId)
+// become "~0", "~1", …, so every entry is kept (q is needed to know which groups repeat).
+export function answersFromResponse(qr, q) {
+  const index = q && indexQuestionnaire(q);
   const answers = {};
-  const walk = (items) => (items || []).forEach((it) => {
-    if (it.answer?.length) {
-      answers[it.linkId] = it.answer.map(({ item, ...a }) => a);
-      it.answer.forEach((a) => walk(a.item));
+  const walk = (items, sfx) => {
+    const seen = new Map(); // linkId of a repeating group -> entries so far at this level
+    for (const it of items || []) {
+      if (isRepeatingGroup(index?.byId.get(it.linkId))) {
+        const i = seen.get(it.linkId) ?? 0;
+        seen.set(it.linkId, i + 1);
+        walk(it.item, `${sfx}~${i}`);
+        continue;
+      }
+      if (it.answer?.length) {
+        answers[it.linkId + sfx] = it.answer.map(({ item, ...a }) => a);
+        it.answer.forEach((a) => walk(a.item, sfx));
+      }
+      walk(it.item, sfx);
     }
-    walk(it.item);
-  });
-  walk(qr.item);
+  };
+  walk(qr.item, '');
   return answers;
+}
+
+// Calls fn(item, key, sfx) for every enabled question, once per entry of a repeating group.
+function eachEnabledQuestion(items, answers, index, fn, sfx = '') {
+  for (const it of items || []) {
+    if (it.type === 'display' || !isEnabled(it, answers, index, sfx)) continue;
+    if (isRepeatingGroup(it)) {
+      for (let i = 0; i < entryCount(it, answers, index, sfx); i++) eachEnabledQuestion(it.item, answers, index, fn, `${sfx}~${i}`);
+      continue;
+    }
+    if (it.type !== 'group') fn(it, it.linkId + sfx, sfx);
+    eachEnabledQuestion(it.item, answers, index, fn, sfx);
+  }
+}
+
+// Required questions without an answer, by the backend's rule (app/validation.py): a required item
+// counts only where its group is present, i.e. has at least one answer (in that entry). So an
+// allergy entry with only a reaction lacks its substance, an empty entry lacks nothing.
+// Returns [{ item, sfx }].
+export function missingRequired(q, answers, index = indexQuestionnaire(q)) {
+  const out = [];
+  const present = (items, sfx) => { let any = false; eachEnabledQuestion(items, answers, index, (it, key) => { any ||= !!answers[key]?.length; }, sfx); return any; };
+  const walk = (items, sfx) => {
+    for (const it of items || []) {
+      if (it.type === 'display' || !isEnabled(it, answers, index, sfx)) continue;
+      if (it.type === 'group') {
+        const entries = isRepeatingGroup(it)
+          ? Array.from({ length: entryCount(it, answers, index, sfx) }, (_, i) => `${sfx}~${i}`) : [sfx];
+        for (const e of entries) if (present(it.item, e)) walk(it.item, e);
+        continue;
+      }
+      if (!answers[it.linkId + sfx]?.length) { if (it.required) out.push({ item: it, sfx }); continue; }
+      walk(it.item, sfx); // nested questions count only below an answer
+    }
+  };
+  walk(q.item, '');
+  return out;
+}
+
+// The text of an item for messages, with its entry: "Auslöser (Allergie 2)".
+export function itemLabel(item, sfx, index) {
+  const parts = sfxParts(sfx);
+  if (!parts.length) return itemText(item);
+  let g = index.parentOf.get(item.linkId);
+  while (g && !isRepeatingGroup(g)) g = index.parentOf.get(g.linkId);
+  return g ? `${itemText(item)} (${itemText(g)} ${Number(parts[parts.length - 1]) + 1})` : itemText(item);
 }
 
 // Human-readable answer, used in summaries.
@@ -258,13 +418,12 @@ export function caseSummary(q, answers) {
   };
 }
 
-// Progress per top-level group (answered / answerable questions)
+// Progress per top-level group (answered / answerable questions; each entry of a repeating group counts)
 export function progress(group, answers, index) {
   let total = 0, done = 0;
-  walkItems(group.item, (it) => {
-    if (it.type === 'group' || it.type === 'display' || !isEnabled(it, answers, index)) return;
+  eachEnabledQuestion(group.item, answers, index, (it, key) => {
     total++;
-    if (answers[it.linkId]?.length) done++;
+    if (answers[key]?.length) done++;
   });
   return { total, done };
 }

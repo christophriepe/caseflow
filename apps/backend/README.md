@@ -217,8 +217,8 @@ Two stages, run on every `PUT`:
    - an option marked exclusive (e.g. "normal", "unknown") is the only answer
    - `repeats`, `minValue`/`maxValue`, `maxLength`/`minLength` and quantity units are respected
    - group and display items have no answers; child items of a question are nested under its `answer`
-   - items disabled by `enableWhen` have no answers. This uses the same logic as the preview: `!=` with no answer counts as true.
-   - every enabled `required` item is answered, **whatever the `status`**. Inside a group this applies only if the group is present.
+   - items disabled by `enableWhen` have no answers. This uses the same logic as the web app: `!=` with no answer counts as true, and the answer of a disabled question counts as not given. Inside a repeating group, a condition on a question in the same group refers to that question **in the same entry** (nodule 2's elastography method depends on nodule 2's elastography only).
+   - every enabled `required` item is answered, **whatever the `status`**. Inside a group this applies only if the group is present, inside a repeating group per entry.
 
 Answers bound to an external ValueSet (not contained in the `Questionnaire`) cannot be checked yet, because there is no terminology server.
 

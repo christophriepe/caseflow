@@ -5,7 +5,11 @@ change here. Every visible question gets an answer that fits its type and limits
 booleans (so dependent questions appear and are filled too), the first option that is not
 exclusive (not "none" or "normal") for choices, plus a free-text "other" for repeating open-choice
 items, the middle of the allowed range for numbers. A few patient fields get realistic values,
-found via item.definition. See README.md.
+found via item.definition. Every repeating group gets a second entry, filled the same way (text
+answers carry the entry number). See README.md.
+
+Fields are told apart by their answer key (`data-key`): the linkId, or "linkId~i" in entry i of a
+repeating group.
 """
 
 import json
@@ -66,12 +70,19 @@ def _number(item: dict) -> float:
     return round(lo + 1.5, 1) if lo is not None else 2.5
 
 
+def entry_number(key: str) -> int | None:
+    """1-based number of the entry a field is in ("allergy-substance~1" -> 2), None outside entries."""
+    parts = key.split("~")
+    return int(parts[-1]) + 1 if len(parts) > 1 else None
+
+
 def _text(field: Locator, item: dict, overrides: dict | None) -> str:
     demo = _demo(item, overrides)
     if demo:
         return demo
     label = field.locator(":scope > .field-label").inner_text().replace("*", "").strip()
-    value = f"Beispiel {label}"
+    n = entry_number(field.get_attribute("data-key") or "")
+    value = f"Beispiel {label}" + (f" {n}" if n else "")
     return value[: item["maxLength"]] if item.get("maxLength") else value
 
 
@@ -121,33 +132,76 @@ def fill_field(field: Locator, item: dict, overrides: dict | None = None) -> Non
         field.locator(":scope > input").fill(_text(field, item, overrides))
 
 
-def fill_visible(page: Page, scope: str, items: dict[str, dict], filled: set[str], overrides: dict | None = None) -> None:
+def add_entries(page: Page, scope: str, entries: int) -> bool:
+    """Clicks "+ add" in every visible repeating group under `scope` that has fewer than `entries`
+    entries. True if it added one."""
+    added = False
+    for group in page.locator(f"{scope} .group.repeating").all():
+        if group.is_visible() and group.locator(":scope > .entries > .entry").count() < entries:
+            group.locator(":scope > .entry-add").click()
+            added = True
+    return added
+
+
+def fill_visible(page: Page, scope: str, items: dict[str, dict], filled: set[str], overrides: dict | None = None,
+                 entries: int = 2) -> None:
     """Answers every visible, not yet answered question under `scope`, until no new ones appear
-    (answers can enable further questions)."""
+    (answers can enable further questions). Then gives each visible repeating group `entries`
+    entries and answers those too. `filled` holds answer keys."""
     while True:
         new = False
-        for field in page.locator(f"{scope} .field[data-link-id]").all():
-            link_id = field.get_attribute("data-link-id")
-            if link_id in filled or not field.is_visible():
+        for field in page.locator(f"{scope} .field[data-key]").all():
+            key, link_id = field.get_attribute("data-key"), field.get_attribute("data-link-id")
+            if key in filled or not field.is_visible():
                 continue
             try:
                 fill_field(field, items[link_id], overrides)
             except Exception as e:
                 item = items[link_id]
-                raise AssertionError(f"Could not answer {link_id!r} ({item['type']}): {e}\n"
+                raise AssertionError(f"Could not answer {key!r} ({item['type']}): {e}\n"
                                      f"HTML: {field.inner_html()[:600]}") from None
-            filled.add(link_id)
+            filled.add(key)
             new = True
-        if not new:
+        if not new and not add_entries(page, scope, entries):
             return
 
 
 def enabled_answered(page: Page, scope: str, filled: set[str]) -> set[str]:
-    """The filled questions that are still enabled (not hidden by enableWhen), on any step.
-    Answers to disabled questions are not sent."""
-    enabled = page.locator(f"{scope} .field[data-link-id]").evaluate_all(
-        "els => els.filter((el) => !el.closest('.conditional[hidden]')).map((el) => el.dataset.linkId)")
-    return filled & set(enabled)
+    """The linkIds of the filled questions that are still enabled (not hidden by enableWhen), on
+    any step. Answers to disabled questions are not sent."""
+    enabled = page.locator(f"{scope} .field[data-key]").evaluate_all(
+        "els => els.filter((el) => !el.closest('.conditional[hidden]')).map((el) => [el.dataset.key, el.dataset.linkId])")
+    return {link_id for key, link_id in enabled if key in filled}
+
+
+def group_counts(qr: dict) -> dict[str, int]:
+    """How often each group appears in a QuestionnaireResponse (a repeating group once per entry)."""
+    out: dict[str, int] = {}
+
+    def walk(items):
+        for it in items or []:
+            if "item" in it:
+                out[it["linkId"]] = out.get(it["linkId"], 0) + 1
+            walk(it.get("item"))
+            for a in it.get("answer", []):
+                walk(a.get("item"))
+    walk(qr.get("item"))
+    return out
+
+
+def answers_of(qr: dict, link_id: str) -> list:
+    """The values of every answer to `link_id`, in order (one per entry of a repeating group)."""
+    out = []
+
+    def walk(items):
+        for it in items or []:
+            if it["linkId"] == link_id:
+                out.extend(next(v for k, v in a.items() if k.startswith("value")) for a in it.get("answer", []))
+            walk(it.get("item"))
+            for a in it.get("answer", []):
+                walk(a.get("item"))
+    walk(qr.get("item"))
+    return out
 
 
 def answered_link_ids(qr: dict) -> set[str]:

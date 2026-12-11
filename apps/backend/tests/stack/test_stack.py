@@ -15,7 +15,8 @@ import pytest
 from playwright.sync_api import Page, expect
 
 from .support import DESKTOP, PHONE, Stack, login
-from .filler import BY_DEFINITION, answered_link_ids, dump, enabled_answered, fill_visible, items_by_link_id
+from .filler import (BY_DEFINITION, answered_link_ids, answers_of, dump, enabled_answered, fill_visible, group_counts,
+                     items_by_link_id)
 
 pytestmark = pytest.mark.stack
 
@@ -36,6 +37,10 @@ def form_ids() -> list[str]:
     return sorted({json.loads(p.read_text(encoding="utf-8"))["id"] for p in FORMS_DIR.rglob("*.json")})
 
 
+def repeating_groups(form: dict) -> set[str]:
+    return {lid for lid, it in items_by_link_id(form).items() if it["type"] == "group" and it.get("repeats")}
+
+
 def tag(qr: dict) -> str | None:
     return next((t["code"] for t in qr.get("meta", {}).get("tag", []) if t["system"] == STATUS_SYSTEM), None)
 
@@ -48,18 +53,36 @@ def start_case(page: Page, form: dict) -> None:
     expect(page.locator(".wizard")).to_be_visible()
 
 
-def fill_wizard(page: Page, form: dict, family: str = FAMILY) -> set[str]:
-    """Answers every step of the open wizard. Returns the answered (still enabled) linkIds."""
+def fill_wizard(page: Page, form: dict, family: str = FAMILY, entries: int = 2) -> set[str]:
+    """Answers every step of the open wizard, with `entries` entries in each repeating group.
+    Returns the answered (still enabled) linkIds."""
     items = items_by_link_id(form)
     overrides = {"Patient.name.family": family}
     filled: set[str] = set()
     steps = [i for i in form["item"] if i["type"] == "group"]
     for i in range(len(steps)):
         expect(page.locator(".step-heading")).to_contain_text(f"{i + 1}")
-        fill_visible(page, ".step-pane:not([hidden])", items, filled, overrides)
+        fill_visible(page, ".step-pane:not([hidden])", items, filled, overrides, entries)
         if i < len(steps) - 1:
             page.click(".wizard-foot .btn-primary")
     return enabled_answered(page, ".wizard-body", filled)
+
+
+def go_to_step_of(page: Page, form: dict, link_id: str) -> None:
+    """Opens the wizard step that holds the item `link_id`."""
+    steps = [i for i in form["item"] if i["type"] == "group"]
+    n = next(i for i, s in enumerate(steps) if link_id in items_by_link_id({"item": [s]}))
+    page.locator(".stepper li button").nth(n).click()
+    expect(page.locator(".step-heading")).to_contain_text(f"{n + 1}")
+
+
+def field(page: Page, key: str):
+    """The field of an answer key ("allergy-substance~1")."""
+    return page.locator(f'.field[data-key="{key}"]')
+
+
+def entries_of(page: Page, group: str):
+    return page.locator(f'.group.repeating[data-link-id="{group}"] > .entries > .entry')
 
 
 def send_from_wizard(page: Page) -> None:
@@ -144,6 +167,10 @@ def test_fill_and_send_every_form(new_page, stack: Stack, form_id: str):
     assert tag(stored) == "received"
     # Everything answered in the app arrived, and nothing else
     assert answered_link_ids(stored) == answered
+    # Every repeating group that was filled arrived with both entries the filler gave it
+    counts = {lid: n for lid, n in group_counts(stored).items() if lid in repeating_groups(form)}
+    assert all(n == 2 for n in counts.values()), counts
+    assert bool(counts) == bool(repeating_groups(form)), counts
     # dateTime answers carry seconds and the browser's time zone offset
     for item in json.dumps(stored).split('"valueDateTime": ')[1:]:
         assert re.match(r'"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d:\d\d"', item), item[:40]
@@ -188,6 +215,121 @@ def test_draft_autosave_reload_offline_and_send(new_page, stack: Stack):
     expect_toast(page, "ok")
     expect(page.locator(".draft-card")).to_have_count(0)
     assert answered_link_ids(newest_case(stack, form)) == answered
+
+
+# ---------- repeating groups ----------
+
+def test_repeating_group_entries(new_page, stack: Stack):
+    """Add, fill and remove entries of a repeating group; the review names a required field missing
+    in one entry; the case arrives with one item per entry, in order."""
+    form = stack.form("ed-surgery")
+    page = new_page(PHONE)
+    login(page, stack)
+    start_case(page, form)
+    fill_wizard(page, form, entries=1)
+    go_to_step_of(page, form, "allergy")
+    allergies = entries_of(page, "allergy")
+    expect(allergies).to_have_count(1)
+    expect(allergies.first.locator(".entry-remove")).to_have_count(0)  # a single entry cannot be removed
+
+    field(page, "allergy-substance~0").locator("input").fill("Penicillin")
+    for i, substance in ((1, "Ibuprofen"), (2, "Latex")):
+        page.locator('.group.repeating[data-link-id="allergy"] > .entry-add').click()
+        field(page, f"allergy-substance~{i}").locator("input").fill(substance)
+    expect(allergies).to_have_count(3)
+    expect(allergies.nth(1)).to_contain_text("Allergie 2")
+
+    # Removing an entry with answers asks first; the entries after it move up
+    allergies.nth(1).locator(".entry-remove").click()
+    page.click(".modal-actions .btn-danger")
+    expect(allergies).to_have_count(2)
+    expect(field(page, "allergy-substance~1").locator("input")).to_have_value("Latex")
+    # An empty entry goes without asking
+    page.locator('.group.repeating[data-link-id="allergy"] > .entry-add').click()
+    allergies.nth(2).locator(".entry-remove").click()
+    expect(page.locator(".modal")).to_have_count(0)
+    expect(allergies).to_have_count(2)
+
+    # An entry with a reaction but no substance: the review names what is missing, and where
+    page.locator('.group.repeating[data-link-id="allergy"] > .entry-add').click()
+    field(page, "allergy-reaction~2").locator("input").fill("Exanthem")
+    page.locator(".stepper li button").last.click()
+    page.click(".wizard-foot .btn-primary")
+    expect(page.locator(".modal .banner-warn")).to_contain_text("Auslöser (Allergie 3)")
+    page.locator(".modal-actions .btn").first.click()  # cancel
+    go_to_step_of(page, form, "allergy")
+    allergies.nth(2).locator(".entry-remove").click()
+    page.click(".modal-actions .btn-danger")
+
+    page.locator(".stepper li button").last.click()
+    send_from_wizard(page)
+    expect_toast(page, "ok")
+    stored = newest_case(stack, form)
+    assert group_counts(stored)["allergy"] == 2
+    assert answers_of(stored, "allergy-substance") == ["Penicillin", "Latex"]
+    assert answers_of(stored, "allergy-reaction")[0].startswith("Beispiel")  # entry 1 kept its other answers
+
+
+def test_enable_when_inside_an_entry(new_page, stack: Stack):
+    """A condition inside an entry refers to the question in the same entry, in the app and in the
+    backend's validation."""
+    form = stack.form("thyroid-ultrasound")
+    page = new_page(PHONE)
+    login(page, stack)
+    start_case(page, form)
+    fill_wizard(page, form, entries=1)  # answers "elastography: yes" in nodule 1
+    go_to_step_of(page, form, "nodule")
+    expect(field(page, "nodule-elastography-method~0")).to_be_visible()
+    page.locator('.group.repeating[data-link-id="nodule"] > .entry-add').click()
+    expect(entries_of(page, "nodule")).to_have_count(2)
+    expect(field(page, "nodule-elastography-method~1")).to_be_hidden()
+    field(page, "nodule-elastography~1").locator(".seg button[data-v=true]").click()
+    expect(field(page, "nodule-elastography-method~1")).to_be_visible()
+    field(page, "nodule-elastography~0").locator(".seg button[data-v=false]").click()
+    expect(field(page, "nodule-elastography-method~0")).to_be_hidden()
+    expect(field(page, "nodule-elastography-method~1")).to_be_visible()
+    # The backend checks each entry on its own too (API-1) and accepts the case. Nodule 1's hidden
+    # method keeps its answer in the draft, but no longer enables the strain score, which is not sent.
+    page.locator(".stepper li button").last.click()
+    send_from_wizard(page)
+    expect_toast(page, "ok")
+    stored = newest_case(stack, form)
+    assert answers_of(stored, "nodule-elastography") == [False, True]
+    assert answers_of(stored, "nodule-elastography-method") == []
+    assert answers_of(stored, "nodule-elastography-strain-score") == []
+
+
+def test_old_draft_answers_become_entry_1(new_page, stack: Stack):
+    """Drafts saved before repeating groups were supported keep answers inside a repeating group
+    under the plain linkId. They open as entry 1 and are sent as such."""
+    form = stack.form("ed-surgery")
+    page = new_page(PHONE)
+    login(page, stack)
+    start_case(page, form)
+    fill_wizard(page, form, entries=1)
+    page.click(".wizard-head .back-link")
+    expect(page.locator(".draft-card")).to_have_count(1)
+    page.evaluate("""async () => {
+      const req = (r) => new Promise((ok, fail) => { r.onsuccess = () => ok(r.result); r.onerror = () => fail(r.error); });
+      const db = await req(indexedDB.open('pulsenote', 1));
+      const [d] = await req(db.transaction('drafts').objectStore('drafts').getAll());
+      for (const k of Object.keys(d.answers)) if (k.includes('~')) {
+        d.answers[k.split('~')[0]] = d.answers[k];  // the old format: plain linkId
+        delete d.answers[k];
+      }
+      d.answers['allergy-substance'] = [{ valueString: 'Penicillin' }];
+      await req(db.transaction('drafts', 'readwrite').objectStore('drafts').put(d));
+    }""")
+    page.reload()
+    login(page, stack)
+    page.locator(".draft-card .card-main").click()
+    go_to_step_of(page, form, "allergy")
+    expect(entries_of(page, "allergy")).to_have_count(1)
+    expect(field(page, "allergy-substance~0").locator("input")).to_have_value("Penicillin")
+    page.locator(".stepper li button").last.click()
+    send_from_wizard(page)
+    expect_toast(page, "ok")
+    assert answers_of(newest_case(stack, form), "allergy-substance") == ["Penicillin"]
 
 
 def test_discard_draft(new_page, stack: Stack):
@@ -257,6 +399,9 @@ def test_dashboard(new_page, stack: Stack):
     rows.first.click()
     expect(page.locator(".detail-head")).to_contain_text(family)
 
+    # Every entry of a repeating group is shown (BUG-2)
+    expect(page.locator('.desk-form .group.repeating[data-link-id="medication-entry"] > .entries > .entry')).to_have_count(2)
+
     # Case tab: edit and save -> new version, status amended, bookkeeping kept
     note = page.locator(".desk-form .field.type-text textarea").last
     note.fill("Geändert im Dashboard")
@@ -269,6 +414,10 @@ def test_dashboard(new_page, stack: Stack):
     assert tag(saved) == "received"
     assert saved["author"] == stored["author"]
     assert "Geändert im Dashboard" in json.dumps(saved, ensure_ascii=False)
+    # Saving keeps every entry of the repeating groups, in order (BUG-2)
+    assert group_counts(saved) == group_counts(stored)
+    assert answers_of(saved, "medication-name") == answers_of(stored, "medication-name")
+    assert len(answers_of(saved, "medication-name")) == 2
 
     tabs = page.locator(".tabs button")
     # Free text: not in the backend yet, the app shows its message

@@ -86,7 +86,7 @@ function draftCard(d, q, nav, reload) {
 }
 
 function sentCard(c, q, nav) {
-  const s = summaryText(caseSummary(q, answersFromResponse(c.qr)));
+  const s = summaryText(caseSummary(q, answersFromResponse(c.qr, q)));
   return h('article', { class: 'card' },
     h('button', { class: 'card-main', onclick: () => nav.openCase(c.id) },
       cardHead(s),
