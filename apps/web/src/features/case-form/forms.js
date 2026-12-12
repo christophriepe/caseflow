@@ -1,13 +1,10 @@
-// Questionnaires (form definitions). With the backend they come from GET /api/questionnaires:
-// every form and every version the server validates against, so "New case" offers whatever the
-// backend has, and a stored case opens in exactly the form version it was filled in with.
+// Questionnaires (form definitions), from GET /api/questionnaires: every form and every version the
+// backend loaded from packages/form-definitions/questionnaires. "New case" offers the newest version
+// of each; a stored case opens in exactly the form version it was filled in with.
 //
 // Forms hold no patient data, so the last list from the server is kept in localStorage: a new case
 // can still be started on the phone without a connection.
-// Without the backend (mock), forms are read from the files in CONFIG.localForms, or from
-// window.PN_FORMS in the single-file demo build.
 
-import { CONFIG } from '../../config.js';
 import { api } from '../../api/client.js';
 
 const STORAGE_KEY = 'caseflow.questionnaires';
@@ -22,18 +19,8 @@ function writeStored(list) {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch { /* storage full or blocked: not needed to work */ }
 }
 
-async function fromLocalFiles() {
-  if (window.PN_FORMS) return Object.values(window.PN_FORMS);
-  const list = await Promise.all(CONFIG.localForms.map(async (path) => {
-    const res = await fetch(path).catch(() => null);
-    return res?.ok ? res.json() : null;
-  }));
-  return list.filter(Boolean);
-}
-
 async function loadAll({ refresh = false } = {}) {
   if (all && !refresh) return all;
-  if (!CONFIG.apiBase) return (all = await fromLocalFiles());
   try {
     all = await api.listQuestionnaires();
     writeStored(all);
@@ -68,7 +55,7 @@ export async function loadForm(ref) {
     ? list.find((q) => canonicalOf(q) === ref)
     : latest(list).find((q) => q.id === ref));
   let q = find(await loadAll());
-  if (!q && CONFIG.apiBase) q = find(await loadAll({ refresh: true })); // added on the server since
+  if (!q) q = find(await loadAll({ refresh: true })); // added on the server since
   if (!q) throw new Error(`Unknown form ${ref}`);
   return q;
 }
@@ -78,10 +65,9 @@ export async function formForCanonical(canonicalRef) {
   return { questionnaire: await loadForm(canonicalRef) };
 }
 
-// Forms offered in "New case": newest version of each, the main template first.
+// Forms offered in "New case": the newest version of each form on the server, by title.
 export async function availableForms() {
-  const list = latest(await loadAll({ refresh: true }));
-  return list
-    .map((q) => ({ id: q.id, canonical: canonicalOf(q), questionnaire: q, main: q.id === CONFIG.mainForm }))
-    .sort((a, b) => (b.main - a.main) || String(a.questionnaire.title).localeCompare(String(b.questionnaire.title)));
+  return latest(await loadAll({ refresh: true }))
+    .map((q) => ({ id: q.id, canonical: canonicalOf(q), questionnaire: q }))
+    .sort((a, b) => String(a.questionnaire.title).localeCompare(String(b.questionnaire.title)));
 }

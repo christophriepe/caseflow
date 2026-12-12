@@ -34,6 +34,23 @@ LOGIN_PAGE = """<!doctype html><html lang="de"><meta charset="utf-8">
 _verified: set[bytes] = set()
 _VERIFIED_MAX = 64
 
+# The web app's own files (index.html, its scripts and styles) hold no data and are
+# served without login, so the app can show its own login form. Only GET/HEAD.
+PUBLIC_PREFIXES = ("/src/", "/styles/")
+
+
+def is_public(method: str, path: str) -> bool:
+    """True for the web app's static files, which need no login."""
+    return method in ("GET", "HEAD") and (path == "/" or path.startswith(PUBLIC_PREFIXES))
+
+
+def wants_challenge(headers: Headers) -> bool:
+    """False for requests from the web app (``X-Requested-With: XMLHttpRequest``):
+    their 401 carries no ``WWW-Authenticate``, so the browser shows no login popup
+    and the app's own login form handles it. Everyone else (curl, /api/docs in a
+    browser) gets the usual Basic challenge."""
+    return headers.get("x-requested-with", "").lower() != "xmlhttprequest"
+
 
 def auth_enabled() -> bool:
     """False only if neither CASEFLOW_USER nor CASEFLOW_PASSWORD_HASH is set
@@ -107,7 +124,8 @@ def authenticate(user: str, password: str) -> bool:
 class BasicAuthMiddleware:
     """ASGI middleware: lets a request through only with valid Basic credentials.
 
-    Wraps the whole app and runs before routing, so it covers every route,
+    Exception: GET/HEAD of the web app's own files (``is_public``), which hold no data.
+    Wraps the whole app and runs before routing, so it covers every other route,
     method, StaticFiles mount, unknown path (401, not 404) and WebSocket, including
     ones added later (tests/test_auth.py walks ``app.routes`` to check this). A
     FastAPI dependency would miss the mounts; ``BaseHTTPMiddleware`` would miss
@@ -128,8 +146,12 @@ class BasicAuthMiddleware:
         if scope["type"] not in ("http", "websocket") or not auth_enabled():
             await self.app(scope, receive, send)
             return
+        if scope["type"] == "http" and is_public(scope["method"], scope["path"]):
+            await self.app(scope, receive, send)
+            return
 
-        creds = _credentials(Headers(scope=scope).get("authorization"))
+        headers = Headers(scope=scope)
+        creds = _credentials(headers.get("authorization"))
         # scrypt takes tens of ms: run it in a worker thread, not on the event loop.
         if creds is not None and await to_thread.run_sync(authenticate, *creds):
             scope["user"] = creds[0]
@@ -142,19 +164,21 @@ class BasicAuthMiddleware:
         if scope["type"] == "websocket":
             await WebSocketClose(code=1008)(scope, receive, send)  # rejected before accept: HTTP 403
             return
-        await _unauthorized(scope["path"])(scope, receive, send)
+        await _unauthorized(scope["path"], wants_challenge(headers))(scope, receive, send)
 
 
-def _unauthorized(path: str) -> Response:
-    """401 with the login challenge, which makes the browser show its login dialog.
+def _unauthorized(path: str, challenge: bool = True) -> Response:
+    """401, with the login challenge (which makes the browser show its login dialog)
+    unless the request comes from the web app (see ``wants_challenge``).
 
     Under ``/api`` the body is a FHIR OperationOutcome (code ``login``), like every
     other API error; elsewhere a short HTML page, shown if the dialog is cancelled.
     """
+    headers = CHALLENGE if challenge else None
     if path == "/api" or path.startswith("/api/"):
         return FhirResponse(
             operation_outcome([Issue("Authentication required", code="login")]),
             status_code=401,
-            headers=CHALLENGE,
+            headers=headers,
         )
-    return HTMLResponse(LOGIN_PAGE, status_code=401, headers=CHALLENGE)
+    return HTMLResponse(LOGIN_PAGE, status_code=401, headers=headers)

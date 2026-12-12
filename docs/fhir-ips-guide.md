@@ -15,7 +15,6 @@ For the project itself, see the [root README](../README.md). Its [FHIR data mode
 5. [Profiles and the IPS profiles](#5-profiles-and-the-ips-profiles)
 6. [FHIR documents and the IPS document](#6-fhir-documents-and-the-ips-document)
 7. [The mapping table](#7-the-mapping-table)
-8. [Work plan](#8-work-plan)
 
 ---
 
@@ -319,22 +318,3 @@ Working on it together in a **Google Sheet** works well while the table changes 
 
 - **The grade looks at traceable work in the repository.** Export the sheet as CSV to `docs/mapping/ed-general.csv` regularly, at least at every milestone. That gives the history and the evidence for the contribution statements.
 - **The sheet is the master until the form is stable.** After that, the CSV in the repo is the master and changes go through pull requests like everything else. Otherwise the sheet, the `Questionnaire` and the extraction code drift apart.
-
----
-
-## 8. Work plan
-
-1. **Cut the scope to one form, `ed-general`, and freeze its fields.** The step table in the README (Patient → History → Examination) is the starting list. About 20–30 well-coded fields beat 80 rough ones.
-2. **Fill in the [mapping table](#7-the-mapping-table).** This is the core deliverable, and everything below depends on it.
-3. **Write small ValueSets** for the answer lists: symptoms, allergies, examination findings, perhaps care level. A handful of codes each is enough.
-4. **Write coded JSON examples for one synthetic patient:** `Patient`, `Encounter` (class `EMER`), `Observation`s for vitals and findings, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `Procedure`, and an **IPS document** built from them. **Validate** them against the IPS implementation guide with the official HL7 FHIR validator. "Validated against IPS" is the strongest evidence of IPS alignment.
-5. **Write the `Questionnaire`** (`ed-general.json`) with the codes from the mapping table.
-6. **Build a minimal prototype.** A demo path that fits in 5 minutes:
-   1. Fill in the form on a phone.
-   2. The case appears on the PC.
-   3. Show the coded FHIR JSON and the IPS document.
-   4. Generate the free-text report.
-
-   This needs the form, the endpoints from the [API](../README.md#api) table, and JSON file storage. Login, offline mode and analytics are optional extras.
-7. **Write the short project documentation,** mostly distilled from the README. Include security, ethics and equity, e.g. language (German or English) and personal versus hospital phones.
-8. **Optional but cheap:** have a physician try the prototype and write down the feedback. That covers the *test* step of Design Thinking.

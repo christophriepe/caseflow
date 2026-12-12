@@ -38,10 +38,9 @@ export function uuid() {
   });
 }
 
-// Demo clock: lets the demo toolbar fast-forward time to show draft expiry.
+// Current time; one place to stub it in tests.
 export const clock = {
-  offset: 0,
-  now() { return Date.now() + this.offset; },
+  now: () => Date.now(),
 };
 
 export function fmtTime(ms) {

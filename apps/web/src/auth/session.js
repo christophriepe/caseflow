@@ -1,35 +1,40 @@
-// Login & session (mocked). In production this is the hospital login (open question: AD/LDAP or OIDC via Keycloak).
-// The web app only keeps an access token and the user's id, name and role in memory for the session.
+// Login & session. One login, the same as the backend's (HTTP Basic, CASEFLOW_USER /
+// CASEFLOW_PASSWORD_HASH in apps/backend/.env). The app sends it with every API call
+// (see api/client.js).
 //
-// Roles (draft):
-//   physician  – creates cases, sees and edits own cases
-//   attending  – additionally sees and edits all cases of the department
+// The credentials are kept in memory only: reloading the page means signing in again.
+// Drafts stay on the device (IndexedDB) and come back after the next sign-in with the same user.
 
 import { CONFIG } from '../config.js';
-import { clock } from '../lib/dom.js';
-
-export const DEMO_USERS = [
-  { id: 'u-weber', username: 'weber', email: 'lena.weber@klinikum.example', name: 'Dr. Lena Weber', role: 'physician', title: 'Assistenzärztin' },
-  { id: 'u-klein', username: 'klein', email: 'jonas.klein@klinikum.example', name: 'Dr. Jonas Klein', role: 'physician', title: 'Assistenzarzt' },
-  { id: 'u-schmidt', username: 'schmidt', email: 'miriam.schmidt@klinikum.example', name: 'Dr. Miriam Schmidt', role: 'attending', title: 'Oberärztin' },
-];
-
 
 let current = null;
 
+// "Basic base64(user:password)", UTF-8 as the backend expects (RFC 7617, charset="UTF-8")
+function basicAuth(username, password) {
+  const bytes = new TextEncoder().encode(`${username}:${password}`);
+  return `Basic ${btoa(String.fromCharCode(...bytes))}`;
+}
+
 export const session = {
   get user() { return current?.user || null; },
-  get token() { return current?.token || null; },
-  get expiresAt() { return current?.expiresAt || 0; },
-  isValid() { return !!current && current.expiresAt > clock.now(); },
+  get authorization() { return current?.authorization || null; },
+  isValid() { return !!current?.authorization && current.expiresAt > Date.now(); },
 
+  // Checks the login against the backend. Throws Error('login.error') or Error('login.offline').
   async signIn(username, password) {
-    await new Promise((r) => setTimeout(r, 250));
-    const login = username.trim().toLowerCase();
-    const user = DEMO_USERS.find((u) => u.username === login || u.email === login);
-    if (!user || !password) throw new Error('login.error');
-    current = { user, token: `demo-token-${user.id}`, expiresAt: clock.now() + CONFIG.sessionMs };
-    return user;
+    const name = username.trim();
+    if (!name || !password) throw new Error('login.error');
+    const authorization = basicAuth(name, password);
+    let res;
+    try {
+      res = await fetch(`${CONFIG.apiBase}/questionnaires`, {
+        headers: { Accept: 'application/fhir+json', Authorization: authorization, 'X-Requested-With': 'XMLHttpRequest' },
+      });
+    } catch { throw new Error('login.offline'); }
+    if (res.status === 401) throw new Error('login.error');
+    if (!res.ok) throw new Error('login.failed');
+    current = { user: { id: name, name }, authorization, expiresAt: Date.now() + CONFIG.sessionMs };
+    return current.user;
   },
 
   signOut() { current = null; },
