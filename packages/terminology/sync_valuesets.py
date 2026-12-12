@@ -5,6 +5,12 @@ Every file in valuesets/ is the source of one ValueSet. A Questionnaire item use
 (same id, url, version and content): the form preview and the backend can only read
 ValueSets contained in the Questionnaire, there is no terminology server.
 
+Every file in conceptmaps/ maps the codes of one ValueSet (``sourceCanonical``) to another
+code system. Extraction templates cannot look codes up in a ConceptMap, so a template of an item
+that uses that ValueSet adds the target codes as fixed codings, one per source code
+(templateExtractContext ``...where(code = '<source code>')...``). The script checks that these
+codings are exactly the ConceptMap's targets; it does not rewrite templates.
+
     python3 packages/terminology/sync_valuesets.py          # write the copies (and tidy the source files)
     python3 packages/terminology/sync_valuesets.py --check  # only report; exit 1 if a copy is missing or differs
 
@@ -14,6 +20,7 @@ Archived Questionnaire versions (any folder named "archive") are never touched.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +28,11 @@ ROOT = Path(__file__).resolve().parents[2]
 VALUESETS = Path(__file__).resolve().parent / "valuesets"
 QUESTIONNAIRES = ROOT / "packages" / "form-definitions" / "questionnaires"
 CANONICAL_BASE = "https://caseflow.example/ValueSet/"
+CONCEPTMAPS = Path(__file__).resolve().parent / "conceptmaps"
+CONCEPTMAP_BASE = "https://caseflow.example/ConceptMap/"
+SDC = "http://hl7.org/fhir/uv/sdc/StructureDefinition/"
+WHERE_CODE = re.compile(r"where\(code = '([^']+)'\)")
+UNMAPPED = {"unmatched", "disjoint"}
 WIDTH = 180  # longest line the formatter keeps on one line
 
 
@@ -110,23 +122,108 @@ def parse_spans(text: str, i: int = 0) -> Node:
 # ---------- sync ----------
 
 
-def load_sources() -> dict[str, dict]:
-    sources = {}
-    for path in sorted(VALUESETS.glob("*.json")):
-        vs = json.loads(path.read_text(encoding="utf-8"))
+def load_resources(folder: Path, resource_type: str, base: str) -> dict[str, dict]:
+    out = {}
+    for path in sorted(folder.glob("*.json")):
+        res = json.loads(path.read_text(encoding="utf-8"))
         problems = []
-        if vs.get("resourceType") != "ValueSet":
-            problems.append("not a ValueSet")
-        if vs.get("id") != path.stem:
-            problems.append(f"id {vs.get('id')!r} differs from the file name")
-        if vs.get("url") != CANONICAL_BASE + path.stem:
-            problems.append(f"url should be {CANONICAL_BASE + path.stem}")
-        if not vs.get("version"):
+        if res.get("resourceType") != resource_type:
+            problems.append(f"not a {resource_type}")
+        if res.get("id") != path.stem:
+            problems.append(f"id {res.get('id')!r} differs from the file name")
+        if res.get("url") != base + path.stem:
+            problems.append(f"url should be {base + path.stem}")
+        if not res.get("version"):
             problems.append("no version")
         if problems:
             sys.exit(f"{path.relative_to(ROOT)}: " + "; ".join(problems))
-        sources[path.stem] = vs
-    return sources
+        out[path.stem] = res
+    return out
+
+
+def load_sources() -> dict[str, dict]:
+    return load_resources(VALUESETS, "ValueSet", CANONICAL_BASE)
+
+
+def check_conceptmap(cm: dict, sources: dict[str, dict]) -> list[str]:
+    """The ConceptMap maps exactly the codes of its source ValueSet, with that ValueSet's displays."""
+    vs = next((v for v in sources.values() if v["url"] == cm.get("sourceCanonical")), None)
+    if vs is None:
+        return [f"sourceCanonical {cm.get('sourceCanonical')} is not a ValueSet in valuesets/"]
+    problems = []
+    for group in cm.get("group", []):
+        concepts = {c["code"]: c.get("display") for inc in vs["compose"]["include"] if inc["system"] == group["source"] for c in inc.get("concept", [])}
+        elements = {e["code"]: e.get("display") for e in group.get("element", [])}
+        for code in concepts.keys() - elements.keys():
+            problems.append(f"{group['source']} {code} of {vs['id']} has no element")
+        for code in elements.keys() - concepts.keys():
+            problems.append(f"element {code} is not in {vs['id']}")
+        for code in concepts.keys() & elements.keys():
+            if concepts[code] != elements[code]:
+                problems.append(f"element {code}: display {elements[code]!r} differs from {vs['id']} ({concepts[code]!r})")
+        for e in group.get("element", []):
+            for t in e.get("target", []):
+                if t.get("equivalence") in ("narrower", "inexact") and not t.get("comment"):
+                    problems.append(f"element {e['code']}: {t['equivalence']} needs a comment (cmd-1)")
+    return problems
+
+
+def fixed_codings(resource, system: str):
+    """(source code, coding) for each coding of `system` whose templateExtractContext selects one answer code."""
+    if isinstance(resource, list):
+        for x in resource:
+            yield from fixed_codings(x, system)
+    elif isinstance(resource, dict):
+        if resource.get("system") == system:
+            for e in resource.get("extension", []):
+                m = e.get("url") == SDC + "sdc-questionnaire-templateExtractContext" and WHERE_CODE.search(e.get("valueString", ""))
+                if m:
+                    yield m.group(1), resource
+        for k, v in resource.items():
+            if k != "extension":
+                yield from fixed_codings(v, system)
+
+
+def check_templates(q: dict, conceptmaps: dict[str, dict]) -> list[str]:
+    """Fixed target codings in the templates of items that use a mapped ValueSet = the ConceptMap's targets."""
+    contained = {r.get("id"): r for r in q.get("contained", [])}
+    items = []
+
+    def walk(lst):
+        for it in lst or []:
+            items.append(it)
+            walk(it.get("item"))
+
+    walk(q.get("item"))
+    problems = []
+    for cm in conceptmaps.values():
+        vs_ids = {r["id"] for r in contained.values() if r.get("resourceType") == "ValueSet" and r.get("url") == cm.get("sourceCanonical")}
+        templates = []
+        for it in items:
+            if it.get("answerValueSet", "")[1:] not in vs_ids:
+                continue
+            for e in it.get("extension", []):
+                if e.get("url") == SDC + "sdc-questionnaire-templateExtract":
+                    ref = next((x["valueReference"]["reference"] for x in e.get("extension", []) if x.get("url") == "template"), "")
+                    if ref.startswith("#") and ref[1:] in contained:
+                        templates.append(contained[ref[1:]])
+        for tpl in templates:
+            for group in cm.get("group", []):
+                found = {}
+                for src, coding in fixed_codings(tpl, group["target"]):
+                    found[src] = (coding.get("code"), coding.get("display"), coding.get("version"))
+                if not found:
+                    continue
+                expected = {e["code"]: (t["code"], t.get("display"), group.get("targetVersion"))
+                            for e in group.get("element", []) for t in e.get("target", []) if t.get("equivalence") not in UNMAPPED}
+                for src in sorted(expected.keys() - found.keys()):
+                    problems.append(f"{tpl['id']}: no {group['target']} coding for {src} (ConceptMap {cm['id']}: {expected[src][0]})")
+                for src in sorted(found.keys() - expected.keys()):
+                    problems.append(f"{tpl['id']}: coding {found[src][0]} for {src} is not in ConceptMap {cm['id']}")
+                for src in sorted(found.keys() & expected.keys()):
+                    if found[src] != expected[src]:
+                        problems.append(f"{tpl['id']}: {src} → {found[src]} differs from ConceptMap {cm['id']} {expected[src]}")
+    return problems
 
 
 def referenced_ids(items: list[dict]) -> list[str]:
@@ -182,21 +279,32 @@ def sync_questionnaire(path: Path, sources: dict[str, dict], check: bool) -> lis
 def main() -> int:
     check = "--check" in sys.argv[1:]
     sources = load_sources()
-    failed = False
+    conceptmaps = load_resources(CONCEPTMAPS, "ConceptMap", CONCEPTMAP_BASE) if CONCEPTMAPS.is_dir() else {}
+    failed, mapping_failed = False, False
     if not check:
         for vs_id, vs in sources.items():
             (VALUESETS / f"{vs_id}.json").write_text(fmt(vs, 0) + "\n", encoding="utf-8")
+        for cm_id, cm in conceptmaps.items():
+            (CONCEPTMAPS / f"{cm_id}.json").write_text(fmt(cm, 0) + "\n", encoding="utf-8")
+    for cm_id, cm in conceptmaps.items():
+        for problem in check_conceptmap(cm, sources):
+            mapping_failed = True
+            print(f"packages/terminology/conceptmaps/{cm_id}.json: {problem}")
     for path in sorted(QUESTIONNAIRES.rglob("*.json")):
         if "archive" in path.relative_to(QUESTIONNAIRES).parts:
             continue
         for problem in sync_questionnaire(path, sources, check):
             failed = True
             print(f"{path.relative_to(ROOT)}: {problem}" + ("" if check else " (updated)"))
+        for problem in check_templates(json.loads(path.read_text(encoding="utf-8")), conceptmaps):
+            mapping_failed = True
+            print(f"{path.relative_to(ROOT)}: {problem} (edit the template or the ConceptMap)")
     if check and failed:
         print("Run python3 packages/terminology/sync_valuesets.py to update the copies.")
+    if (check and failed) or mapping_failed:
         return 1
     if not failed:
-        print(f"{len(sources)} ValueSets, all copies in step.")
+        print(f"{len(sources)} ValueSets, all copies in step; {len(conceptmaps)} ConceptMap(s), templates in step.")
     return 0
 
 

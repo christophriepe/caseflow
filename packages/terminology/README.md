@@ -23,6 +23,14 @@ Archived Questionnaire versions (folders named `archive`) are never touched.
 
 **Exception:** a list stays inline as `answerOption` if it needs an exclusive option (`questionnaire-optionExclusive`, e.g. „Unauffällig“) or text options. A ValueSet can carry neither. In ed-surgery these are Stuhlgang, Miktion, DRU-Befund and Laborbefunde.
 
+## ConceptMaps
+
+[`conceptmaps/`](conceptmaps) maps the codes of one ValueSet (`sourceCanonical`) to another code system, with an `equivalence` per pair (`narrower` and `inexact` need a `comment`):
+
+- **`working-diagnosis-snomed-to-icd10gm`**: the working diagnoses (SNOMED CT, `working-diagnosis-surgery`) to ICD-10-GM 2026. The pairs were chosen by the project and all codes checked on tx.fhir.de; they are not taken from an official map.
+
+Extraction templates cannot look codes up in a ConceptMap, so the template keeps the target codes as fixed codings (`tpl-working-diagnosis`: one coding per diagnosis, selected with `templateExtractContext` `answer.value.ofType(Coding).where(code = '<SNOMED CT code>')`). `sync_valuesets.py --check` fails if those codings differ from the ConceptMap, or if the ConceptMap does not cover exactly the codes of its ValueSet. It does not rewrite templates: change the ConceptMap and the template together.
+
 ## IPS Structures
 
 Reference files from the IPS 2.0.1 implementation guide (Composition profile, a Bundle example).
