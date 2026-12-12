@@ -299,7 +299,8 @@ class ResponseValidator:
 def fhir_structure_issues(response: dict[str, Any]) -> list[Issue]:
     """Stage 1: FHIR R4B structure via fhir.resources (known elements, datatypes,
     required elements, one value[x] per answer), plus the ``status`` code, which
-    the library does not check. No profiles, invariants or terminology."""
+    the library does not check, and ``authored``, which CaseFlow requires.
+    No profiles, invariants or terminology."""
     issues: list[Issue] = []
     try:
         QuestionnaireResponseModel.model_validate(response)
@@ -312,6 +313,9 @@ def fhir_structure_issues(response: dict[str, Any]) -> list[Issue]:
     status = response.get("status")
     if status is not None and status not in QR_STATUS:
         issues.append(Issue(f"status must be one of {', '.join(sorted(QR_STATUS))}", "QuestionnaireResponse.status", "code-invalid"))
+    if not response.get("authored"):
+        # optional in FHIR, but the export uses it as the time of the findings
+        issues.append(Issue("authored is required (when the case was started)", "QuestionnaireResponse.authored", "required"))
     return issues
 
 

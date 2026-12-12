@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.0",
     "fhir-resources>=8.3.0",
+    "fhirpathpy>=3.0.2",
     "uvicorn[standard]>=0.54.0",
 ]
 

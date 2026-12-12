@@ -1,9 +1,13 @@
+import logging
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Body, Path, Query, Request, Response
 
 from ..fhir import FHIR_JSON, ID_PATTERN, FhirError, FhirResponse, Issue, searchset
+from ..fhir_mapping import ExtractionError, build_bundle, extract_resources, has_templates
 from ..validation import validate_response
+
+log = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/cases", tags=["cases"])
 
@@ -119,12 +123,33 @@ def get_case_text(request: Request, case_id: CaseId) -> None:
 
 @router.get(
     "/{case_id}/export",
-    summary="Get the patient FHIR document (not implemented yet)",
-    responses={501: {"description": "Not implemented yet (OperationOutcome)"}},
+    summary="Get the case as FHIR resources",
+    response_class=FhirResponse,
+    responses={
+        422: {"description": "The case's form is not loaded or has no extraction templates (OperationOutcome)"},
+        500: {"description": "The extraction failed (OperationOutcome)"},
+    },
 )
-def get_case_export(request: Request, case_id: CaseId) -> None:
-    _load(request, case_id)
-    raise FhirError(501, Issue(
-        "FHIR export / IPS document is not implemented yet: the extraction mapping is still to be agreed",
-        code="not-supported",
-    ))
+def get_case_export(request: Request, case_id: CaseId) -> FhirResponse:
+    """The case's answers as FHIR R4 resources (Patient, Encounter, Observation, …) in a
+    transaction Bundle. Created on every request, not stored. Not an IPS document yet.
+    """
+    case = _load(request, case_id)
+    form = case["questionnaire"]
+    questionnaire = request.app.state.questionnaires.resolve(form)
+    if questionnaire is None:
+        raise FhirError(422, Issue(
+            f"The form {form} of this case is not available on the server", code="not-supported",
+        ))
+    if not has_templates(questionnaire):
+        raise FhirError(422, Issue(
+            f"The form {form} does not support the FHIR export: it has no extraction templates",
+            code="not-supported",
+        ))
+    try:
+        bundle = build_bundle(extract_resources(case, questionnaire))
+    except ExtractionError as exc:
+        # The message can quote answers, so it goes to the client only, not into the log.
+        log.error("Export of case %s (%s) failed at item %s, template %s", case_id, form, exc.link_id, exc.template)
+        raise FhirError(500, Issue(f"The FHIR export failed: {exc}", code="exception")) from exc
+    return FhirResponse(bundle)

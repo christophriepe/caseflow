@@ -80,6 +80,17 @@ sections:
     `apps/web/src/features/dashboard/dashboard.js`, the conflict text in
     `apps/web/src/lib/i18n.js`, the API section of `apps/backend/README.md`).
 
+- [ ] **BUG-3** Transferred cases are never deleted, although the dashboard says so
+  - Today: after "Mark as transferred to HIS" the dashboard says that CaseFlow deletes the case after
+    7 days (`retentionDays` in `apps/web/src/config.js`) and shows the date. Nothing does it: the web
+    app only calculates the date, and no one calls `DELETE /api/cases/{id}`. Patient data stays on
+    the server.
+  - Idea: the backend deletes them, at startup and then regularly: every case with the tag
+    `transferred` whose transfer time (extension `his-transferred`) is older than the retention
+    period. The period becomes a backend setting, so that the date shown and the deletion agree.
+  - Open: the retention period, a team decision (see `apps/web/README.md`).
+  - Related: BUG-1. A stale save can remove the transfer mark; the case would then never be deleted.
+
 ## Web app (WEB)
 
 ## Backend (API)
@@ -87,5 +98,13 @@ sections:
 ## FHIR export (FHIR)
 
 ## Forms and terminology (FORM)
+
+- [?] **FORM-1** `ed-surgery`: ask for the arrival time (for area 1, forms)
+  - Today: the form does not ask when the patient arrived. The FHIR export uses `authored`, the time
+    the draft was created on the phone, as the start of the visit (`Encounter.period.start`).
+  - Idea: an optional question "Arrival time"; without an answer, `authored` is used as now. Only
+    the form and its `tpl-encounter` template change, not the backend.
+  - Open: ask in the form, or take it from the HIS later?
+  - Related: M2 in `docs/mapping/ed-surgery.csv`.
 
 ## Docs (DOC)

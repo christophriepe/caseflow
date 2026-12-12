@@ -81,7 +81,7 @@ All routes are under `/api`. The interactive OpenAPI docs are at `/api/docs`, th
 | [`PUT /api/cases/{id}`](#put-apicasesid)                  | Create or update a case                   |
 | [`DELETE /api/cases/{id}`](#delete-apicasesid)            | Delete a case                             |
 | [`GET /api/cases/{id}/text`](#get-apicasesidtext)         | Free-text report (**not implemented yet**) |
-| [`GET /api/cases/{id}/export`](#get-apicasesidexport)         | Patient FHIR document / IPS (**not implemented yet**) |
+| [`GET /api/cases/{id}/export`](#get-apicasesidexport)         | The case as FHIR resources (Bundle)       |
 | [`GET /api/questionnaires`](#get-apiquestionnaires)       | List form definitions                     |
 | [`GET /api/questionnaires/{id}`](#get-apiquestionnairesid) | Load a form definition                   |
 
@@ -166,6 +166,7 @@ Requirements for the body:
 - `id` may be left out. If it is given, it must equal the id in the URL.
 - `questionnaire` names the exact form version as `<url>|<version>`, e.g. `https://caseflow.example/Questionnaire/ed-surgery|0.1`. That version must be loaded by the server (see [Form versions](#form-versions)).
 - `status` is one of `in-progress`, `completed`, `amended`, `entered-in-error`, `stopped`.
+- `authored` is given: when the case was started. FHIR does not require it, but the export uses it as the time of the findings.
 - The answers pass the [validation](#validation).
 
 The response body is the stored case, including `id` and `meta`.
@@ -231,7 +232,7 @@ Deletes the case file permanently. There is no history and no undo.
 | `204` | Deleted (no body) |
 | `404` | No case with this id |
 
-The retention period after transfer to the HIS is not decided yet. Until then, cases are only deleted through this endpoint.
+The retention period after transfer to the HIS is not decided yet. Until then, cases are only deleted through this endpoint, although the dashboard shows a deletion date (BUG-3 in the [backlog](../BACKLOG.md)).
 
 #### `GET /api/cases/{id}/text`
 
@@ -244,21 +245,38 @@ The retention period after transfer to the HIS is not decided yet. Until then, c
 
 #### `GET /api/cases/{id}/export`
 
-**Not implemented yet.** It will turn the case's answers into standard FHIR resources and return them as an IPS document. The steps are:
+Returns the case's answers as FHIR R4 resources (`Patient`, `Encounter`, `Observation`, `Condition`, `AllergyIntolerance`, …) in a `Bundle` of type `transaction`. Which resources these are is defined by the extraction templates in the form; see [`app/fhir_mapping`](app/fhir_mapping/README.md). It is **not an IPS document** yet ([ADR 0001](../../docs/decisions/0001-ips-export.md)).
 
-1. **Extraction:** answers become resources, following the [mapping table](../../docs/mapping/ed-surgery.csv):
-   - `Patient` from the patient fields
-   - one `Observation` per vital sign (LOINC + UCUM)
-   - `AllergyIntolerance`, `MedicationStatement`, `Condition` and `Procedure` from the history
-   - an `Encounter` (class `EMER`) for the ED visit
-2. **Packaging:** a `Bundle` of type `document`. Its first entry is a `Composition` (LOINC `60591-5`) whose sections (Problems, Allergies, Medication, Vital signs, …) reference those resources. The form's "No" answers fill the required IPS sections with "none known" codes.
+The Bundle is created on every request from the stored case and is not stored itself. The resources get new ids each time.
 
-The physical exam and ED details (room, GP, …) are not part of the IPS. If they are needed as FHIR later, a `collection` Bundle of the full case would be returned instead. Conformance to the IPS profiles is checked with the HL7 FHIR Validator, not at runtime.
+```
+GET /api/cases/3f2a9c1e-…/export
+
+200 OK
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "timestamp": "2026-11-23T15:00:00.000Z",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:7c0f…",
+      "resource": { "resourceType": "Encounter", "subject": { "reference": "urn:uuid:d575…" }, … },
+      "request": { "method": "POST", "url": "Encounter" }
+    },
+    …
+  ]
+}
+```
 
 | Status | When |
 | --- | --- |
-| `501` | Case exists (`OperationOutcome` with code `not-supported`) |
+| `200` | The Bundle |
 | `404` | No case with this id |
+| `422` | The form version of the case is not loaded on the server (see [Form versions](#form-versions)) |
+| `422` | The form has no extraction templates. Currently only `ed-surgery` has them |
+| `500` | The extraction failed because of a mistake in the form's templates. The `OperationOutcome` names the question and the template |
+
+Conformance to R4 and the IPS profiles is checked with the HL7 FHIR Validator, not at runtime ([ADR 0003](../../docs/decisions/0003-fhir-r4b-structural-validation.md)).
 
 ### Questionnaires
 
@@ -323,12 +341,13 @@ apps/backend/
 │   ├── questionnaires.py   loads and indexes the Questionnaires
 │   ├── validation.py       QuestionnaireResponse validation
 │   ├── storage.py          one JSON file per case
-│   ├── fhir_mapping/       extraction QuestionnaireResponse → FHIR resources (not implemented yet)
+│   ├── fhir_mapping/       extraction QuestionnaireResponse → FHIR resources, for /export
 │   └── routes/
 │       ├── cases.py            /api/cases
 │       └── questionnaires.py   /api/questionnaires
 ├── tests/                  pytest (test_api.py: endpoints, test_auth.py: login on every route,
-│                           stack/: browser → web app → backend, fixtures/: sample case for the extractor)
+│                           test_extract.py: extractor, stack/: browser → web app → backend,
+│                           fixtures/: sample case and its expected export)
 ├── data/                   stored cases (ignored by git), /data in Docker
 ├── Dockerfile              build context: repository root
 ├── docker-compose.yml      + docker-compose.dev.yml for live editing
@@ -352,6 +371,7 @@ What each module does (details are in the docstrings at function level):
   - Forms are indexed by `url|version`. `resolve()` finds an exact version, or the newest one if no version is given.
   - `Questionnaire` indexes the items by `linkId` and expands `answerOption`s or contained ValueSets for choice items.
 - **`validation.py`**: `validate_response()` runs the two [validation](#validation) stages on every `PUT`, collecting all problems: `fhir_structure_issues()` checks the structure, and `ResponseValidator` checks the answers against the referenced Questionnaire (items, types, options, limits, `enableWhen`, `required`).
+- **`fhir_mapping/`**: `extract_resources()` creates the FHIR resources of a case from the templates in its form, `build_bundle()` packs them into a transaction Bundle. Independent of any particular form. See its [README](app/fhir_mapping/README.md).
 - **`storage.py`**: `CaseStore` keeps one file per case.
   - It sets `meta.versionId` and `meta.lastUpdated`.
   - Writes are atomic (temp file + rename).
