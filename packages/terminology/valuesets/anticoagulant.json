@@ -1,0 +1,31 @@
+{
+  "resourceType": "ValueSet",
+  "id": "anticoagulant",
+  "url": "https://caseflow.example/ValueSet/anticoagulant",
+  "version": "0.1.0",
+  "name": "Anticoagulant",
+  "title": "Blutverdünner (Wirkstoffe)",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Anticoagulants (ATC B01A without B01AC) and platelet aggregation inhibitors (ATC B01AC); all codes are in http://hl7.org/fhir/uv/ips/ValueSet/whoatc-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.whocc.no/atc",
+        "concept": [
+          { "code": "B01AF02", "display": "apixaban", "designation": [{ "language": "de", "value": "Apixaban (Eliquis)" }] },
+          { "code": "B01AF01", "display": "rivaroxaban", "designation": [{ "language": "de", "value": "Rivaroxaban (Xarelto)" }] },
+          { "code": "B01AF03", "display": "edoxaban", "designation": [{ "language": "de", "value": "Edoxaban (Lixiana)" }] },
+          { "code": "B01AE07", "display": "dabigatran etexilate", "designation": [{ "language": "de", "value": "Dabigatran (Pradaxa)" }] },
+          { "code": "B01AA04", "display": "phenprocoumon", "designation": [{ "language": "de", "value": "Phenprocoumon (Marcumar)" }] },
+          { "code": "B01AB05", "display": "enoxaparin", "designation": [{ "language": "de", "value": "Enoxaparin (Clexane)" }] },
+          { "code": "B01AB01", "display": "heparin", "designation": [{ "language": "de", "value": "Heparin" }] },
+          { "code": "B01AC06", "display": "acetylsalicylic acid", "designation": [{ "language": "de", "value": "ASS (Acetylsalicylsäure)" }] },
+          { "code": "B01AC04", "display": "clopidogrel", "designation": [{ "language": "de", "value": "Clopidogrel" }] },
+          { "code": "B01AC22", "display": "prasugrel", "designation": [{ "language": "de", "value": "Prasugrel" }] },
+          { "code": "B01AC24", "display": "ticagrelor", "designation": [{ "language": "de", "value": "Ticagrelor" }] }
+        ]
+      }
+    ]
+  }
+}

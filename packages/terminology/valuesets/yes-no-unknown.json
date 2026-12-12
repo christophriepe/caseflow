@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "yes-no-unknown",
+  "url": "https://caseflow.example/ValueSet/yes-no-unknown",
+  "version": "0.1.0",
+  "name": "YesNoUnknown",
+  "title": "Ja / Nein / Unbekannt",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Yes, no or unknown (HL7 v2 table 0532) for the questions that decide whether a required IPS section has entries (decision 0001).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+        "concept": [
+          { "code": "Y", "display": "Yes", "designation": [{ "language": "de", "value": "Ja" }] },
+          { "code": "N", "display": "No", "designation": [{ "language": "de", "value": "Nein" }] },
+          { "code": "ASKU", "display": "asked but unknown", "designation": [{ "language": "de", "value": "Unbekannt" }] }
+        ]
+      }
+    ]
+  }
+}

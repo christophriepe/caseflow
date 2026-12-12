@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "allergy-criticality",
+  "url": "https://caseflow.example/ValueSet/allergy-criticality",
+  "version": "0.1.0",
+  "name": "AllergyCriticality",
+  "title": "Schweregrad einer Allergie",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "All codes of http://hl7.org/fhir/ValueSet/allergy-intolerance-criticality (required binding of AllergyIntolerance.criticality), with German designations.",
+  "compose": {
+    "include": [
+      {
+        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+        "concept": [
+          { "code": "low", "display": "Low Risk", "designation": [{ "language": "de", "value": "Leicht" }] },
+          { "code": "high", "display": "High Risk", "designation": [{ "language": "de", "value": "Schwer / lebensbedrohlich" }] },
+          { "code": "unable-to-assess", "display": "Unable to Assess Risk", "designation": [{ "language": "de", "value": "Nicht einschätzbar" }] }
+        ]
+      }
+    ]
+  }
+}

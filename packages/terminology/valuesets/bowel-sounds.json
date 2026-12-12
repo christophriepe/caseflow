@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "id": "bowel-sounds",
+  "url": "https://caseflow.example/ValueSet/bowel-sounds",
+  "version": "0.1.0",
+  "name": "BowelSounds",
+  "title": "Darmgeräusche",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Auscultation of bowel sounds. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "61539000", "display": "Normal bowel sounds", "designation": [{ "language": "de", "value": "Normal" }] },
+          { "code": "18101008", "display": "Bowel sounds hyperactive", "designation": [{ "language": "de", "value": "Lebhaft" }] },
+          { "code": "15280003", "display": "Decreased bowel sounds", "designation": [{ "language": "de", "value": "Spärlich" }] },
+          { "code": "16268000", "display": "Bowel sounds absent", "designation": [{ "language": "de", "value": "Fehlend" }] },
+          { "code": "271684005", "display": "Bowel sounds tinkling", "designation": [{ "language": "de", "value": "Hochgestellt (klingend)" }] }
+        ]
+      }
+    ]
+  }
+}

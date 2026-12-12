@@ -1,0 +1,38 @@
+{
+  "resourceType": "ValueSet",
+  "id": "long-term-medication",
+  "url": "https://caseflow.example/ValueSet/long-term-medication",
+  "version": "0.1.0",
+  "name": "LongTermMedication",
+  "title": "Dauermedikation (Wirkstoffe)",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Common long-term medication as ATC substances; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/whoatc-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://www.whocc.no/atc",
+        "concept": [
+          { "code": "C09AA05", "display": "ramipril", "designation": [{ "language": "de", "value": "Ramipril" }] },
+          { "code": "C09CA06", "display": "candesartan", "designation": [{ "language": "de", "value": "Candesartan" }] },
+          { "code": "C07AB02", "display": "metoprolol", "designation": [{ "language": "de", "value": "Metoprolol" }] },
+          { "code": "C07AB07", "display": "bisoprolol", "designation": [{ "language": "de", "value": "Bisoprolol" }] },
+          { "code": "C08CA01", "display": "amlodipine", "designation": [{ "language": "de", "value": "Amlodipin" }] },
+          { "code": "C03AA03", "display": "hydrochlorothiazide", "designation": [{ "language": "de", "value": "Hydrochlorothiazid (HCT)" }] },
+          { "code": "C03CA04", "display": "torasemide", "designation": [{ "language": "de", "value": "Torasemid" }] },
+          { "code": "C03CA01", "display": "furosemide", "designation": [{ "language": "de", "value": "Furosemid" }] },
+          { "code": "C10AA05", "display": "atorvastatin", "designation": [{ "language": "de", "value": "Atorvastatin" }] },
+          { "code": "C10AA01", "display": "simvastatin", "designation": [{ "language": "de", "value": "Simvastatin" }] },
+          { "code": "A10BA02", "display": "metformin", "designation": [{ "language": "de", "value": "Metformin" }] },
+          { "code": "A10BK03", "display": "empagliflozin", "designation": [{ "language": "de", "value": "Empagliflozin" }] },
+          { "code": "H03AA01", "display": "levothyroxine sodium", "designation": [{ "language": "de", "value": "L-Thyroxin" }] },
+          { "code": "A02BC02", "display": "pantoprazole", "designation": [{ "language": "de", "value": "Pantoprazol" }] },
+          { "code": "M04AA01", "display": "allopurinol", "designation": [{ "language": "de", "value": "Allopurinol" }] },
+          { "code": "G04CA02", "display": "tamsulosin", "designation": [{ "language": "de", "value": "Tamsulosin" }] },
+          { "code": "H02AB06", "display": "prednisolone", "designation": [{ "language": "de", "value": "Prednisolon" }] },
+          { "code": "N02BB02", "display": "metamizole sodium", "designation": [{ "language": "de", "value": "Metamizol" }] }
+        ]
+      }
+    ]
+  }
+}

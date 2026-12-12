@@ -1,0 +1,39 @@
+{
+  "resourceType": "ValueSet",
+  "id": "working-diagnosis-surgery",
+  "url": "https://caseflow.example/ValueSet/working-diagnosis-surgery",
+  "version": "0.1.0",
+  "name": "WorkingDiagnosisSurgery",
+  "title": "Verdachtsdiagnosen (Chirurgie)",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Common working diagnoses in the surgical emergency department; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/problems-uv-ips (IPS 2.0.1). The extraction adds the matching ICD-10-GM 2026 code (template tpl-working-diagnosis). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "85189001", "display": "Acute appendicitis", "designation": [{ "language": "de", "value": "Akute Appendizitis" }] },
+          { "code": "65275009", "display": "Acute cholecystitis", "designation": [{ "language": "de", "value": "Akute Cholezystitis" }] },
+          { "code": "37389005", "display": "Biliary colic", "designation": [{ "language": "de", "value": "Gallenkolik (Cholezystolithiasis)" }] },
+          { "code": "30093007", "display": "Calculus of bile duct", "designation": [{ "language": "de", "value": "Choledocholithiasis" }] },
+          { "code": "197456007", "display": "Acute pancreatitis", "designation": [{ "language": "de", "value": "Akute Pankreatitis" }] },
+          { "code": "111359004", "display": "Diverticulitis of colon", "designation": [{ "language": "de", "value": "Divertikulitis" }] },
+          { "code": "81060008", "display": "Intestinal obstruction", "designation": [{ "language": "de", "value": "Ileus" }] },
+          { "code": "196809009", "display": "Irreducible inguinal hernia", "designation": [{ "language": "de", "value": "Inkarzerierte Leistenhernie" }] },
+          { "code": "396232000", "display": "Inguinal hernia", "designation": [{ "language": "de", "value": "Leistenhernie" }] },
+          { "code": "88169003", "display": "Peptic ulcer with perforation", "designation": [{ "language": "de", "value": "Ulkusperforation" }] },
+          { "code": "91489000", "display": "Acute vascular insufficiency of intestine", "designation": [{ "language": "de", "value": "Akute Mesenterialischämie" }] },
+          { "code": "74474003", "display": "Gastrointestinal hemorrhage", "designation": [{ "language": "de", "value": "Gastrointestinale Blutung" }] },
+          { "code": "31928004", "display": "Abscess of skin and/or subcutaneous tissue", "designation": [{ "language": "de", "value": "Hautabszess" }] },
+          { "code": "82127005", "display": "Perianal abscess", "designation": [{ "language": "de", "value": "Perianalabszess" }] },
+          { "code": "30037006", "display": "Anal fissure", "designation": [{ "language": "de", "value": "Analfissur" }] },
+          { "code": "26373009", "display": "Thrombosed external hemorrhoids", "designation": [{ "language": "de", "value": "Perianalvenenthrombose" }] },
+          { "code": "125643001", "display": "Open wound", "designation": [{ "language": "de", "value": "Offene Wunde" }] },
+          { "code": "267064002", "display": "Retention of urine", "designation": [{ "language": "de", "value": "Harnverhalt" }] },
+          { "code": "21522001", "display": "Abdominal pain", "designation": [{ "language": "de", "value": "Unklare Bauchschmerzen" }] }
+        ]
+      }
+    ]
+  }
+}

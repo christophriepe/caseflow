@@ -1,0 +1,28 @@
+{
+  "resourceType": "ValueSet",
+  "id": "abdominal-regions",
+  "url": "https://caseflow.example/ValueSet/abdominal-regions",
+  "version": "0.1.0",
+  "name": "AbdominalRegions",
+  "title": "Regionen des Abdomens",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Regions of the abdomen for pain and tenderness. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "50519007", "display": "Structure of right upper quadrant of abdomen", "designation": [{ "language": "de", "value": "Rechter Oberbauch" }] },
+          { "code": "27947004", "display": "Epigastric region structure", "designation": [{ "language": "de", "value": "Epigastrium" }] },
+          { "code": "86367003", "display": "Structure of left upper quadrant of abdomen", "designation": [{ "language": "de", "value": "Linker Oberbauch" }] },
+          { "code": "90290004", "display": "Umbilical region structure", "designation": [{ "language": "de", "value": "Periumbilikal" }] },
+          { "code": "48544008", "display": "Structure of right lower quadrant of abdomen", "designation": [{ "language": "de", "value": "Rechter Unterbauch" }] },
+          { "code": "11708003", "display": "Hypogastric region structure", "designation": [{ "language": "de", "value": "Unterbauch mittig (suprapubisch)" }] },
+          { "code": "68505006", "display": "Structure of left lower quadrant of abdomen", "designation": [{ "language": "de", "value": "Linker Unterbauch" }] },
+          { "code": "58602004", "display": "Flank structure", "designation": [{ "language": "de", "value": "Flanke" }] }
+        ]
+      }
+    ]
+  }
+}

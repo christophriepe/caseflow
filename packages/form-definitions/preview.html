@@ -396,13 +396,13 @@ function expandValueSet(ref) {
   const vs = (Q.contained || []).find(r => r.resourceType === "ValueSet" && r.id === ref.slice(1));
   if (!vs) return null;
   // The label in the form's language comes from the concept's designation.
-  const coding = (system, c) => {
+  const coding = (system, version, c) => {
     const de = (c.designation || []).find(d => baseLang(d.language) === baseLang(Q.language || "de"))?.value;
-    return { system, code: c.code, display: c.display, ...(de && de !== c.display ? { _display: translated(de) } : {}) };
+    return { system, ...(version ? { version } : {}), code: c.code, display: c.display, ...(de && de !== c.display ? { _display: translated(de) } : {}) };
   };
-  if (vs.expansion?.contains) return vs.expansion.contains.map(c => coding(c.system, c));
+  if (vs.expansion?.contains) return vs.expansion.contains.map(c => coding(c.system, c.version, c));
   const out = [];
-  for (const inc of vs.compose?.include || []) for (const c of inc.concept || []) out.push(coding(inc.system, c));
+  for (const inc of vs.compose?.include || []) for (const c of inc.concept || []) out.push(coding(inc.system, inc.version, c));
   return out.length ? out : null;
 }
 

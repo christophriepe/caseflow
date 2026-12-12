@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "prostate-findings",
+  "url": "https://caseflow.example/ValueSet/prostate-findings",
+  "version": "0.1.0",
+  "name": "ProstateFindings",
+  "title": "Prostata (DRU)",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Prostate findings of the digital rectal examination. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "300531004", "display": "Normal sized prostate", "designation": [{ "language": "de", "value": "Normal groß" }] },
+          { "code": "249607009", "display": "Large prostate", "designation": [{ "language": "de", "value": "Vergrößert" }] },
+          { "code": "300535008", "display": "Tenderness of prostate", "designation": [{ "language": "de", "value": "Druckschmerzhaft" }] }
+        ]
+      }
+    ]
+  }
+}
