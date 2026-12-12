@@ -249,6 +249,7 @@ The project is a single repository (monorepo). Everything that runs and is deplo
 ```
 caseflow/
 ├── apps/
+│   ├── BACKLOG.md              # known problems and proposed solutions for web and backend (done: BACKLOG-DONE.md)
 │   ├── web/                    # web app in HTML, CSS, JS: case form + dashboard (area 4)
 │   └── backend/                # FastAPI backend in Docker, incl. docker-compose.yml (area 2)
 │       └── app/fhir_mapping/   # QuestionnaireResponse → FHIR resources, IPS (area 2)
@@ -256,7 +257,6 @@ caseflow/
 │   ├── form-definitions/       # FHIR Questionnaires (area 1, codes with area 3)
 │   └── terminology/            # ValueSets, ConceptMaps (area 3)
 ├── docs/
-│   ├── BACKLOG.md              # known problems and proposed solutions (done: BACKLOG-DONE.md)
 │   └── decisions/              # architecture decision records
 └── README.md
 ```

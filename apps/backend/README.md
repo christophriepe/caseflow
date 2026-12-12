@@ -6,7 +6,7 @@ It also serves the web app ([`apps/web`](../web)) at `/`. The form preview [`pac
 
 **Owner:** Area 2 (Backend & FHIR / IPS modelling)
 
-Known problems and proposed solutions for the whole project: [docs/BACKLOG.md](../../docs/BACKLOG.md).
+Known problems and proposed solutions for the backend and the web app: [apps/BACKLOG.md](../BACKLOG.md).
 
 ## Run
 
