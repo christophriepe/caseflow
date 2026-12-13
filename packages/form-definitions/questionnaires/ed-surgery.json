@@ -1802,7 +1802,13 @@
         }
       ],
       "item": [
-        { "linkId": "case-id", "text": "Fallnummer (KIS)", "type": "string", "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value" },
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "type": "string",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value"
+        },
         {
           "linkId": "patient-sex",
           "text": "Geschlecht",
