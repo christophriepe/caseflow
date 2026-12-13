@@ -43,6 +43,8 @@ Based on the Composition profile (`Composition-uv-ips` 2.0.1) and the artifact l
     - section: LOINC `10160-0` History of Medication use Narrative
   - [X] `past-surgeries-known` = No → SNOMED `787480003` No known procedures
     - section: LOINC `47519-4` History of Procedures Document
+  - [X] all three are extracted by a template that applies only to the answer No: `tpl-no-known-allergy`, `tpl-no-known-medications`, `tpl-no-known-procedures` in `ed-surgery`. `Procedure.performed[x]` is required in `Procedure-uv-ips`, so `tpl-no-known-procedures` sets `_performedDateTime` to data-absent-reason `not-applicable`, as `tpl-no-known-medications` does for `effective[x]`.
+  - [ ] `past-conditions-known` = No → no resource for now. *Problems – IPS* has no fitting SNOMED CT concept for "no known past illness", and `160245001` would contradict the acute problem. The optional section History of past illness is left out.
   - [X] no current problems → SNOMED `160245001` No current problems or disability
     - section: LOINC `11450-4` Problem list - Reported
 - [X] **Rule `ips-comp-1` checked** in `StructureDefinition-Composition-uv-ips.json`: "Either section.entry or emptyReason are present", severity `error`. It applies **only to the three required sections** (Problems, Allergies, Medication summary). Optional sections (vital signs, procedures, …) are left out of the document when there is no data.

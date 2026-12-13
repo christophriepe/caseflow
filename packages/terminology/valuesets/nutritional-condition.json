@@ -1,0 +1,24 @@
+{
+  "resourceType": "ValueSet",
+  "id": "nutritional-condition",
+  "url": "https://caseflow.example/ValueSet/nutritional-condition",
+  "version": "0.1.0",
+  "name": "NutritionalCondition",
+  "title": "Ernährungszustand",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Nutritional condition on examination. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "248324001", "display": "Well nourished", "designation": [{ "language": "de", "value": "Normal" }] },
+          { "code": "238131007", "display": "Overweight", "designation": [{ "language": "de", "value": "Übergewichtig" }] },
+          { "code": "414916001", "display": "Obesity", "designation": [{ "language": "de", "value": "Adipös" }] },
+          { "code": "238108007", "display": "Cachexia", "designation": [{ "language": "de", "value": "Kachektisch" }] }
+        ]
+      }
+    ]
+  }
+}

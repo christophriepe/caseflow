@@ -1,0 +1,24 @@
+{
+  "resourceType": "ValueSet",
+  "id": "insurance-type",
+  "url": "https://caseflow.example/ValueSet/insurance-type",
+  "version": "0.1.0",
+  "name": "InsuranceType",
+  "title": "Versicherungsart",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Part of http://fhir.de/ValueSet/versicherungsart-de-basis (German base profiles).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+        "concept": [
+          { "code": "GKV", "display": "gesetzliche Krankenversicherung", "designation": [{ "language": "de", "value": "Gesetzlich versichert" }] },
+          { "code": "PKV", "display": "private Krankenversicherung", "designation": [{ "language": "de", "value": "Privat versichert" }] },
+          { "code": "BG", "display": "Berufsgenossenschaft", "designation": [{ "language": "de", "value": "Berufsgenossenschaft" }] },
+          { "code": "SEL", "display": "Selbstzahler", "designation": [{ "language": "de", "value": "Selbstzahler" }] }
+        ]
+      }
+    ]
+  }
+}

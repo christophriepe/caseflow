@@ -1,0 +1,168 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "working-diagnosis-snomed-to-icd10gm",
+  "url": "https://caseflow.example/ConceptMap/working-diagnosis-snomed-to-icd10gm",
+  "version": "0.1.0",
+  "name": "WorkingDiagnosisSnomedToIcd10Gm",
+  "title": "Verdachtsdiagnosen: SNOMED CT → ICD-10-GM",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "ICD-10-GM 2026 code for each working diagnosis of the ValueSet working-diagnosis-surgery. The extraction template tpl-working-diagnosis adds these codes as fixed codings (there is no terminology server at extraction time); sync_valuesets.py --check keeps the two in step. The pairs were chosen by the project, not taken from an official map; all codes exist (ICD-10-GM 2026 on tx.fhir.de, terminal codes). Equivalence to be confirmed by area 3.",
+  "sourceCanonical": "https://caseflow.example/ValueSet/working-diagnosis-surgery",
+  "group": [
+    {
+      "source": "http://snomed.info/sct",
+      "target": "http://fhir.de/CodeSystem/bfarm/icd-10-gm",
+      "targetVersion": "2026",
+      "element": [
+        {
+          "code": "85189001",
+          "display": "Acute appendicitis",
+          "target": [{ "code": "K35.8", "display": "Akute Appendizitis, nicht näher bezeichnet", "equivalence": "equivalent" }]
+        },
+        {
+          "code": "65275009",
+          "display": "Acute cholecystitis",
+          "target": [
+            {
+              "code": "K81.0",
+              "display": "Akute Cholezystitis",
+              "equivalence": "narrower",
+              "comment": "K81.0 excludes acute cholecystitis with gallstones: code K80.00 (or K80.01 with obstruction) if stones are present."
+            }
+          ]
+        },
+        {
+          "code": "37389005",
+          "display": "Biliary colic",
+          "target": [
+            {
+              "code": "K80.20",
+              "display": "Gallenblasenstein ohne Cholezystitis: Ohne Angabe einer Gallenwegsobstruktion",
+              "equivalence": "inexact",
+              "comment": "ICD-10-GM codes the cause, not the colic: K80.20 assumes a gallbladder stone without cholecystitis. A bile duct stone is K80.50."
+            }
+          ]
+        },
+        {
+          "code": "30093007",
+          "display": "Calculus of bile duct",
+          "target": [
+            {
+              "code": "K80.50",
+              "display": "Gallengangsstein ohne Cholangitis oder Cholezystitis: Ohne Angabe einer Gallenwegsobstruktion",
+              "equivalence": "narrower",
+              "comment": "K80.50 is a bile duct stone without cholangitis, cholecystitis or obstruction; with cholangitis K80.3-, with obstruction K80.51."
+            }
+          ]
+        },
+        {
+          "code": "197456007",
+          "display": "Acute pancreatitis",
+          "target": [
+            {
+              "code": "K85.90",
+              "display": "Akute Pankreatitis, nicht näher bezeichnet: Ohne Angabe einer Organkomplikation",
+              "equivalence": "narrower",
+              "comment": "K85.90 is unspecified cause without organ complication; biliary K85.1-, alcohol-induced K85.2-, unspecified cause with organ complication K85.91."
+            }
+          ]
+        },
+        {
+          "code": "111359004",
+          "display": "Diverticulitis of colon",
+          "target": [
+            {
+              "code": "K57.32",
+              "display": "Divertikulitis des Dickdarmes ohne Perforation, Abszess oder Angabe einer Blutung",
+              "equivalence": "narrower",
+              "comment": "K57.32 is without perforation, abscess or bleeding; with perforation and abscess K57.2-, with bleeding K57.33."
+            }
+          ]
+        },
+        { "code": "81060008", "display": "Intestinal obstruction", "target": [{ "code": "K56.7", "display": "Ileus, nicht näher bezeichnet", "equivalence": "equivalent" }] },
+        {
+          "code": "196809009",
+          "display": "Irreducible inguinal hernia",
+          "target": [
+            {
+              "code": "K40.30",
+              "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Einklemmung, ohne Gangrän: Nicht als Rezidivhernie bezeichnet",
+              "equivalence": "narrower",
+              "comment": "K40.30 is unilateral and not recurrent; bilateral K40.0-, recurrent K40.31, with gangrene K40.4-."
+            }
+          ]
+        },
+        {
+          "code": "396232000",
+          "display": "Inguinal hernia",
+          "target": [
+            {
+              "code": "K40.90",
+              "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, ohne Einklemmung und ohne Gangrän: Nicht als Rezidivhernie bezeichnet",
+              "equivalence": "narrower",
+              "comment": "K40.90 is unilateral, not recurrent, without incarceration or gangrene; bilateral K40.2-, recurrent K40.91."
+            }
+          ]
+        },
+        {
+          "code": "88169003",
+          "display": "Peptic ulcer with perforation",
+          "target": [
+            {
+              "code": "K27.5",
+              "display": "Ulcus pepticum, Lokalisation nicht näher bezeichnet: Chronisch oder nicht näher bezeichnet, mit Perforation",
+              "equivalence": "equivalent",
+              "comment": "Site of the ulcer known: stomach K25.-, duodenum K26.-."
+            }
+          ]
+        },
+        {
+          "code": "91489000",
+          "display": "Acute vascular insufficiency of intestine",
+          "target": [{ "code": "K55.0", "display": "Akute Gefäßkrankheiten des Darmes", "equivalence": "equivalent" }]
+        },
+        {
+          "code": "74474003",
+          "display": "Gastrointestinal hemorrhage",
+          "target": [{ "code": "K92.2", "display": "Gastrointestinale Blutung, nicht näher bezeichnet", "equivalence": "equivalent" }]
+        },
+        {
+          "code": "31928004",
+          "display": "Abscess of skin and/or subcutaneous tissue",
+          "target": [
+            { "code": "L02.9", "display": "Hautabszess, Furunkel und Karbunkel, nicht näher bezeichnet", "equivalence": "equivalent", "comment": "Site known: L02.0 to L02.8." }
+          ]
+        },
+        { "code": "82127005", "display": "Perianal abscess", "target": [{ "code": "K61.0", "display": "Analabszess", "equivalence": "equivalent" }] },
+        { "code": "30037006", "display": "Anal fissure", "target": [{ "code": "K60.2", "display": "Analfissur, nicht näher bezeichnet", "equivalence": "equivalent" }] },
+        { "code": "26373009", "display": "Thrombosed external hemorrhoids", "target": [{ "code": "K64.5", "display": "Perianalvenenthrombose", "equivalence": "equivalent" }] },
+        {
+          "code": "125643001",
+          "display": "Open wound",
+          "target": [
+            {
+              "code": "T14.1",
+              "display": "Offene Wunde an einer nicht näher bezeichneten Körperregion",
+              "equivalence": "equivalent",
+              "comment": "Body region known: S01.- to S91.- instead of T14.1."
+            }
+          ]
+        },
+        { "code": "267064002", "display": "Retention of urine", "target": [{ "code": "R33", "display": "Harnverhaltung", "equivalence": "equivalent" }] },
+        {
+          "code": "21522001",
+          "display": "Abdominal pain",
+          "target": [
+            {
+              "code": "R10.4",
+              "display": "Sonstige und nicht näher bezeichnete Bauchschmerzen",
+              "equivalence": "narrower",
+              "comment": "R10.4 is other and unspecified abdominal pain; acute abdomen R10.0, upper abdomen R10.1, lower abdomen R10.3."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -7,8 +7,13 @@
     {
       "resourceType": "ValueSet",
       "id": "abdominal-regions",
-      "status": "draft",
+      "url": "https://caseflow.example/ValueSet/abdominal-regions",
+      "version": "0.1.0",
+      "name": "AbdominalRegions",
       "title": "Regionen des Abdomens",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Regions of the abdomen for pain and tenderness. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
       "compose": {
         "include": [
           {
@@ -22,6 +27,594 @@
               { "code": "11708003", "display": "Hypogastric region structure", "designation": [{ "language": "de", "value": "Unterbauch mittig (suprapubisch)" }] },
               { "code": "68505006", "display": "Structure of left lower quadrant of abdomen", "designation": [{ "language": "de", "value": "Linker Unterbauch" }] },
               { "code": "58602004", "display": "Flank structure", "designation": [{ "language": "de", "value": "Flanke" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "allergy-criticality",
+      "url": "https://caseflow.example/ValueSet/allergy-criticality",
+      "version": "0.1.0",
+      "name": "AllergyCriticality",
+      "title": "Schweregrad einer Allergie",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "All codes of http://hl7.org/fhir/ValueSet/allergy-intolerance-criticality (required binding of AllergyIntolerance.criticality), with German designations.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+            "concept": [
+              { "code": "low", "display": "Low Risk", "designation": [{ "language": "de", "value": "Gering" }] },
+              { "code": "high", "display": "High Risk", "designation": [{ "language": "de", "value": "Hoch (schwere Reaktion möglich)" }] },
+              { "code": "unable-to-assess", "display": "Unable to Assess Risk", "designation": [{ "language": "de", "value": "Nicht einschätzbar" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "allergy-substance",
+      "url": "https://caseflow.example/ValueSet/allergy-substance",
+      "version": "0.1.0",
+      "name": "AllergySubstance",
+      "title": "Allergie-Auslöser",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Common triggers asked in the emergency department; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/allergies-intolerances-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "764146007", "display": "Penicillin", "designation": [{ "language": "de", "value": "Penicilline" }] },
+              { "code": "764147003", "display": "Cephalosporin", "designation": [{ "language": "de", "value": "Cephalosporine" }] },
+              { "code": "387406002", "display": "Sulfonamide", "designation": [{ "language": "de", "value": "Sulfonamide" }] },
+              { "code": "372665008", "display": "Non-steroidal anti-inflammatory agent", "designation": [{ "language": "de", "value": "NSAR (z. B. Ibuprofen, Diclofenac)" }] },
+              { "code": "387458008", "display": "Aspirin", "designation": [{ "language": "de", "value": "ASS (Acetylsalicylsäure)" }] },
+              { "code": "780831000", "display": "Metamizole", "designation": [{ "language": "de", "value": "Metamizol (Novalgin)" }] },
+              { "code": "404642006", "display": "Opioid receptor agonist", "designation": [{ "language": "de", "value": "Opioide" }] },
+              { "code": "373477003", "display": "Local anesthetic", "designation": [{ "language": "de", "value": "Lokalanästhetika" }] },
+              { "code": "426722004", "display": "Iodinated contrast media", "designation": [{ "language": "de", "value": "Jodhaltiges Kontrastmittel" }] },
+              { "code": "111088007", "display": "Latex", "designation": [{ "language": "de", "value": "Latex" }] },
+              { "code": "386989006", "display": "Povidone iodine", "designation": [{ "language": "de", "value": "Povidon-Iod (Betaisodona)" }] },
+              { "code": "373568007", "display": "Chlorhexidine", "designation": [{ "language": "de", "value": "Chlorhexidin" }] },
+              { "code": "418920007", "display": "Adhesive agent", "designation": [{ "language": "de", "value": "Pflaster / Klebstoffe" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "anticoagulant",
+      "url": "https://caseflow.example/ValueSet/anticoagulant",
+      "version": "0.1.0",
+      "name": "Anticoagulant",
+      "title": "Blutverdünner (Wirkstoffe)",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Anticoagulants (ATC B01A without B01AC) and platelet aggregation inhibitors (ATC B01AC); all codes are in http://hl7.org/fhir/uv/ips/ValueSet/whoatc-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://www.whocc.no/atc",
+            "concept": [
+              { "code": "B01AF02", "display": "apixaban", "designation": [{ "language": "de", "value": "Apixaban (Eliquis)" }] },
+              { "code": "B01AF01", "display": "rivaroxaban", "designation": [{ "language": "de", "value": "Rivaroxaban (Xarelto)" }] },
+              { "code": "B01AF03", "display": "edoxaban", "designation": [{ "language": "de", "value": "Edoxaban (Lixiana)" }] },
+              { "code": "B01AE07", "display": "dabigatran etexilate", "designation": [{ "language": "de", "value": "Dabigatran (Pradaxa)" }] },
+              { "code": "B01AA04", "display": "phenprocoumon", "designation": [{ "language": "de", "value": "Phenprocoumon (Marcumar)" }] },
+              { "code": "B01AB05", "display": "enoxaparin", "designation": [{ "language": "de", "value": "Enoxaparin (Clexane)" }] },
+              { "code": "B01AB01", "display": "heparin", "designation": [{ "language": "de", "value": "Heparin" }] },
+              { "code": "B01AC06", "display": "acetylsalicylic acid", "designation": [{ "language": "de", "value": "ASS (Acetylsalicylsäure)" }] },
+              { "code": "B01AC04", "display": "clopidogrel", "designation": [{ "language": "de", "value": "Clopidogrel" }] },
+              { "code": "B01AC22", "display": "prasugrel", "designation": [{ "language": "de", "value": "Prasugrel" }] },
+              { "code": "B01AC24", "display": "ticagrelor", "designation": [{ "language": "de", "value": "Ticagrelor" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "bowel-sounds",
+      "url": "https://caseflow.example/ValueSet/bowel-sounds",
+      "version": "0.1.0",
+      "name": "BowelSounds",
+      "title": "Darmgeräusche",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Auscultation of bowel sounds. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "61539000", "display": "Normal bowel sounds", "designation": [{ "language": "de", "value": "Normal" }] },
+              { "code": "18101008", "display": "Bowel sounds hyperactive", "designation": [{ "language": "de", "value": "Lebhaft" }] },
+              { "code": "15280003", "display": "Decreased bowel sounds", "designation": [{ "language": "de", "value": "Spärlich" }] },
+              { "code": "16268000", "display": "Bowel sounds absent", "designation": [{ "language": "de", "value": "Fehlend" }] },
+              { "code": "271684005", "display": "Bowel sounds tinkling", "designation": [{ "language": "de", "value": "Hochgestellt (klingend)" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "care-level",
+      "url": "https://caseflow.example/ValueSet/care-level",
+      "version": "0.1.0",
+      "name": "CareLevel",
+      "title": "Pflegegrad",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "The OPS codes 9-984.6 to 9-984.b of http://fhir.de/ValueSet/pflegegrad-de (HL7 Deutschland), OPS 2026, plus v2-0532 N for \"Kein Pflegegrad\". Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+            "concept": [{ "code": "N", "display": "No", "designation": [{ "language": "de", "value": "Kein Pflegegrad" }] }]
+          },
+          {
+            "system": "http://fhir.de/CodeSystem/bfarm/ops",
+            "version": "2026",
+            "concept": [
+              { "code": "9-984.6", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 1", "designation": [{ "language": "de", "value": "Pflegegrad 1" }] },
+              { "code": "9-984.7", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 2", "designation": [{ "language": "de", "value": "Pflegegrad 2" }] },
+              { "code": "9-984.8", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 3", "designation": [{ "language": "de", "value": "Pflegegrad 3" }] },
+              { "code": "9-984.9", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 4", "designation": [{ "language": "de", "value": "Pflegegrad 4" }] },
+              { "code": "9-984.a", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 5", "designation": [{ "language": "de", "value": "Pflegegrad 5" }] },
+              {
+                "code": "9-984.b",
+                "display": "Pflegebedürftigkeit: Erfolgter Antrag auf Einstufung in einen Pflegegrad",
+                "designation": [{ "language": "de", "value": "Pflegegrad beantragt" }]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "chief-complaint-surgery",
+      "url": "https://caseflow.example/ValueSet/chief-complaint-surgery",
+      "version": "0.1.0",
+      "name": "ChiefComplaintSurgery",
+      "title": "Leitsymptome (Chirurgie)",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Chief complaints of surgical patients in the emergency department. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "21522001", "display": "Abdominal pain", "designation": [{ "language": "de", "value": "Bauchschmerzen" }] },
+              { "code": "422400008", "display": "Vomiting", "designation": [{ "language": "de", "value": "Erbrechen" }] },
+              { "code": "405729008", "display": "Hematochezia", "designation": [{ "language": "de", "value": "Blut im Stuhl" }] },
+              { "code": "68653001", "display": "Anal pain", "designation": [{ "language": "de", "value": "Analschmerzen" }] },
+              { "code": "274743004", "display": "Swelling of inguinal region", "designation": [{ "language": "de", "value": "Schwellung in der Leiste" }] },
+              { "code": "31928004", "display": "Abscess of skin and/or subcutaneous tissue", "designation": [{ "language": "de", "value": "Abszess (Haut/Weichteile)" }] },
+              { "code": "416462003", "display": "Wound", "designation": [{ "language": "de", "value": "Wunde" }] },
+              { "code": "267064002", "display": "Retention of urine", "designation": [{ "language": "de", "value": "Harnverhalt" }] },
+              { "code": "18165001", "display": "Jaundice", "designation": [{ "language": "de", "value": "Ikterus" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "general-condition",
+      "url": "https://caseflow.example/ValueSet/general-condition",
+      "version": "0.1.0",
+      "name": "GeneralCondition",
+      "title": "Allgemeinzustand",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Approximation: SNOMED CT has no three-level general condition on admission; \"General health\" is the overall health. To be confirmed clinically. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "135815002", "display": "General health good", "designation": [{ "language": "de", "value": "Gut" }] },
+              { "code": "135817005", "display": "General health fair", "designation": [{ "language": "de", "value": "Reduziert" }] },
+              { "code": "135818000", "display": "General health poor", "designation": [{ "language": "de", "value": "Schwer reduziert" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "insurance-type",
+      "url": "https://caseflow.example/ValueSet/insurance-type",
+      "version": "0.1.0",
+      "name": "InsuranceType",
+      "title": "Versicherungsart",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Part of http://fhir.de/ValueSet/versicherungsart-de-basis (German base profiles).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+            "concept": [
+              { "code": "GKV", "display": "gesetzliche Krankenversicherung", "designation": [{ "language": "de", "value": "Gesetzlich versichert" }] },
+              { "code": "PKV", "display": "private Krankenversicherung", "designation": [{ "language": "de", "value": "Privat versichert" }] },
+              { "code": "BG", "display": "Berufsgenossenschaft", "designation": [{ "language": "de", "value": "Berufsgenossenschaft" }] },
+              { "code": "SEL", "display": "Selbstzahler", "designation": [{ "language": "de", "value": "Selbstzahler" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "long-term-medication",
+      "url": "https://caseflow.example/ValueSet/long-term-medication",
+      "version": "0.1.0",
+      "name": "LongTermMedication",
+      "title": "Dauermedikation (Wirkstoffe)",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Common long-term medication as ATC substances; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/whoatc-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://www.whocc.no/atc",
+            "concept": [
+              { "code": "C09AA05", "display": "ramipril", "designation": [{ "language": "de", "value": "Ramipril" }] },
+              { "code": "C09CA06", "display": "candesartan", "designation": [{ "language": "de", "value": "Candesartan" }] },
+              { "code": "C07AB02", "display": "metoprolol", "designation": [{ "language": "de", "value": "Metoprolol" }] },
+              { "code": "C07AB07", "display": "bisoprolol", "designation": [{ "language": "de", "value": "Bisoprolol" }] },
+              { "code": "C08CA01", "display": "amlodipine", "designation": [{ "language": "de", "value": "Amlodipin" }] },
+              { "code": "C03AA03", "display": "hydrochlorothiazide", "designation": [{ "language": "de", "value": "Hydrochlorothiazid (HCT)" }] },
+              { "code": "C03CA04", "display": "torasemide", "designation": [{ "language": "de", "value": "Torasemid" }] },
+              { "code": "C03CA01", "display": "furosemide", "designation": [{ "language": "de", "value": "Furosemid" }] },
+              { "code": "C10AA05", "display": "atorvastatin", "designation": [{ "language": "de", "value": "Atorvastatin" }] },
+              { "code": "C10AA01", "display": "simvastatin", "designation": [{ "language": "de", "value": "Simvastatin" }] },
+              { "code": "A10BA02", "display": "metformin", "designation": [{ "language": "de", "value": "Metformin" }] },
+              { "code": "A10BK03", "display": "empagliflozin", "designation": [{ "language": "de", "value": "Empagliflozin" }] },
+              { "code": "H03AA01", "display": "levothyroxine sodium", "designation": [{ "language": "de", "value": "L-Thyroxin" }] },
+              { "code": "A02BC02", "display": "pantoprazole", "designation": [{ "language": "de", "value": "Pantoprazol" }] },
+              { "code": "M04AA01", "display": "allopurinol", "designation": [{ "language": "de", "value": "Allopurinol" }] },
+              { "code": "G04CA02", "display": "tamsulosin", "designation": [{ "language": "de", "value": "Tamsulosin" }] },
+              { "code": "H02AB06", "display": "prednisolone", "designation": [{ "language": "de", "value": "Prednisolon" }] },
+              { "code": "N02BB02", "display": "metamizole sodium", "designation": [{ "language": "de", "value": "Metamizol" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "nutritional-condition",
+      "url": "https://caseflow.example/ValueSet/nutritional-condition",
+      "version": "0.1.0",
+      "name": "NutritionalCondition",
+      "title": "Ernährungszustand",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Nutritional condition on examination. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "248324001", "display": "Well nourished", "designation": [{ "language": "de", "value": "Normal" }] },
+              { "code": "238131007", "display": "Overweight", "designation": [{ "language": "de", "value": "Übergewichtig" }] },
+              { "code": "414916001", "display": "Obesity", "designation": [{ "language": "de", "value": "Adipös" }] },
+              { "code": "238108007", "display": "Cachexia", "designation": [{ "language": "de", "value": "Kachektisch" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "past-condition",
+      "url": "https://caseflow.example/ValueSet/past-condition",
+      "version": "0.1.0",
+      "name": "PastCondition",
+      "title": "Vorerkrankungen",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Common pre-existing conditions; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/problems-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "38341003", "display": "Hypertensive disorder", "designation": [{ "language": "de", "value": "Arterielle Hypertonie" }] },
+              { "code": "44054006", "display": "Type 2 diabetes mellitus", "designation": [{ "language": "de", "value": "Diabetes mellitus Typ 2" }] },
+              { "code": "46635009", "display": "Type 1 diabetes mellitus", "designation": [{ "language": "de", "value": "Diabetes mellitus Typ 1" }] },
+              { "code": "53741008", "display": "Coronary arteriosclerosis", "designation": [{ "language": "de", "value": "Koronare Herzkrankheit" }] },
+              { "code": "49436004", "display": "Atrial fibrillation", "designation": [{ "language": "de", "value": "Vorhofflimmern" }] },
+              { "code": "84114007", "display": "Heart failure", "designation": [{ "language": "de", "value": "Herzinsuffizienz" }] },
+              { "code": "230690007", "display": "Cerebrovascular accident", "designation": [{ "language": "de", "value": "Schlaganfall" }] },
+              { "code": "13645005", "display": "Chronic obstructive pulmonary disease", "designation": [{ "language": "de", "value": "COPD" }] },
+              { "code": "195967001", "display": "Asthma", "designation": [{ "language": "de", "value": "Asthma bronchiale" }] },
+              { "code": "709044004", "display": "Chronic kidney disease", "designation": [{ "language": "de", "value": "Chronische Niereninsuffizienz" }] },
+              { "code": "19943007", "display": "Cirrhosis of liver", "designation": [{ "language": "de", "value": "Leberzirrhose" }] },
+              { "code": "363346000", "display": "Malignant neoplastic disease", "designation": [{ "language": "de", "value": "Krebserkrankung" }] },
+              { "code": "398050005", "display": "Diverticular disease of colon", "designation": [{ "language": "de", "value": "Divertikelkrankheit" }] },
+              { "code": "34000006", "display": "Crohn's disease", "designation": [{ "language": "de", "value": "Morbus Crohn" }] },
+              { "code": "64766004", "display": "Ulcerative colitis", "designation": [{ "language": "de", "value": "Colitis ulcerosa" }] },
+              { "code": "40930008", "display": "Hypothyroidism", "designation": [{ "language": "de", "value": "Hypothyreose" }] },
+              { "code": "414916001", "display": "Obesity", "designation": [{ "language": "de", "value": "Adipositas" }] },
+              { "code": "52448006", "display": "Dementia", "designation": [{ "language": "de", "value": "Demenz" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "past-surgery",
+      "url": "https://caseflow.example/ValueSet/past-surgery",
+      "version": "0.1.0",
+      "name": "PastSurgery",
+      "title": "Voroperationen",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Common previous operations; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/procedures-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "80146002", "display": "Appendectomy", "designation": [{ "language": "de", "value": "Appendektomie" }] },
+              { "code": "38102005", "display": "Cholecystectomy", "designation": [{ "language": "de", "value": "Cholezystektomie" }] },
+              { "code": "44558001", "display": "Repair of inguinal hernia", "designation": [{ "language": "de", "value": "Leistenhernien-Operation" }] },
+              { "code": "84604002", "display": "Sigmoid colectomy", "designation": [{ "language": "de", "value": "Sigmaresektion" }] },
+              { "code": "23968004", "display": "Excision of colon", "designation": [{ "language": "de", "value": "Kolonresektion (andere)" }] },
+              { "code": "53442002", "display": "Gastrectomy", "designation": [{ "language": "de", "value": "Gastrektomie" }] },
+              { "code": "442338001", "display": "Bypass of stomach", "designation": [{ "language": "de", "value": "Magenbypass" }] },
+              { "code": "427074001", "display": "Laparoscopic sleeve gastrectomy", "designation": [{ "language": "de", "value": "Schlauchmagen (Sleeve-Gastrektomie)" }] },
+              { "code": "86481000", "display": "Laparotomy", "designation": [{ "language": "de", "value": "Laparotomie" }] },
+              { "code": "11466000", "display": "Cesarean section", "designation": [{ "language": "de", "value": "Kaiserschnitt" }] },
+              { "code": "236886002", "display": "Hysterectomy", "designation": [{ "language": "de", "value": "Hysterektomie" }] },
+              { "code": "13619001", "display": "Thyroidectomy", "designation": [{ "language": "de", "value": "Thyreoidektomie" }] },
+              { "code": "52734007", "display": "Total replacement of hip", "designation": [{ "language": "de", "value": "Hüft-TEP" }] },
+              { "code": "609588000", "display": "Total knee replacement", "designation": [{ "language": "de", "value": "Knie-TEP" }] },
+              { "code": "232717009", "display": "Coronary artery bypass graft", "designation": [{ "language": "de", "value": "Koronarer Bypass (ACVB)" }] },
+              { "code": "415070008", "display": "Percutaneous coronary intervention", "designation": [{ "language": "de", "value": "Koronarintervention (PCI / Stent)" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "pregnancy-status",
+      "url": "https://caseflow.example/ValueSet/pregnancy-status",
+      "version": "0.1.0",
+      "name": "PregnancyStatus",
+      "title": "Schwangerschaft",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Pregnancy status. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "60001007", "display": "Not pregnant", "designation": [{ "language": "de", "value": "Nicht schwanger" }] },
+              { "code": "77386006", "display": "Pregnancy", "designation": [{ "language": "de", "value": "Schwanger" }] },
+              { "code": "146799005", "display": "Possible pregnancy", "designation": [{ "language": "de", "value": "Möglich" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "prostate-findings",
+      "url": "https://caseflow.example/ValueSet/prostate-findings",
+      "version": "0.1.0",
+      "name": "ProstateFindings",
+      "title": "Prostata (DRU)",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Prostate findings of the digital rectal examination. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "300531004", "display": "Normal sized prostate", "designation": [{ "language": "de", "value": "Normal groß" }] },
+              { "code": "249607009", "display": "Large prostate", "designation": [{ "language": "de", "value": "Vergrößert" }] },
+              { "code": "300535008", "display": "Tenderness of prostate", "designation": [{ "language": "de", "value": "Druckschmerzhaft" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "sex",
+      "url": "https://caseflow.example/ValueSet/sex",
+      "version": "0.1.0",
+      "name": "Sex",
+      "title": "Geschlecht",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "All codes of http://hl7.org/fhir/ValueSet/administrative-gender (required binding of Patient.gender), with German designations.",
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/administrative-gender",
+            "concept": [
+              { "code": "male", "display": "Male", "designation": [{ "language": "de", "value": "Männlich" }] },
+              { "code": "female", "display": "Female", "designation": [{ "language": "de", "value": "Weiblich" }] },
+              { "code": "other", "display": "Other", "designation": [{ "language": "de", "value": "Divers" }] },
+              { "code": "unknown", "display": "Unknown", "designation": [{ "language": "de", "value": "Unbekannt" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "working-diagnosis-surgery",
+      "url": "https://caseflow.example/ValueSet/working-diagnosis-surgery",
+      "version": "0.1.0",
+      "name": "WorkingDiagnosisSurgery",
+      "title": "Verdachtsdiagnosen (Chirurgie)",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Common working diagnoses in the surgical emergency department; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/problems-uv-ips (IPS 2.0.1). The extraction adds the matching ICD-10-GM 2026 code (template tpl-working-diagnosis). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "85189001", "display": "Acute appendicitis", "designation": [{ "language": "de", "value": "Akute Appendizitis" }] },
+              { "code": "65275009", "display": "Acute cholecystitis", "designation": [{ "language": "de", "value": "Akute Cholezystitis" }] },
+              { "code": "37389005", "display": "Biliary colic", "designation": [{ "language": "de", "value": "Gallenkolik (Cholezystolithiasis)" }] },
+              { "code": "30093007", "display": "Calculus of bile duct", "designation": [{ "language": "de", "value": "Choledocholithiasis" }] },
+              { "code": "197456007", "display": "Acute pancreatitis", "designation": [{ "language": "de", "value": "Akute Pankreatitis" }] },
+              { "code": "111359004", "display": "Diverticulitis of colon", "designation": [{ "language": "de", "value": "Divertikulitis" }] },
+              { "code": "81060008", "display": "Intestinal obstruction", "designation": [{ "language": "de", "value": "Ileus" }] },
+              { "code": "196809009", "display": "Irreducible inguinal hernia", "designation": [{ "language": "de", "value": "Inkarzerierte Leistenhernie" }] },
+              { "code": "396232000", "display": "Inguinal hernia", "designation": [{ "language": "de", "value": "Leistenhernie" }] },
+              { "code": "88169003", "display": "Peptic ulcer with perforation", "designation": [{ "language": "de", "value": "Ulkusperforation" }] },
+              { "code": "91489000", "display": "Acute vascular insufficiency of intestine", "designation": [{ "language": "de", "value": "Akute Mesenterialischämie" }] },
+              { "code": "74474003", "display": "Gastrointestinal hemorrhage", "designation": [{ "language": "de", "value": "Gastrointestinale Blutung" }] },
+              { "code": "31928004", "display": "Abscess of skin and/or subcutaneous tissue", "designation": [{ "language": "de", "value": "Hautabszess" }] },
+              { "code": "82127005", "display": "Perianal abscess", "designation": [{ "language": "de", "value": "Perianalabszess" }] },
+              { "code": "30037006", "display": "Anal fissure", "designation": [{ "language": "de", "value": "Analfissur" }] },
+              { "code": "26373009", "display": "Thrombosed external hemorrhoids", "designation": [{ "language": "de", "value": "Perianalvenenthrombose" }] },
+              { "code": "125643001", "display": "Open wound", "designation": [{ "language": "de", "value": "Offene Wunde" }] },
+              { "code": "267064002", "display": "Retention of urine", "designation": [{ "language": "de", "value": "Harnverhalt" }] },
+              { "code": "21522001", "display": "Abdominal pain", "designation": [{ "language": "de", "value": "Unklare Bauchschmerzen" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "yes-no-unknown",
+      "url": "https://caseflow.example/ValueSet/yes-no-unknown",
+      "version": "0.1.0",
+      "name": "YesNoUnknown",
+      "title": "Ja / Nein / Unbekannt",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Yes, no or unknown (HL7 v2 table 0532) for the questions that decide whether a required IPS section has entries (decision 0001).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+            "concept": [
+              { "code": "Y", "display": "Yes", "designation": [{ "language": "de", "value": "Ja" }] },
+              { "code": "N", "display": "No", "designation": [{ "language": "de", "value": "Nein" }] },
+              { "code": "ASKU", "display": "asked but unknown", "designation": [{ "language": "de", "value": "Unbekannt" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "hernia-sites",
+      "url": "https://caseflow.example/ValueSet/hernia-sites",
+      "version": "0.1.0",
+      "name": "HerniaSites",
+      "title": "Lokalisation der Hernie",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Body structures of the usual hernia sites, used as Observation.bodySite. Other sites (e.g. a scar) are entered as text. Codes checked on tx.fhir.org (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "37117007", "display": "Right inguinal region structure", "designation": [{ "language": "de", "value": "Leiste rechts" }] },
+              { "code": "85119005", "display": "Left inguinal region structure", "designation": [{ "language": "de", "value": "Leiste links" }] },
+              { "code": "73365007", "display": "Structure of right femoral region", "designation": [{ "language": "de", "value": "Schenkel rechts" }] },
+              { "code": "21014000", "display": "Structure of left femoral region", "designation": [{ "language": "de", "value": "Schenkel links" }] },
+              { "code": "90290004", "display": "Umbilical region structure", "designation": [{ "language": "de", "value": "Nabel" }] },
+              { "code": "27947004", "display": "Epigastric region structure", "designation": [{ "language": "de", "value": "Epigastrium" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "hernial-orifices",
+      "url": "https://caseflow.example/ValueSet/hernial-orifices",
+      "version": "0.1.0",
+      "name": "HernialOrifices",
+      "title": "Bruchpforten",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Finding of the examination of the hernial orifices (SNOMED CT 284426008). Codes checked on tx.fhir.org (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "846755006", "display": "No hernia of abdominal cavity", "designation": [{ "language": "de", "value": "Geschlossen (keine Hernie)" }] },
+              { "code": "125262007", "display": "Reducible hernia", "designation": [{ "language": "de", "value": "Hernie, reponibel" }] },
+              { "code": "110418002", "display": "Irreducible hernia", "designation": [{ "language": "de", "value": "Hernie, nicht reponibel" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "tetanus-status",
+      "url": "https://caseflow.example/ValueSet/tetanus-status",
+      "version": "0.1.0",
+      "name": "TetanusStatus",
+      "title": "Tetanusschutz",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "Tetanus immune status as reported or documented (findings of immune status and vaccination need). Codes checked on tx.fhir.org (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "1156924004", "display": "Tetanus immune", "designation": [{ "language": "de", "value": "Ausreichend" }] },
+              { "code": "170537006", "display": "Requires a tetanus booster", "designation": [{ "language": "de", "value": "Nicht ausreichend (Auffrischung nötig)" }] },
+              { "code": "171278000", "display": "Immunization status unknown", "designation": [{ "language": "de", "value": "Unbekannt" }] }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "triage-mts",
+      "url": "https://caseflow.example/ValueSet/triage-mts",
+      "version": "0.1.0",
+      "name": "TriageMts",
+      "title": "Ersteinschätzung (Manchester-Triage-System)",
+      "status": "draft",
+      "publisher": "CaseFlow",
+      "description": "The five categories of the Manchester Triage System as SNOMED CT priority concepts (272125009 Priorities). Green (MTS: standard) has no concept of its own; 1348333007 Less urgent is the closest. Codes checked on tx.fhir.org (active, official display).",
+      "compose": {
+        "include": [
+          {
+            "system": "http://snomed.info/sct",
+            "concept": [
+              { "code": "88694003", "display": "Immediate", "designation": [{ "language": "de", "value": "Rot – sofort" }] },
+              { "code": "1356878002", "display": "Very urgent", "designation": [{ "language": "de", "value": "Orange – sehr dringend" }] },
+              { "code": "103391001", "display": "Urgent", "designation": [{ "language": "de", "value": "Gelb – dringend" }] },
+              { "code": "1348333007", "display": "Less urgent", "designation": [{ "language": "de", "value": "Grün – normal" }] },
+              { "code": "1357728000", "display": "Non-urgent", "designation": [{ "language": "de", "value": "Blau – nicht dringend" }] }
             ]
           }
         ]
@@ -148,11 +741,47 @@
     },
     {
       "resourceType": "Observation",
+      "id": "tpl-triage-mts",
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1255867001",
+            "display": "Manchester Triage System score",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Manchester-Triage-System" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] }]
+      }
+    },
+    {
+      "resourceType": "Observation",
       "id": "tpl-body-height",
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bodyheight"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Körpergröße" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Body height", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergröße" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -171,7 +800,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bodyweight"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Körpergewicht" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Body weight", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergewicht" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -190,7 +819,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/heartrate"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Herzfrequenz" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herzfrequenz" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -209,7 +838,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/resprate"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Atemfrequenz" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Respiratory rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemfrequenz" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -230,8 +859,8 @@
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
       "code": {
         "coding": [
-          { "system": "http://loinc.org", "code": "2708-6", "display": "Sauerstoffsättigung in arteriellem Blut" },
-          { "system": "http://loinc.org", "code": "59408-5", "display": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }
+          { "system": "http://loinc.org", "code": "2708-6", "display": "Oxygen saturation in Arterial blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut" }] }] } },
+          { "system": "http://loinc.org", "code": "59408-5", "display": "Oxygen saturation in Arterial blood by Pulse oximetry", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }] }] } }
         ]
       },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
@@ -251,7 +880,7 @@
       "id": "tpl-oxygen-flow",
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhalierter Sauerstoff - Flussrate" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhaled oxygen flow rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Inhalierter Sauerstoff - Flussrate" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -270,7 +899,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bodytemp"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Körpertemperatur" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Body temperature", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpertemperatur" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -285,8 +914,49 @@
     },
     {
       "resourceType": "Observation",
+      "id": "tpl-gcs",
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "9269-2",
+            "display": "Glasgow coma score total",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Glasgow Coma Scale, Summe" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueQuantity": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value" }],
+        "_value": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] },
+        "unit": "score",
+        "system": "http://unitsofmeasure.org",
+        "code": "{score}"
+      }
+    },
+    {
+      "resourceType": "Observation",
       "id": "tpl-pain-nrs",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://loinc.org", "code": "72514-3", "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -304,6 +974,7 @@
       "resourceType": "Observation",
       "id": "tpl-nausea",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "422587007", "display": "Nausea" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -315,6 +986,7 @@
       "resourceType": "Observation",
       "id": "tpl-vomiting",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "422400008", "display": "Vomiting" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -326,6 +998,7 @@
       "resourceType": "Observation",
       "id": "tpl-fever",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "386661006", "display": "Fever" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -383,6 +1056,142 @@
     },
     {
       "resourceType": "Observation",
+      "id": "tpl-hernial-orifices",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
+          "valueString": "where(%resource.repeat(item).where(linkId = 'hernia-location').answer.empty())"
+        }
+      ],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "284426008",
+            "display": "Examination of hernial orifices",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Untersuchung der Bruchpforten" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] }]
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "tpl-hernia-location-coded",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "284426008",
+            "display": "Examination of hernial orifices",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Untersuchung der Bruchpforten" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
+                "valueString": "%resource.repeat(item).where(linkId = 'hernial-orifices').answer.value.first()"
+              }
+            ]
+          }
+        ]
+      },
+      "bodySite": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }] }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "tpl-hernia-location-text",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(string)" }],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "284426008",
+            "display": "Examination of hernial orifices",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Untersuchung der Bruchpforten" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
+                "valueString": "%resource.repeat(item).where(linkId = 'hernial-orifices').answer.value.first()"
+              }
+            ]
+          }
+        ]
+      },
+      "bodySite": { "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] } }
+    },
+    {
+      "resourceType": "Observation",
       "id": "tpl-nutritional-condition",
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
@@ -408,9 +1217,23 @@
     {
       "resourceType": "Observation",
       "id": "tpl-care-level",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(system = 'http://fhir.de/CodeSystem/bfarm/ops')" }],
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "social-history", "display": "Social History" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "80391-6", "display": "Pflegegrad [Typ]" }] },
+      "code": { "text": "Pflegegrad" },
+      "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
+      "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
+      "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }] }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "tpl-pregnancy-status",
+      "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-pregnancy-status-uv-ips"] },
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "social-history", "display": "Social History" }] }],
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Pregnancy status", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwangerschaftsstatus" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -419,15 +1242,37 @@
     },
     {
       "resourceType": "Observation",
-      "id": "tpl-pregnancy-status",
-      "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-pregnancy-status-uv-ips"] },
+      "id": "tpl-last-menstrual-period",
       "status": "final",
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Schwangerschaftsstatus" }] },
-      "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
-      "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
-      "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "social-history", "display": "Social History" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "8665-2",
+            "display": "Last menstrual period start date",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Letzte Regelblutung, erster Tag" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
       "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
-      "valueCodeableConcept": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] }] }
+      "_valueDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] }
     },
     {
       "resourceType": "Observation",
@@ -443,9 +1288,154 @@
     },
     {
       "resourceType": "Observation",
+      "id": "tpl-heart-auscultation-coded",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "271660002",
+            "display": "Heart sounds",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herztöne" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }]
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "tpl-heart-auscultation-text",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(string)" }],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "271660002",
+            "display": "Heart sounds",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herztöne" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "_valueString": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "tpl-lung-auscultation-coded",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "52653008",
+            "display": "Respiratory sounds",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemgeräusch" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }]
+      }
+    },
+    {
+      "resourceType": "Observation",
+      "id": "tpl-lung-auscultation-text",
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(string)" }],
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "exam", "display": "Exam" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "52653008",
+            "display": "Respiratory sounds",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemgeräusch" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "_valueString": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }
+    },
+    {
+      "resourceType": "Observation",
       "id": "tpl-bowel-movement",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "39211005", "display": "Bowel action" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -458,6 +1448,7 @@
       "id": "tpl-micturition",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "364196001", "display": "Micturition feature" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -482,6 +1473,7 @@
       "resourceType": "Observation",
       "id": "tpl-last-meal",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://loinc.org", "code": "67517-3", "display": "Last oral intake [Date and time]" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -520,6 +1512,7 @@
         }
       ],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "22253000", "display": "Pain" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -532,6 +1525,7 @@
       "id": "tpl-pain-location-coded",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "22253000", "display": "Pain" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -545,6 +1539,7 @@
       "id": "tpl-pain-location-text",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(string)" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "22253000", "display": "Pain" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -628,7 +1623,7 @@
     {
       "resourceType": "Observation",
       "id": "tpl-lab-findings-coded",
-      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code != '17621005')" }],
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
       "code": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }] },
@@ -657,7 +1652,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C reactive protein [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -676,7 +1671,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukocytes [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -695,7 +1690,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -714,7 +1709,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.total [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -733,7 +1728,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -752,7 +1747,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinin [Masse/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinine [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Creatinin [Masse/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -771,7 +1766,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hämoglobin [Masse/Volumen] in Blut" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hemoglobin [Mass/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hämoglobin [Masse/Volumen] in Blut" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -790,7 +1785,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "777-3", "display": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "777-3", "display": "Platelets [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -809,7 +1804,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "6301-6", "display": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "6301-6", "display": "INR in Platelet poor plasma by Coagulation assay", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -828,7 +1823,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactat [Mol/Volumen] in Blut" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactate [Moles/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Lactat [Mol/Volumen] in Blut" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -847,14 +1842,14 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bp"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blutdruck (Liste) optional mit allen Unterbegriffen" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blood pressure panel with all children optional", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Blutdruck (Liste) optional mit allen Unterbegriffen" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
       "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
       "component": [
         {
-          "code": { "coding": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolischer Blutdruck" }] },
+          "code": { "coding": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Systolischer Blutdruck" }] }] } }] },
           "valueQuantity": {
             "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "item.where(linkId = 'bp-systolic').answer.value" }],
             "_value": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] },
@@ -870,7 +1865,7 @@
           }
         },
         {
-          "code": { "coding": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolischer Blutdruck" }] },
+          "code": { "coding": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Diastolischer Blutdruck" }] }] } }] },
           "valueQuantity": {
             "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "item.where(linkId = 'bp-diastolic').answer.value" }],
             "_value": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] },
@@ -927,6 +1922,42 @@
       ]
     },
     {
+      "resourceType": "Observation",
+      "id": "tpl-tetanus-status",
+      "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
+      "code": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1268843007",
+            "display": "Tetanus immune status",
+            "_display": {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                  "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Tetanusschutz" }]
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }]
+      },
+      "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
+      "valueCodeableConcept": {
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] }]
+      }
+    },
+    {
       "resourceType": "Condition",
       "id": "tpl-past-condition",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Condition-uv-ips"] },
@@ -948,9 +1979,8 @@
       "verificationStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "confirmed", "display": "Confirmed" }] },
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "problem-list-item", "display": "Problem List Item" }] }],
       "code": {
-        "_text": {
-          "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'past-condition-name').answer.value" }]
-        }
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'past-condition-name').answer.value.ofType(Coding)" }] }],
+        "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'past-condition-name').answer.value.ofType(string)" }] }
       },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "_recordedDate": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] }
@@ -962,10 +1992,50 @@
       "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active", "display": "Active" }] },
       "verificationStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status", "code": "provisional", "display": "Provisional" }] },
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-category", "code": "problem-list-item", "display": "Problem List Item" }] }],
-      "code": { "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] } },
+      "code": {
+        "coding": [
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value.ofType(Coding)" }] },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '85189001').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K35.8", "display": "Akute Appendizitis, nicht näher bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '65275009').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K81.0", "display": "Akute Cholezystitis" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '37389005').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K80.20", "display": "Gallenblasenstein ohne Cholezystitis: Ohne Angabe einer Gallenwegsobstruktion" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '30093007').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K80.50", "display": "Gallengangsstein ohne Cholangitis oder Cholezystitis: Ohne Angabe einer Gallenwegsobstruktion" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '197456007').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K85.90", "display": "Akute Pankreatitis, nicht näher bezeichnet: Ohne Angabe einer Organkomplikation" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '111359004').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K57.32", "display": "Divertikulitis des Dickdarmes ohne Perforation, Abszess oder Angabe einer Blutung" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '81060008').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K56.7", "display": "Ileus, nicht näher bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '196809009').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K40.30", "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, mit Einklemmung, ohne Gangrän: Nicht als Rezidivhernie bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '396232000').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K40.90", "display": "Hernia inguinalis, einseitig oder ohne Seitenangabe, ohne Einklemmung und ohne Gangrän: Nicht als Rezidivhernie bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '88169003').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K27.5", "display": "Ulcus pepticum, Lokalisation nicht näher bezeichnet: Chronisch oder nicht näher bezeichnet, mit Perforation" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '91489000').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K55.0", "display": "Akute Gefäßkrankheiten des Darmes" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '74474003').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K92.2", "display": "Gastrointestinale Blutung, nicht näher bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '31928004').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "L02.9", "display": "Hautabszess, Furunkel und Karbunkel, nicht näher bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '82127005').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K61.0", "display": "Analabszess" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '30037006').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K60.2", "display": "Analfissur, nicht näher bezeichnet" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '26373009').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "K64.5", "display": "Perianalvenenthrombose" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '125643001').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "T14.1", "display": "Offene Wunde an einer nicht näher bezeichneten Körperregion" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '267064002').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "R33", "display": "Harnverhaltung" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding).where(code = '21522001').first()" }], "system": "http://fhir.de/CodeSystem/bfarm/icd-10-gm", "version": "2026", "code": "R10.4", "display": "Sonstige und nicht näher bezeichnete Bauchschmerzen" }
+        ],
+        "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value.ofType(string)" }] }
+      },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_recordedDate": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] }
+    },
+    {
+      "resourceType": "CarePlan",
+      "id": "tpl-procedure-plan",
+      "status": "active",
+      "intent": "plan",
+      "title": "Procedere",
+      "_description": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_created": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
+      "author": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }
     },
     {
       "resourceType": "AllergyIntolerance",
@@ -989,9 +2059,8 @@
         "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'allergy-criticality').answer.value.code" }]
       },
       "code": {
-        "_text": {
-          "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'allergy-substance').answer.value" }]
-        }
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'allergy-substance').answer.value.ofType(Coding)" }] }],
+        "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'allergy-substance').answer.value.ofType(string)" }] }
       },
       "patient": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -1005,13 +2074,22 @@
     },
     {
       "resourceType": "Procedure",
+      "id": "tpl-no-known-procedures",
+      "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"] },
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "where(answer.value.code = 'N')" }],
+      "status": "completed",
+      "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "787480003", "display": "No known procedures" }] },
+      "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
+      "_performedDateTime": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "not-applicable" }] }
+    },
+    {
+      "resourceType": "Procedure",
       "id": "tpl-past-surgery",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"] },
       "status": "completed",
       "code": {
-        "_text": {
-          "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'past-surgery-name').answer.value" }]
-        }
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'past-surgery-name').answer.value.ofType(Coding)" }] }],
+        "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'past-surgery-name').answer.value.ofType(string)" }] }
       },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "_performedDateTime": {
@@ -1101,9 +2179,8 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips"] },
       "status": "active",
       "medicationCodeableConcept": {
-        "_text": {
-          "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'medication-name').answer.value" }]
-        }
+        "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'medication-name').answer.value.ofType(Coding)" }] }],
+        "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "item.where(linkId = 'medication-name').answer.value.ofType(string)" }] }
       },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "unknown" }] },
@@ -1122,11 +2199,15 @@
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "where(answer.value.code = 'Y')" }],
       "status": "active",
       "code": {
+        "coding": [
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "%resource.repeat(item).where(linkId = 'anticoagulant-drug').answer.value.ofType(Coding).where(code.startsWith('B01AC').not()).first()" }], "system": "http://snomed.info/sct", "code": "711150003", "display": "Long-term current use of anticoagulant" },
+          { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "%resource.repeat(item).where(linkId = 'anticoagulant-drug').answer.value.ofType(Coding).where(code.startsWith('B01AC')).first()" }], "system": "http://snomed.info/sct", "code": "840595002", "display": "Platelet aggregation inhibitor therapy" }
+        ],
         "_text": {
           "extension": [
             {
               "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue",
-              "valueString": "'Blutverdünner'.combine(%resource.repeat(item).where(linkId = 'anticoagulant-drug').answer.value).join(': ')"
+              "valueString": "'Blutverdünner'.combine(%resource.repeat(item).where(linkId = 'anticoagulant-drug').answer.value.ofType(Coding).display.combine(%resource.repeat(item).where(linkId = 'anticoagulant-drug').answer.value.ofType(string)).join(', ')).where($this != '').join(': ')"
             }
           ]
         }
@@ -1137,10 +2218,44 @@
     },
     {
       "resourceType": "MedicationStatement",
-      "id": "tpl-anticoagulant-medication",
+      "id": "tpl-anticoagulant-medication-coded",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips"] },
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
       "status": "active",
-      "medicationCodeableConcept": { "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] } },
+      "medicationCodeableConcept": { "coding": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }] },
+      "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
+      "effectivePeriod": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
+            "valueString": "%resource.repeat(item).where(linkId = 'anticoagulant-last-dose').answer.value"
+          }
+        ],
+        "_end": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] }
+      },
+      "_effectiveDateTime": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext",
+                "valueString": "%resource.repeat(item).where(linkId = 'anticoagulant-last-dose').answer.empty().where($this)"
+              }
+            ],
+            "valueCode": "unknown"
+          }
+        ]
+      },
+      "_dateAsserted": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] }
+    },
+    {
+      "resourceType": "MedicationStatement",
+      "id": "tpl-anticoagulant-medication-text",
+      "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/MedicationStatement-uv-ips"] },
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(string)" }],
+      "status": "active",
+      "medicationCodeableConcept": { "_text": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] } },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "effectivePeriod": {
         "extension": [
@@ -1205,15 +2320,15 @@
     }
   ],
   "url": "https://caseflow.example/Questionnaire/ed-surgery",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "name": "EdSurgery",
   "title": "Notaufnahme – Chirurgie",
-  "status": "draft",
+  "status": "active",
   "experimental": true,
   "subjectType": ["Patient"],
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "publisher": "CaseFlow",
-  "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. The FHIR R4 resources a case becomes are defined in this Questionnaire with SDC template-based extraction (SDC 4.0.0): every resource has a contained template, referenced by a templateExtract extension on the item it is extracted from (Encounter: on the root). Patient, Encounter, Location and the chief-complaint Condition get their fullUrl from extractAllocateId variables, so the other resources can reference them. Beyond SDC: a templateExtractContext on a template's root element decides whether the resource is extracted (no result: none, several: one per result). item.definition is kept as metadata only (the web app finds the identifying fields with it); it triggers no extraction. docs/mapping/ed-surgery.csv documents every field and its IPS section; the templates here are binding. All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. Answers coded with caseflow-local are placeholders.",
+  "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. The FHIR R4 resources a case becomes are defined in this Questionnaire with SDC template-based extraction (SDC 4.0.0): every resource has a contained template, referenced by a templateExtract extension on the item it is extracted from (Encounter: on the root). Patient, Encounter, Location and the chief-complaint Condition get their fullUrl from extractAllocateId variables, so the other resources can reference them. Beyond SDC: a templateExtractContext on a template's root element decides whether the resource is extracted (no result: none, several: one per result). item.definition is kept as metadata only (the web app finds the identifying fields with it); it triggers no extraction. docs/mapping/ed-surgery.csv documents every field and its IPS section; the templates here are binding. All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. Answer lists are ValueSets from packages/terminology/valuesets, embedded here as contained copies (packages/terminology/sync_valuesets.py); six lists with an exclusive or text option stay inline. There are no local codes: Pflegegrad uses OPS 9-984.x (ValueSet pflegegrad-de, OPS 2026); answers without a fitting standard code (Douglasschmerz, Infektparameter erhöht, Laktat erhöht) are text answers.",
   "item": [
     {
       "linkId": "patient",
@@ -1226,53 +2341,20 @@
         }
       ],
       "item": [
-        { "linkId": "case-id", "text": "Fallnummer (KIS)", "type": "string", "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value" },
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "type": "string",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Encounter#Encounter.identifier.value"
+        },
         {
           "linkId": "patient-sex",
           "text": "Geschlecht",
           "type": "choice",
           "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.gender",
           "required": true,
-          "answerOption": [
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/administrative-gender",
-                "code": "male",
-                "display": "Male",
-                "_display": {
-                  "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Männlich" }] }]
-                }
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/administrative-gender",
-                "code": "female",
-                "display": "Female",
-                "_display": {
-                  "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Weiblich" }] }]
-                }
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/administrative-gender",
-                "code": "other",
-                "display": "Other",
-                "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Divers" }] }] }
-              }
-            },
-            {
-              "valueCoding": {
-                "system": "http://hl7.org/fhir/administrative-gender",
-                "code": "unknown",
-                "display": "Unknown",
-                "_display": {
-                  "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }]
-                }
-              }
-            }
-          ]
+          "answerValueSet": "#sex"
         },
         { "linkId": "patient-given-name", "text": "Vorname", "type": "string", "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.name.given" },
         {
@@ -1288,6 +2370,33 @@
           "type": "date",
           "definition": "http://hl7.org/fhir/uv/ips/StructureDefinition/Patient-uv-ips#Patient.birthDate",
           "required": true
+        },
+        {
+          "linkId": "triage-mts",
+          "text": "Ersteinschätzung (Manchester-Triage-System)",
+          "type": "choice",
+          "code": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "1255867001",
+              "display": "Manchester Triage System score",
+              "_display": {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                    "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Manchester-Triage-System" }]
+                  }
+                ]
+              }
+            }
+          ],
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+              "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-triage-mts" } }]
+            }
+          ],
+          "answerValueSet": "#triage-mts"
         },
         {
           "linkId": "location",
@@ -1327,111 +2436,42 @@
               "text": "Leitsymptom",
               "type": "open-choice",
               "required": true,
-              "answerOption": [
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "21522001",
-                    "display": "Abdominal pain",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bauchschmerzen" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "422400008",
-                    "display": "Vomiting",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Erbrechen" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "405729008",
-                    "display": "Hematochezia",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Blut im Stuhl" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "68653001",
-                    "display": "Anal pain",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Analschmerzen" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "274743004",
-                    "display": "Swelling of inguinal region",
-                    "_display": {
-                      "extension": [
-                        {
-                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwellung in der Leiste" }]
-                        }
-                      ]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "31928004",
-                    "display": "Abscess of skin and/or subcutaneous tissue",
-                    "_display": {
-                      "extension": [
-                        {
-                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Abszess (Haut/Weichteile)" }]
-                        }
-                      ]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "416462003",
-                    "display": "Wound",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Wunde" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "267064002",
-                    "display": "Retention of urine",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Harnverhalt" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "18165001",
-                    "display": "Jaundice",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Ikterus" }] }]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#chief-complaint-surgery"
             },
             { "linkId": "chief-complaint-onset", "text": "Beginn der Beschwerden", "type": "dateTime" },
             { "linkId": "chief-complaint-note", "text": "Beschreibung (Verlauf, Auslöser)", "type": "text" },
+            {
+              "linkId": "tetanus-status",
+              "text": "Tetanusschutz",
+              "type": "choice",
+              "enableWhen": [
+                { "question": "chief-complaint", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "416462003" } },
+                { "question": "chief-complaint", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "31928004" } }
+              ],
+              "enableBehavior": "any",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "1268843007",
+                  "display": "Tetanus immune status",
+                  "_display": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Tetanusschutz" }]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-tetanus-status" } }]
+                }
+              ],
+              "answerValueSet": "#tetanus-status"
+            },
             {
               "linkId": "pain",
               "text": "Schmerzen",
@@ -1690,20 +2730,7 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-no-known-allergy" } }]
                 }
               ],
-              "answerOption": [
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "Y", "display": "Ja" } },
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "N", "display": "Nein" } },
-                {
-                  "valueCoding": {
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
-                    "code": "ASKU",
-                    "display": "gefragt, aber nicht genannt",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#yes-no-unknown"
             },
             {
               "linkId": "allergy",
@@ -1715,54 +2742,19 @@
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-allergy" } }] }
               ],
               "item": [
-                { "linkId": "allergy-substance", "text": "Auslöser", "type": "string", "required": true },
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "type": "open-choice",
+                  "required": true,
+                  "answerValueSet": "#allergy-substance"
+                },
                 { "linkId": "allergy-reaction", "text": "Reaktion (z. B. Exanthem, Anaphylaxie)", "type": "string" },
                 {
                   "linkId": "allergy-criticality",
-                  "text": "Schweregrad",
+                  "text": "Risiko schwerer Reaktion",
                   "type": "choice",
-                  "answerOption": [
-                    {
-                      "valueCoding": {
-                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
-                        "code": "low",
-                        "display": "Low Risk",
-                        "_display": {
-                          "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leicht" }] }]
-                        }
-                      }
-                    },
-                    {
-                      "valueCoding": {
-                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
-                        "code": "high",
-                        "display": "High Risk",
-                        "_display": {
-                          "extension": [
-                            {
-                              "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                              "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwer / lebensbedrohlich" }]
-                            }
-                          ]
-                        }
-                      }
-                    },
-                    {
-                      "valueCoding": {
-                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
-                        "code": "unable-to-assess",
-                        "display": "Unable to Assess Risk",
-                        "_display": {
-                          "extension": [
-                            {
-                              "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                              "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Nicht einschätzbar" }]
-                            }
-                          ]
-                        }
-                      }
-                    }
-                  ]
+                  "answerValueSet": "#allergy-criticality"
                 }
               ]
             }
@@ -1777,20 +2769,7 @@
               "linkId": "past-conditions-known",
               "text": "Vorerkrankungen bekannt",
               "type": "choice",
-              "answerOption": [
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "Y", "display": "Ja" } },
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "N", "display": "Nein" } },
-                {
-                  "valueCoding": {
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
-                    "code": "ASKU",
-                    "display": "gefragt, aber nicht genannt",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#yes-no-unknown"
             },
             {
               "linkId": "past-condition",
@@ -1804,26 +2783,28 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-past-condition" } }]
                 }
               ],
-              "item": [{ "linkId": "past-condition-name", "text": "Erkrankung", "type": "string", "required": true }, { "linkId": "past-condition-active", "text": "Besteht aktuell", "type": "boolean" }]
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "type": "open-choice",
+                  "required": true,
+                  "answerValueSet": "#past-condition"
+                },
+                { "linkId": "past-condition-active", "text": "Besteht aktuell", "type": "boolean" }
+              ]
             },
             {
               "linkId": "past-surgeries-known",
               "text": "Voroperationen bekannt",
               "type": "choice",
-              "answerOption": [
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "Y", "display": "Ja" } },
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "N", "display": "Nein" } },
+              "extension": [
                 {
-                  "valueCoding": {
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
-                    "code": "ASKU",
-                    "display": "gefragt, aber nicht genannt",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }]
-                    }
-                  }
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-no-known-procedures" } }]
                 }
-              ]
+              ],
+              "answerValueSet": "#yes-no-unknown"
             },
             {
               "linkId": "past-surgery",
@@ -1838,7 +2819,13 @@
                 }
               ],
               "item": [
-                { "linkId": "past-surgery-name", "text": "Operation", "type": "string", "required": true },
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "type": "open-choice",
+                  "required": true,
+                  "answerValueSet": "#past-surgery"
+                },
                 {
                   "linkId": "past-surgery-year",
                   "text": "Jahr",
@@ -1865,20 +2852,7 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-no-known-medications" } }]
                 }
               ],
-              "answerOption": [
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "Y", "display": "Ja" } },
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "N", "display": "Nein" } },
-                {
-                  "valueCoding": {
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
-                    "code": "ASKU",
-                    "display": "gefragt, aber nicht genannt",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#yes-no-unknown"
             },
             {
               "linkId": "medication-entry",
@@ -1893,8 +2867,14 @@
                 }
               ],
               "item": [
-                { "linkId": "medication-name", "text": "Präparat / Wirkstoff mit Stärke", "type": "string", "required": true },
-                { "linkId": "medication-dosage", "text": "Dosierung (z. B. 1-0-1)", "type": "string" }
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "type": "open-choice",
+                  "required": true,
+                  "answerValueSet": "#long-term-medication"
+                },
+                { "linkId": "medication-dosage", "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)", "type": "string" }
               ]
             },
             {
@@ -1907,33 +2887,26 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-anticoagulant-flag" } }]
                 }
               ],
-              "answerOption": [
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "Y", "display": "Ja" } },
-                { "valueCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "N", "display": "Nein" } },
-                {
-                  "valueCoding": {
-                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
-                    "code": "ASKU",
-                    "display": "gefragt, aber nicht genannt",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unbekannt" }] }]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#yes-no-unknown"
             },
             {
               "linkId": "anticoagulant-drug",
-              "text": "Blutverdünner: Präparat",
-              "type": "string",
+              "text": "Blutverdünner: Wirkstoff",
+              "type": "open-choice",
+              "repeats": true,
               "required": true,
               "enableWhen": [{ "question": "anticoagulants", "operator": "=", "answerCoding": { "system": "http://terminology.hl7.org/CodeSystem/v2-0532", "code": "Y" } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
-                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-anticoagulant-medication" } }]
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-anticoagulant-medication-coded" } }]
+                },
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-anticoagulant-medication-text" } }]
                 }
-              ]
+              ],
+              "answerValueSet": "#anticoagulant"
             },
             {
               "linkId": "anticoagulant-last-dose",
@@ -1947,49 +2920,49 @@
           "linkId": "pregnancy",
           "text": "Schwangerschaft",
           "type": "group",
-          "enableWhen": [{ "question": "patient-sex", "operator": "=", "answerCoding": { "system": "http://hl7.org/fhir/administrative-gender", "code": "female" } }],
+          "enableWhen": [
+            { "question": "patient-sex", "operator": "=", "answerCoding": { "system": "http://hl7.org/fhir/administrative-gender", "code": "female" } },
+            { "question": "patient-sex", "operator": "=", "answerCoding": { "system": "http://hl7.org/fhir/administrative-gender", "code": "other" } },
+            { "question": "patient-sex", "operator": "=", "answerCoding": { "system": "http://hl7.org/fhir/administrative-gender", "code": "unknown" } }
+          ],
+          "enableBehavior": "any",
           "item": [
             {
               "linkId": "pregnancy-status",
               "text": "Schwangerschaft",
               "type": "choice",
-              "code": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Schwangerschaftsstatus" }],
+              "code": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Pregnancy status", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwangerschaftsstatus" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-pregnancy-status" } }]
                 }
               ],
-              "answerOption": [
+              "answerValueSet": "#pregnancy-status"
+            },
+            {
+              "linkId": "last-menstrual-period",
+              "text": "Letzte Regel (erster Tag)",
+              "type": "date",
+              "code": [
                 {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "60001007",
-                    "display": "Not pregnant",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Nicht schwanger" }] }]
-                    }
+                  "system": "http://loinc.org",
+                  "code": "8665-2",
+                  "display": "Last menstrual period start date",
+                  "_display": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Letzte Regelblutung, erster Tag" }]
+                      }
+                    ]
                   }
-                },
+                }
+              ],
+              "extension": [
                 {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "77386006",
-                    "display": "Pregnancy",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwanger" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "146799005",
-                    "display": "Possible pregnancy",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Möglich" }] }]
-                    }
-                  }
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-last-menstrual-period" } }]
                 }
               ]
             }
@@ -2068,21 +3041,13 @@
               "linkId": "care-level",
               "text": "Pflegegrad",
               "type": "choice",
-              "code": [{ "system": "http://loinc.org", "code": "80391-6", "display": "Pflegegrad [Typ]" }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-care-level" } }]
                 }
               ],
-              "answerOption": [
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-none", "display": "Kein Pflegegrad" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-1", "display": "Pflegegrad 1" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-2", "display": "Pflegegrad 2" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-3", "display": "Pflegegrad 3" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-4", "display": "Pflegegrad 4" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "care-level-5", "display": "Pflegegrad 5" } }
-              ]
+              "answerValueSet": "#care-level"
             },
             { "linkId": "legal-guardian", "text": "Betreuung", "type": "boolean" },
             {
@@ -2117,35 +3082,7 @@
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-coverage" } }] }
               ],
-              "answerOption": [
-                {
-                  "valueCoding": {
-                    "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
-                    "code": "GKV",
-                    "display": "gesetzliche Krankenversicherung",
-                    "_display": {
-                      "extension": [
-                        {
-                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Gesetzlich versichert" }]
-                        }
-                      ]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
-                    "code": "PKV",
-                    "display": "private Krankenversicherung",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Privat versichert" }] }]
-                    }
-                  }
-                },
-                { "valueCoding": { "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis", "code": "BG", "display": "Berufsgenossenschaft" } },
-                { "valueCoding": { "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis", "code": "SEL", "display": "Selbstzahler" } }
-              ]
+              "answerValueSet": "#insurance-type"
             }
           ]
         },
@@ -2166,7 +3103,7 @@
               "linkId": "body-height",
               "text": "Größe",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Körpergröße" }],
+              "code": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Body height", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergröße" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2181,7 +3118,7 @@
               "linkId": "body-weight",
               "text": "Gewicht",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Körpergewicht" }],
+              "code": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Body weight", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergewicht" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2203,7 +3140,7 @@
               "linkId": "blood-pressure",
               "text": "Blutdruck",
               "type": "group",
-              "code": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blutdruck (Liste) optional mit allen Unterbegriffen" }],
+              "code": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blood pressure panel with all children optional", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Blutdruck (Liste) optional mit allen Unterbegriffen" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2215,7 +3152,7 @@
                   "linkId": "bp-systolic",
                   "text": "Systolisch",
                   "type": "integer",
-                  "code": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolischer Blutdruck" }],
+                  "code": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Systolischer Blutdruck" }] }] } }],
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
@@ -2236,7 +3173,7 @@
                   "linkId": "bp-diastolic",
                   "text": "Diastolisch",
                   "type": "integer",
-                  "code": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolischer Blutdruck" }],
+                  "code": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Diastolischer Blutdruck" }] }] } }],
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
@@ -2259,7 +3196,7 @@
               "linkId": "heart-rate",
               "text": "Herzfrequenz",
               "type": "integer",
-              "code": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Herzfrequenz" }],
+              "code": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herzfrequenz" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2274,7 +3211,7 @@
               "linkId": "respiratory-rate",
               "text": "Atemfrequenz",
               "type": "integer",
-              "code": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Atemfrequenz" }],
+              "code": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Respiratory rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemfrequenz" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2290,8 +3227,8 @@
               "text": "Sauerstoffsättigung (SpO₂)",
               "type": "integer",
               "code": [
-                { "system": "http://loinc.org", "code": "2708-6", "display": "Sauerstoffsättigung in arteriellem Blut" },
-                { "system": "http://loinc.org", "code": "59408-5", "display": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }
+                { "system": "http://loinc.org", "code": "2708-6", "display": "Oxygen saturation in Arterial blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut" }] }] } },
+                { "system": "http://loinc.org", "code": "59408-5", "display": "Oxygen saturation in Arterial blood by Pulse oximetry", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }] }] } }
               ],
               "extension": [
                 {
@@ -2307,7 +3244,7 @@
               "linkId": "oxygen-flow",
               "text": "Sauerstoffgabe (leer = Raumluft)",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhalierter Sauerstoff - Flussrate" }],
+              "code": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhaled oxygen flow rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Inhalierter Sauerstoff - Flussrate" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2332,7 +3269,7 @@
               "linkId": "body-temperature",
               "text": "Temperatur",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Körpertemperatur" }],
+              "code": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Body temperature", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpertemperatur" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2349,6 +3286,50 @@
                 },
                 { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueDecimal": 15 },
                 { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueDecimal": 45 }
+              ]
+            },
+            {
+              "linkId": "gcs",
+              "text": "Bewusstsein (GCS)",
+              "type": "integer",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "9269-2",
+                  "display": "Glasgow coma score total",
+                  "_display": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Glasgow Coma Scale, Summe" }]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-gcs" } }]
+                },
+                { "url": "http://hl7.org/fhir/StructureDefinition/minValue", "valueInteger": 3 },
+                { "url": "http://hl7.org/fhir/StructureDefinition/maxValue", "valueInteger": 15 },
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
+                  "valueCoding": {
+                    "system": "http://unitsofmeasure.org",
+                    "code": "{score}",
+                    "display": "{score}",
+                    "_display": {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "score" }]
+                        }
+                      ]
+                    }
+                  }
+                }
               ]
             }
           ]
@@ -2368,11 +3349,7 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-general-condition" } }]
                 }
               ],
-              "answerOption": [
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-good", "display": "Gut" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-reduced", "display": "Reduziert" } },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "general-condition-severely-reduced", "display": "Schwer reduziert" } }
-              ]
+              "answerValueSet": "#general-condition"
             },
             {
               "linkId": "nutritional-condition",
@@ -2385,44 +3362,176 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-nutritional-condition" } }]
                 }
               ],
+              "answerValueSet": "#nutritional-condition"
+            },
+            {
+              "linkId": "heart-auscultation",
+              "text": "Herz (Auskultation)",
+              "type": "open-choice",
+              "repeats": true,
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "271660002",
+                  "display": "Heart sounds",
+                  "_display": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herztöne" }]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-heart-auscultation-coded" } }]
+                },
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-heart-auscultation-text" } }]
+                }
+              ],
               "answerOption": [
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
-                    "code": "248324001",
-                    "display": "Well nourished",
+                    "code": "301132007",
+                    "display": "Heart sounds normal",
                     "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Normal" }] }]
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unauffällig" }]
+                        }
+                      ]
+                    }
+                  },
+                  "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "88610006",
+                    "display": "Heart murmur",
+                    "_display": {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herzgeräusch" }]
+                        }
+                      ]
                     }
                   }
                 },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
-                    "code": "238131007",
-                    "display": "Overweight",
+                    "code": "361137007",
+                    "display": "Irregular heart beat",
                     "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Übergewichtig" }] }]
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unregelmäßiger Herzschlag" }]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "lung-auscultation",
+              "text": "Lunge (Auskultation)",
+              "type": "open-choice",
+              "repeats": true,
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "52653008",
+                  "display": "Respiratory sounds",
+                  "_display": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemgeräusch" }]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lung-auscultation-coded" } }]
+                },
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lung-auscultation-text" } }]
+                }
+              ],
+              "answerOption": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "48348007",
+                    "display": "Normal breath sounds",
+                    "_display": {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unauffällig" }]
+                        }
+                      ]
+                    }
+                  },
+                  "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "48409008",
+                    "display": "Respiratory crackles",
+                    "_display": {
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Rasselgeräusche" }]
+                        }
+                      ]
                     }
                   }
                 },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
-                    "code": "414916001",
-                    "display": "Obesity",
+                    "code": "56018004",
+                    "display": "Wheezing",
                     "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Adipös" }] }]
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Giemen" }]
+                        }
+                      ]
                     }
                   }
                 },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
-                    "code": "238108007",
-                    "display": "Cachexia",
+                    "code": "58840004",
+                    "display": "Decreased breath sounds",
                     "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Kachektisch" }] }]
+                      "extension": [
+                        {
+                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Abgeschwächtes Atemgeräusch" }]
+                        }
+                      ]
                     }
                   }
                 }
@@ -2512,63 +3621,7 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-bowel-sounds" } }]
                 }
               ],
-              "answerOption": [
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "61539000",
-                    "display": "Normal bowel sounds",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Normal" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "18101008",
-                    "display": "Bowel sounds hyperactive",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Lebhaft" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "15280003",
-                    "display": "Decreased bowel sounds",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Spärlich" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "16268000",
-                    "display": "Bowel sounds absent",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Fehlend" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "271684005",
-                    "display": "Bowel sounds tinkling",
-                    "_display": {
-                      "extension": [
-                        {
-                          "url": "http://hl7.org/fhir/StructureDefinition/translation",
-                          "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hochgestellt (klingend)" }]
-                        }
-                      ]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#bowel-sounds"
             },
             {
               "linkId": "abdominal-mass",
@@ -2581,6 +3634,55 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-abdominal-mass" } }]
                 }
               ]
+            },
+            {
+              "linkId": "hernial-orifices",
+              "text": "Bruchpforten",
+              "type": "choice",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "284426008",
+                  "display": "Examination of hernial orifices",
+                  "_display": {
+                    "extension": [
+                      {
+                        "url": "http://hl7.org/fhir/StructureDefinition/translation",
+                        "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Untersuchung der Bruchpforten" }]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-hernial-orifices" } }]
+                }
+              ],
+              "answerValueSet": "#hernial-orifices"
+            },
+            {
+              "linkId": "hernia-location",
+              "text": "Lokalisation der Hernie",
+              "type": "open-choice",
+              "repeats": true,
+              "enableWhen": [
+                { "question": "hernial-orifices", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "125262007" } },
+                { "question": "hernial-orifices", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "110418002" } }
+              ],
+              "enableBehavior": "any",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-hernia-location-coded" } }]
+                },
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-hernia-location-text" } }]
+                }
+              ],
+              "answerValueSet": "#hernia-sites"
             }
           ]
         },
@@ -2663,7 +3765,7 @@
                     }
                   }
                 },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "dre-douglas-pain", "display": "Douglasschmerz" } },
+                { "valueString": "Douglasschmerz" },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
@@ -2732,38 +3834,7 @@
                   "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-dre-prostate" } }]
                 }
               ],
-              "answerOption": [
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "300531004",
-                    "display": "Normal sized prostate",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Normal groß" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "249607009",
-                    "display": "Large prostate",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Vergrößert" }] }]
-                    }
-                  }
-                },
-                {
-                  "valueCoding": {
-                    "system": "http://snomed.info/sct",
-                    "code": "300535008",
-                    "display": "Tenderness of prostate",
-                    "_display": {
-                      "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Druckschmerzhaft" }] }]
-                    }
-                  }
-                }
-              ]
+              "answerValueSet": "#prostate-findings"
             }
           ]
         },
@@ -2791,10 +3862,15 @@
               ],
               "answerOption": [
                 {
-                  "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-normal", "display": "Unauffällig" },
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "17621005",
+                    "display": "Normal",
+                    "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Unauffällig" }] }] }
+                  },
                   "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-optionExclusive", "valueBoolean": true }]
                 },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised", "display": "Infektparameter erhöht" } },
+                { "valueString": "Infektparameter erhöht" },
                 {
                   "valueCoding": {
                     "system": "http://snomed.info/sct",
@@ -2850,15 +3926,15 @@
                     }
                   }
                 },
-                { "valueCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-lactate-raised", "display": "Laktat erhöht" } }
+                { "valueString": "Laktat erhöht" }
               ]
             },
             {
               "linkId": "lab-crp",
               "text": "CRP",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised" } }],
-              "code": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Infektparameter erhöht" }],
+              "code": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C reactive protein [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-crp" } }] },
                 {
@@ -2879,8 +3955,8 @@
               "linkId": "lab-leukocytes",
               "text": "Leukozyten",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-inflammation-raised" } }],
-              "code": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Infektparameter erhöht" }],
+              "code": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukocytes [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2903,7 +3979,7 @@
               "text": "GPT (ALT)",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "707724006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-alt" } }] },
                 {
@@ -2923,7 +3999,7 @@
               "text": "Bilirubin gesamt",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "707724006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.total [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2948,7 +4024,7 @@
               "text": "Lipase",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "441957004" } }],
-              "code": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2971,7 +4047,7 @@
               "text": "Kreatinin",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "166717003" } }],
-              "code": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinin [Masse/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinine [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Creatinin [Masse/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2996,7 +4072,7 @@
               "text": "Hämoglobin",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "165408006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hämoglobin [Masse/Volumen] in Blut" }],
+              "code": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hemoglobin [Mass/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hämoglobin [Masse/Volumen] in Blut" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3021,7 +4097,7 @@
               "text": "Thrombozyten",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "165408006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "777-3", "display": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }],
+              "code": [{ "system": "http://loinc.org", "code": "777-3", "display": "Platelets [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3044,7 +4120,7 @@
               "text": "INR",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "165563002" } }],
-              "code": [{ "system": "http://loinc.org", "code": "6301-6", "display": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }],
+              "code": [{ "system": "http://loinc.org", "code": "6301-6", "display": "INR in Platelet poor plasma by Coagulation assay", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }] }] } }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-inr" } }] },
                 {
@@ -3063,8 +4139,8 @@
               "linkId": "lab-lactate",
               "text": "Laktat",
               "type": "decimal",
-              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "https://caseflow.example/CodeSystem/caseflow-local", "code": "lab-lactate-raised" } }],
-              "code": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactat [Mol/Volumen] in Blut" }],
+              "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Laktat erhöht" }],
+              "code": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactate [Moles/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Lactat [Mol/Volumen] in Blut" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3086,24 +4162,35 @@
             }
           ]
         },
-        { "linkId": "examination-other", "text": "Weitere Befunde", "type": "text" },
+        { "linkId": "examination-other", "text": "Weitere Befunde", "type": "text" }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung",
+      "type": "group",
+      "item": [
         {
-          "linkId": "assessment",
-          "text": "Beurteilung und Procedere",
-          "type": "group",
-          "item": [
+          "linkId": "working-diagnosis",
+          "text": "Verdachtsdiagnose",
+          "type": "open-choice",
+          "answerValueSet": "#working-diagnosis-surgery",
+          "extension": [
             {
-              "linkId": "working-diagnosis",
-              "text": "Verdachtsdiagnose",
-              "type": "string",
-              "extension": [
-                {
-                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
-                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-working-diagnosis" } }]
-                }
-              ]
-            },
-            { "linkId": "procedure-plan", "text": "Procedere", "type": "text" }
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+              "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-working-diagnosis" } }]
+            }
+          ]
+        },
+        {
+          "linkId": "procedure-plan",
+          "text": "Procedere",
+          "type": "text",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+              "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-procedure-plan" } }]
+            }
           ]
         }
       ]

@@ -91,7 +91,8 @@ h1 { margin: 2px 0 4px; font-size: 26px; line-height: 1.2; font-weight: 700; tex
 @media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* Steps */
-.steps { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
+.steps { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+.steps::-webkit-scrollbar { display: none; } /* still scrollable, just without a visible scrollbar */
 .step-tab { flex: 1 0 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 8px 12px; cursor: pointer; text-align: left; }
 .step-tab .n { font-size: 11.5px; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
 .step-tab .l { font-weight: 600; font-size: 14.5px; }
@@ -282,25 +283,26 @@ const translated = text => ({ extension: [{ url: TRANSLATION, extension: [{ url:
 // Answers inside a repeating group carry the entry number as "~0", "~1", ….
 const SAMPLE_FOR = "https://caseflow.example/Questionnaire/ed-surgery";
 const SAMPLE = {
-  "patient-id": "4711-0815", "patient-sex": ["female"], "patient-given-name": "Erika", "patient-family-name": "Musterfrau",
-  "patient-birth-date": "1994-03-12", "body-height": "168", "body-weight": "62",
-  "case-id": "2026-104711", "location-room": "Box 3", "location-stretcher": "T-12",
+  "case-id": "2026-104711", "patient-sex": ["female"], "patient-given-name": "Erika", "patient-family-name": "Musterfrau",
+  "patient-birth-date": "1994-03-12", "triage-mts": ["103391001"], "location-room": "Box 3", "location-stretcher": "T-12",
   "chief-complaint": ["21522001"], "chief-complaint-onset": "2026-11-25T20:00",
   "chief-complaint-note": "Rechtsseitige Unterbauchschmerzen seit gestern Abend, zunächst periumbilikal",
   "pain": true, "pain-location": ["48544008"], "pain-nrs": 6,
   "nausea": true, "vomiting": false, "fever": true, "bowel-movement": ["55019002"], "micturition": ["102834005"],
-  "allergies-known": ["Y"], "allergy-substance~0": "Penicillin", "allergy-reaction~0": "Exanthem", "allergy-criticality~0": ["low"],
+  "allergies-known": ["Y"], "allergy-substance~0": ["764146007"], "allergy-reaction~0": "Exanthem", "allergy-criticality~0": ["low"],
   "past-conditions-known": ["N"], "past-surgeries-known": ["N"], "long-term-medication": ["N"], "anticoagulants": ["N"],
-  "pregnancy-status": ["60001007"], "colonoscopy": false, "gastroscopy": false,
+  "pregnancy-status": ["60001007"], "last-menstrual-period": "2026-11-14", "colonoscopy": false, "gastroscopy": false,
   "last-meal": "2026-11-25T18:00", "last-meal-note": "Abendessen",
-  "care-level": ["care-level-none"], "legal-guardian": false, "nursing-home": false, "insurance": ["GKV"],
-  "bp-systolic": 128, "bp-diastolic": 78, "heart-rate": 104, "respiratory-rate": 18, "oxygen-saturation": 98, "body-temperature": "38.4",
-  "general-condition": ["general-condition-reduced"], "nutritional-condition": ["248324001"],
+  "care-level": ["N"], "legal-guardian": false, "nursing-home": false, "insurance": ["GKV"],
+  "body-height": "168", "body-weight": "62",
+  "bp-systolic": 128, "bp-diastolic": 78, "heart-rate": 104, "respiratory-rate": 18, "oxygen-saturation": 98, "body-temperature": "38.4", "gcs": 15,
+  "general-condition": ["135817005"], "nutritional-condition": ["248324001"],
+  "heart-auscultation": ["301132007"], "lung-auscultation": ["48348007"],
   "abdomen-soft": true, "abdominal-guarding": false, "rebound-tenderness": true,
   "abdominal-tenderness": true, "abdominal-tenderness-location": ["48544008"],
-  "bowel-sounds": ["61539000"], "abdominal-mass": false, "dre-performed": false,
-  "lab-performed": true, "lab-findings": ["lab-inflammation-raised"], "lab-crp": "86", "lab-leukocytes": "14.2",
-  "working-diagnosis": "V. a. akute Appendizitis",
+  "bowel-sounds": ["61539000"], "abdominal-mass": false, "hernial-orifices": ["846755006"], "dre-performed": false,
+  "lab-performed": true, "lab-findings": ["Infektparameter erhöht"], "lab-crp": "86", "lab-leukocytes": "14.2",
+  "working-diagnosis": ["85189001"],
   "procedure-plan": "Sonographie Abdomen, Analgesie, nüchtern lassen, Vorstellung Oberärztin Chirurgie",
 };
 
@@ -395,13 +397,13 @@ function expandValueSet(ref) {
   const vs = (Q.contained || []).find(r => r.resourceType === "ValueSet" && r.id === ref.slice(1));
   if (!vs) return null;
   // The label in the form's language comes from the concept's designation.
-  const coding = (system, c) => {
+  const coding = (system, version, c) => {
     const de = (c.designation || []).find(d => baseLang(d.language) === baseLang(Q.language || "de"))?.value;
-    return { system, code: c.code, display: c.display, ...(de && de !== c.display ? { _display: translated(de) } : {}) };
+    return { system, ...(version ? { version } : {}), code: c.code, display: c.display, ...(de && de !== c.display ? { _display: translated(de) } : {}) };
   };
-  if (vs.expansion?.contains) return vs.expansion.contains.map(c => coding(c.system, c));
+  if (vs.expansion?.contains) return vs.expansion.contains.map(c => coding(c.system, c.version, c));
   const out = [];
-  for (const inc of vs.compose?.include || []) for (const c of inc.concept || []) out.push(coding(inc.system, c));
+  for (const inc of vs.compose?.include || []) for (const c of inc.concept || []) out.push(coding(inc.system, inc.version, c));
   return out.length ? out : null;
 }
 
@@ -429,8 +431,24 @@ function options(it) {
 
 /* ---------- enableWhen ---------- */
 
-function conditionHolds(c) {
-  const a = answers[c.question];
+// FHIR R4: if enableWhen depends on an item that is disabled (itself or through a parent group), the
+// condition is evaluated as though that item had no answer, even if its answer is kept for later.
+function isActive(it, path = new Set()) {
+  for (let x = it; x; x = parentOf[x.linkId]) {
+    // enableWhen dependency cycle (this item is already being evaluated): skip it, but still check its
+    // parent groups. The parent chain itself cannot loop: linkIds are checked to be unique on load.
+    if (path.has(x.linkId)) continue;
+    path.add(x.linkId);
+    const enabled = isEnabled(x, path);
+    path.delete(x.linkId);
+    if (!enabled) return false;
+  }
+  return true;
+}
+
+function conditionHolds(c, path) {
+  const q = byId[c.question];
+  const a = q && !isActive(q, path) ? undefined : answers[c.question];
   if (c.operator === "exists") return hasValue(a) === c.answerBoolean;
   const key = Object.keys(c).find(k => k.startsWith("answer"));
   if (!key) return true;
@@ -451,9 +469,9 @@ function conditionHolds(c) {
     default: return true;
   }
 }
-function isEnabled(it) {
+function isEnabled(it, path) {
   if (!it.enableWhen) return true;
-  const res = it.enableWhen.map(conditionHolds);
+  const res = it.enableWhen.map(c => conditionHolds(c, path));
   return it.enableBehavior === "any" ? res.some(Boolean) : res.every(Boolean);
 }
 
@@ -900,7 +918,7 @@ function renderStats() {
   })(Q.item);
   const stat = (n, l, cls) => h("div", { class: "stat" + (cls ? " " + cls : "") }, h("b", {}, String(n)), " " + l);
   $("stats").replaceChildren(stat(fields, "Felder"), stat(groups, "Gruppen"), stat(coded, "mit Code"),
-    local ? stat(local, "mit Platzhalter-Codes", "warn") : null);
+    ...(local ? [stat(local, "mit Platzhalter-Codes", "warn")] : []));
 }
 
 function showError(msg) {

@@ -1,0 +1,38 @@
+{
+  "resourceType": "ValueSet",
+  "id": "past-condition",
+  "url": "https://caseflow.example/ValueSet/past-condition",
+  "version": "0.1.0",
+  "name": "PastCondition",
+  "title": "Vorerkrankungen",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Common pre-existing conditions; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/problems-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "38341003", "display": "Hypertensive disorder", "designation": [{ "language": "de", "value": "Arterielle Hypertonie" }] },
+          { "code": "44054006", "display": "Type 2 diabetes mellitus", "designation": [{ "language": "de", "value": "Diabetes mellitus Typ 2" }] },
+          { "code": "46635009", "display": "Type 1 diabetes mellitus", "designation": [{ "language": "de", "value": "Diabetes mellitus Typ 1" }] },
+          { "code": "53741008", "display": "Coronary arteriosclerosis", "designation": [{ "language": "de", "value": "Koronare Herzkrankheit" }] },
+          { "code": "49436004", "display": "Atrial fibrillation", "designation": [{ "language": "de", "value": "Vorhofflimmern" }] },
+          { "code": "84114007", "display": "Heart failure", "designation": [{ "language": "de", "value": "Herzinsuffizienz" }] },
+          { "code": "230690007", "display": "Cerebrovascular accident", "designation": [{ "language": "de", "value": "Schlaganfall" }] },
+          { "code": "13645005", "display": "Chronic obstructive pulmonary disease", "designation": [{ "language": "de", "value": "COPD" }] },
+          { "code": "195967001", "display": "Asthma", "designation": [{ "language": "de", "value": "Asthma bronchiale" }] },
+          { "code": "709044004", "display": "Chronic kidney disease", "designation": [{ "language": "de", "value": "Chronische Niereninsuffizienz" }] },
+          { "code": "19943007", "display": "Cirrhosis of liver", "designation": [{ "language": "de", "value": "Leberzirrhose" }] },
+          { "code": "363346000", "display": "Malignant neoplastic disease", "designation": [{ "language": "de", "value": "Krebserkrankung" }] },
+          { "code": "398050005", "display": "Diverticular disease of colon", "designation": [{ "language": "de", "value": "Divertikelkrankheit" }] },
+          { "code": "34000006", "display": "Crohn's disease", "designation": [{ "language": "de", "value": "Morbus Crohn" }] },
+          { "code": "64766004", "display": "Ulcerative colitis", "designation": [{ "language": "de", "value": "Colitis ulcerosa" }] },
+          { "code": "40930008", "display": "Hypothyroidism", "designation": [{ "language": "de", "value": "Hypothyreose" }] },
+          { "code": "414916001", "display": "Obesity", "designation": [{ "language": "de", "value": "Adipositas" }] },
+          { "code": "52448006", "display": "Dementia", "designation": [{ "language": "de", "value": "Demenz" }] }
+        ]
+      }
+    ]
+  }
+}

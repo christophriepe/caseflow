@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "pregnancy-status",
+  "url": "https://caseflow.example/ValueSet/pregnancy-status",
+  "version": "0.1.0",
+  "name": "PregnancyStatus",
+  "title": "Schwangerschaft",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Pregnancy status. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "60001007", "display": "Not pregnant", "designation": [{ "language": "de", "value": "Nicht schwanger" }] },
+          { "code": "77386006", "display": "Pregnancy", "designation": [{ "language": "de", "value": "Schwanger" }] },
+          { "code": "146799005", "display": "Possible pregnancy", "designation": [{ "language": "de", "value": "Möglich" }] }
+        ]
+      }
+    ]
+  }
+}

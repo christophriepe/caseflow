@@ -4,19 +4,18 @@ from pathlib import Path
 
 import pytest
 
+from app.questionnaires import Questionnaire
+
 CASE_ID = "3f2a9c1e-0b7d-4e1a-9a52-6c1d2e8f4b10"
 TEST_FORM = "https://caseflow.example/Questionnaire/test-form|1.0"
 
 
 def option(form, link_id, code):
-    """The answerOption coding with this code, taken from the Questionnaire itself."""
-    def find(items):
-        for it in items:
-            if it["linkId"] == link_id:
-                return it
-            if found := find(it.get("item", [])):
-                return found
-    return next(o["valueCoding"] for o in find(form["item"])["answerOption"] if o["valueCoding"]["code"] == code)
+    """The answer coding with this code, taken from the Questionnaire itself: from answerOption or
+    from the contained ValueSet of answerValueSet, as the backend reads them."""
+    q = Questionnaire(form, Path("form.json"))
+    options = q.answer_options(q.items[link_id])
+    return next(o["valueCoding"] for o in options if o.get("valueCoding", {}).get("code") == code)
 
 
 @pytest.fixture
@@ -29,6 +28,7 @@ def surgery_case(ed_surgery):
         "authored": "2026-11-23T14:30:00Z",
         "item": [
             {"linkId": "patient", "text": "Patient:in", "item": [
+                {"linkId": "case-id", "answer": [{"valueString": "2026-104711"}]},
                 {"linkId": "patient-sex", "answer": [{"valueCoding": option(ed_surgery, "patient-sex", "female")}]},
                 {"linkId": "patient-family-name", "answer": [{"valueString": "Muster"}]},
                 {"linkId": "patient-birth-date", "answer": [{"valueDate": "1950-04-01"}]},
@@ -55,7 +55,7 @@ def surgery_case(ed_surgery):
                 {"linkId": "lab", "item": [
                     {"linkId": "lab-performed", "answer": [{"valueBoolean": True}]},
                     {"linkId": "lab-findings", "answer": [
-                        {"valueCoding": option(ed_surgery, "lab-findings", "lab-inflammation-raised")},
+                        {"valueCoding": option(ed_surgery, "lab-findings", "441957004")},
                         {"valueString": "CRP 12 mg/l"},
                     ]},
                 ]},
@@ -167,11 +167,11 @@ def set_answer(path, answer):
     (lambda c: c.update(questionnaire="https://x.example/Questionnaire/nope|1"), "Unknown Questionnaire"),
     (lambda c: c.update(authored="yesterday"), "DateTime"),
     (lambda c: c.update(foo=1), "Extra inputs"),
-    (set_answer([0, 2], [{"valueDate": "1950-13-45"}]), "Date"),
-    (set_answer([0, 1], [{"valueInteger": 5}]), "expects valueString"),
-    (set_answer([0, 1], [{"valueString": "a", "valueInteger": 5}]), "got multiple"),
-    (set_answer([0, 1], [{"valueString": "a"}, {"valueString": "b"}]), "does not repeat"),
-    (set_answer([0, 0], [{"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "bogus"}}]), "not one of the answer options"),
+    (set_answer([0, 3], [{"valueDate": "1950-13-45"}]), "Date"),
+    (set_answer([0, 2], [{"valueInteger": 5}]), "expects valueString"),
+    (set_answer([0, 2], [{"valueString": "a", "valueInteger": 5}]), "got multiple"),
+    (set_answer([0, 2], [{"valueString": "a"}, {"valueString": "b"}]), "does not repeat"),
+    (set_answer([0, 1], [{"valueCoding": {"system": "http://hl7.org/fhir/administrative-gender", "code": "bogus"}}]), "not one of the answer options"),
     (set_answer([2, 0, 0], [{"valueDecimal": 400}]), "greater than the maximum"),
     (set_answer([1, 0, 1], [{"valueBoolean": False}]), "disabled by enableWhen"),
     (lambda c: c["item"][0]["item"].append({"linkId": "bogus", "answer": [{"valueString": "x"}]}), "does not exist in this Questionnaire"),

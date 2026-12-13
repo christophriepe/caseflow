@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "general-condition",
+  "url": "https://caseflow.example/ValueSet/general-condition",
+  "version": "0.1.0",
+  "name": "GeneralCondition",
+  "title": "Allgemeinzustand",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Approximation: SNOMED CT has no three-level general condition on admission; \"General health\" is the overall health. To be confirmed clinically. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "135815002", "display": "General health good", "designation": [{ "language": "de", "value": "Gut" }] },
+          { "code": "135817005", "display": "General health fair", "designation": [{ "language": "de", "value": "Reduziert" }] },
+          { "code": "135818000", "display": "General health poor", "designation": [{ "language": "de", "value": "Schwer reduziert" }] }
+        ]
+      }
+    ]
+  }
+}

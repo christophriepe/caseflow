@@ -1,0 +1,25 @@
+{
+  "resourceType": "ValueSet",
+  "id": "triage-mts",
+  "url": "https://caseflow.example/ValueSet/triage-mts",
+  "version": "0.1.0",
+  "name": "TriageMts",
+  "title": "Ersteinschätzung (Manchester-Triage-System)",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "The five categories of the Manchester Triage System as SNOMED CT priority concepts (272125009 Priorities). Green (MTS: standard) has no concept of its own; 1348333007 Less urgent is the closest. Codes checked on tx.fhir.org (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "88694003", "display": "Immediate", "designation": [{ "language": "de", "value": "Rot – sofort" }] },
+          { "code": "1356878002", "display": "Very urgent", "designation": [{ "language": "de", "value": "Orange – sehr dringend" }] },
+          { "code": "103391001", "display": "Urgent", "designation": [{ "language": "de", "value": "Gelb – dringend" }] },
+          { "code": "1348333007", "display": "Less urgent", "designation": [{ "language": "de", "value": "Grün – normal" }] },
+          { "code": "1357728000", "display": "Non-urgent", "designation": [{ "language": "de", "value": "Blau – nicht dringend" }] }
+        ]
+      }
+    ]
+  }
+}
