@@ -2304,13 +2304,13 @@
     }
   ],
   "url": "https://caseflow.example/Questionnaire/ed-surgery",
-  "version": "0.4.0",
+  "version": "1.0.0",
   "name": "EdSurgery",
   "title": "Notaufnahme – Chirurgie",
   "status": "draft",
   "experimental": true,
   "subjectType": ["Patient"],
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "publisher": "CaseFlow",
   "description": "Surgery template for the emergency department: patient, history, examination and assessment of surgical patients. The FHIR R4 resources a case becomes are defined in this Questionnaire with SDC template-based extraction (SDC 4.0.0): every resource has a contained template, referenced by a templateExtract extension on the item it is extracted from (Encounter: on the root). Patient, Encounter, Location and the chief-complaint Condition get their fullUrl from extractAllocateId variables, so the other resources can reference them. Beyond SDC: a templateExtractContext on a template's root element decides whether the resource is extracted (no result: none, several: one per result). item.definition is kept as metadata only (the web app finds the identifying fields with it); it triggers no extraction. docs/mapping/ed-surgery.csv documents every field and its IPS section; the templates here are binding. All SNOMED CT and LOINC codes exist and are active (SNOMED CT International 2026-07-01, LOINC 2.83); the clinical fit of new codes is still to be confirmed by area 3. Answer lists are ValueSets from packages/terminology/valuesets, embedded here as contained copies (packages/terminology/sync_valuesets.py); six lists with an exclusive or text option stay inline. There are no local codes: Pflegegrad uses OPS 9-984.x (ValueSet pflegegrad-de, OPS 2026); answers without a fitting standard code (Douglasschmerz, Infektparameter erhöht, Laktat erhöht) are text answers.",
   "item": [

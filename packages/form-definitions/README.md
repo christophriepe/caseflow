@@ -114,6 +114,16 @@ Generated from the extracted data for copy-and-paste into the HIS. Structure and
 
 Definitions are **versioned** (`Questionnaire.version`). Each `QuestionnaireResponse` refers to the exact version it was filled in with (`questionnaire = <url>|<version>`). Drafts written offline may be sent after an app update, so the backend accepts older versions.
 
+Versions follow SemVer (`artifact-versionAlgorithm`). Since the extraction templates live in the `Questionnaire` ([decision 0002](../../docs/decisions/0002-template-based-extraction.md)), every change to the fields, answer codes or templates of a released version needs a new version:
+
+- The previous version is kept unchanged as `questionnaires/archive/<id>-<version>.json`, so cases filled in with it are still validated and extracted as they were meant.
+- The backend loads every file below `questionnaires/`, the archive included, indexed by `url|version`. A new case gets the newest version.
+- `packages/terminology/sync_valuesets.py` skips the archive: archived files keep their ValueSet copies as they were.
+
+| Form | Current | Archived |
+|---|---|---|
+| `ed-surgery` | 1.0.0 | 0.4.0 |
+
 ## Tools worth evaluating
 
 - [Smart Forms](https://github.com/aehrc/smart-forms) (CSIRO): a `Questionnaire` renderer built in React, with SDC support. It is useful at least as a reference for what our own renderer needs to handle.
@@ -133,7 +143,8 @@ packages/form-definitions/
 │   ├── ed-surgery.json
 │   ├── ed-respiratory.json
 │   ├── ward-round-visceral.json   example beyond the ED: postoperative ward round
-│   └── thyroid-ultrasound.json    draft: thyroid ultrasound report (repeating nodule and lymph node groups, TI-RADS)
+│   ├── thyroid-ultrasound.json    draft: thyroid ultrasound report (repeating nodule and lymph node groups, TI-RADS)
+│   └── archive/                   earlier versions, unchanged (e.g. ed-surgery-0.4.0.json)
 ├── examples/                filled-in QuestionnaireResponses for the synthetic test patients
 ├── preview.html             preview for any Questionnaire file
 └── README.md
