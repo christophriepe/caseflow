@@ -2022,6 +2022,22 @@
       "_recordedDate": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] }
     },
     {
+      "resourceType": "CarePlan",
+      "id": "tpl-procedure-plan",
+      "status": "active",
+      "intent": "plan",
+      "title": "Procedere",
+      "_description": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "answer.value" }] },
+      "subject": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] }
+      },
+      "encounter": {
+        "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] }
+      },
+      "_created": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
+      "author": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }
+    },
+    {
       "resourceType": "AllergyIntolerance",
       "id": "tpl-no-known-allergy",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/AllergyIntolerance-uv-ips"] },
@@ -2307,7 +2323,7 @@
   "version": "1.0.0",
   "name": "EdSurgery",
   "title": "Notaufnahme – Chirurgie",
-  "status": "draft",
+  "status": "active",
   "experimental": true,
   "subjectType": ["Patient"],
   "date": "2026-12-13",
@@ -4166,7 +4182,17 @@
             }
           ]
         },
-        { "linkId": "procedure-plan", "text": "Procedere", "type": "text" }
+        {
+          "linkId": "procedure-plan",
+          "text": "Procedere",
+          "type": "text",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+              "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-procedure-plan" } }]
+            }
+          ]
+        }
       ]
     }
   ]
