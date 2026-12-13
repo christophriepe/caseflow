@@ -435,7 +435,9 @@ function options(it) {
 // condition is evaluated as though that item had no answer, even if its answer is kept for later.
 function isActive(it, path = new Set()) {
   for (let x = it; x; x = parentOf[x.linkId]) {
-    if (path.has(x.linkId)) continue; // dependency cycle: do not follow it again
+    // enableWhen dependency cycle (this item is already being evaluated): skip it, but still check its
+    // parent groups. The parent chain itself cannot loop: linkIds are checked to be unique on load.
+    if (path.has(x.linkId)) continue;
     path.add(x.linkId);
     const enabled = isEnabled(x, path);
     path.delete(x.linkId);
