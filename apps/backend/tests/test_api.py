@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 
 import pytest
 
@@ -73,9 +75,9 @@ def test_web_app_served(client):
     assert '<script type="module" src="src/main.js">' in r.text
     assert client.get("/src/main.js").status_code == 200
     assert client.get("/styles/app.css").status_code == 200
-    r = client.get("/packages/form-definitions/questionnaires/ed-surgery.json")
-    assert r.json()["id"] == "ed-surgery"
     assert client.get("/README.md").status_code == 404
+    # Forms come from /api/questionnaires only; the files are not served directly.
+    assert client.get("/packages/form-definitions/questionnaires/ed-surgery.json").status_code == 404
 
 
 def test_removed_pages_not_served(client):
@@ -233,6 +235,35 @@ def test_repeating_group(client):
     assert "Required item 'med-name'" in diagnostics(r)
 
 
+def test_enable_when_per_entry(client):
+    """enableWhen inside a repeating group refers to the question in the same entry."""
+    def med(name, **answers):
+        items = [{"linkId": "med-name", "answer": [{"valueString": name}]}]
+        items += [{"linkId": k, "answer": [v]} for k, v in answers.items()]
+        return {"linkId": "meds", "item": items}
+    paused = {"valueBoolean": True}
+    since = {"valueDate": "2026-12-01"}
+    dose = {"valueString": "1-0-1"}
+
+    def put(*meds):
+        case = test_form_case(name=NAME)
+        case["item"] += list(meds)
+        return client.put(f"/api/cases/{CASE_ID}", json=case)
+
+    # paused entry with its date, an active entry with its dose: valid, though the other entry's
+    # answer would disable or require them if the whole response counted
+    r = put(med("ASS", **{"med-paused": paused, "med-paused-since": since}),
+            med("Ramipril", **{"med-paused": {"valueBoolean": False}, "med-dose": dose}),
+            med("Metformin", **{"med-dose": dose}))
+    assert r.status_code == 201, diagnostics(r)
+    # the date is required in the paused entry only
+    r = put(med("ASS", **{"med-paused": paused, "med-paused-since": since}), med("Ramipril", **{"med-paused": paused}))
+    assert r.status_code == 422 and "Required item 'med-paused-since'" in diagnostics(r)
+    # a dose in a paused entry is disabled there, whatever the other entries say
+    r = put(med("ASS", **{"med-paused": paused, "med-paused-since": since, "med-dose": dose}), med("Ramipril", **{"med-dose": dose}))
+    assert r.status_code == 422 and "'med-dose' is answered but disabled" in diagnostics(r)
+
+
 def test_exclusive_option_in_real_form(client, surgery_case, ed_surgery):
     def fn(case):
         case["item"][1]["item"][1]["item"][0]["answer"].append(
@@ -240,3 +271,14 @@ def test_exclusive_option_in_real_form(client, surgery_case, ed_surgery):
     r = client.put(f"/api/cases/{CASE_ID}", json=mutate(surgery_case, fn))
     assert r.status_code == 422
     assert "exclusive" in diagnostics(r)
+
+
+SAMPLE = Path(__file__).parent / "fixtures" / "ed-surgery-sample.json"
+
+
+def test_ed_surgery_sample_is_valid(client):
+    """The sample case for the extractor (tests/fixtures, written by the stack tests) stays valid
+    for the current form. If this fails after a form change, run the stack tests: uv run pytest -m stack"""
+    qr = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    r = client.put(f"/api/cases/{qr['id']}", json=qr)
+    assert r.status_code == 201, diagnostics(r)

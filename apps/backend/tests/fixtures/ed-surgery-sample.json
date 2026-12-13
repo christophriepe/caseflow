@@ -1,0 +1,1059 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "5a1e0c2b-7d3f-4e8a-9b61-2f4c8d0e5a17",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|0.4.0",
+  "status": "completed",
+  "authored": "2026-12-10T08:45:00+01:00",
+  "author": {
+    "identifier": {
+      "value": "Doctor"
+    },
+    "display": "Doctor"
+  },
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "item": [
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "answer": [
+            {
+              "valueString": "Beispiel Fallnummer (KIS)"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "female",
+                "display": "Female"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "patient-given-name",
+          "text": "Vorname",
+          "answer": [
+            {
+              "valueString": "Erika"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "answer": [
+            {
+              "valueString": "Musterfrau"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1994-03-12"
+            }
+          ]
+        },
+        {
+          "linkId": "location",
+          "text": "Aufenthaltsort",
+          "item": [
+            {
+              "linkId": "location-room",
+              "text": "Zimmer / Ort",
+              "answer": [
+                {
+                  "valueString": "Beispiel Zimmer / Ort"
+                }
+              ]
+            },
+            {
+              "linkId": "location-stretcher",
+              "text": "Tragennummer",
+              "answer": [
+                {
+                  "valueString": "Beispiel Tragennummer"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "history",
+      "text": "Anamnese",
+      "item": [
+        {
+          "linkId": "chief-complaint-group",
+          "text": "Leitsymptom",
+          "item": [
+            {
+              "linkId": "chief-complaint",
+              "text": "Leitsymptom",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "21522001",
+                    "display": "Abdominal pain"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-onset",
+              "text": "Beginn der Beschwerden",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-10T08:30:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-note",
+              "text": "Beschreibung (Verlauf, Auslöser)",
+              "answer": [
+                {
+                  "valueString": "Beispiel Beschreibung (Verlauf, Auslöser)"
+                }
+              ]
+            },
+            {
+              "linkId": "pain",
+              "text": "Schmerzen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "pain-location",
+              "text": "Schmerzlokalisation",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "50519007",
+                    "display": "Rechter Oberbauch"
+                  }
+                },
+                {
+                  "valueString": "Freitext"
+                }
+              ]
+            },
+            {
+              "linkId": "pain-nrs",
+              "text": "Schmerzstärke (NRS)",
+              "answer": [
+                {
+                  "valueInteger": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vegetative-history",
+          "text": "Vegetative Anamnese",
+          "item": [
+            {
+              "linkId": "nausea",
+              "text": "Übelkeit",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "vomiting",
+              "text": "Erbrechen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "fever",
+              "text": "Fieber",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-movement",
+              "text": "Stuhlgang",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "14760008",
+                    "display": "Constipation"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "micturition",
+              "text": "Miktion",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "49650001",
+                    "display": "Dysuria"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "allergies",
+          "text": "Allergien",
+          "item": [
+            {
+              "linkId": "allergies-known",
+              "text": "Allergien bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "allergy",
+              "text": "Allergie",
+              "item": [
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Auslöser 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-reaction",
+                  "text": "Reaktion (z. B. Exanthem, Anaphylaxie)",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Reaktion (z. B. Exanthem, Anaphylaxie) 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-criticality",
+                  "text": "Schweregrad",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+                        "code": "low",
+                        "display": "Low Risk"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "allergy",
+              "text": "Allergie",
+              "item": [
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Auslöser 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-reaction",
+                  "text": "Reaktion (z. B. Exanthem, Anaphylaxie)",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Reaktion (z. B. Exanthem, Anaphylaxie) 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-criticality",
+                  "text": "Schweregrad",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+                        "code": "low",
+                        "display": "Low Risk"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "past-history",
+          "text": "Vorerkrankungen und -operationen",
+          "item": [
+            {
+              "linkId": "past-conditions-known",
+              "text": "Vorerkrankungen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Erkrankung 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Erkrankung 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgeries-known",
+              "text": "Voroperationen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Operation 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2000
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Operation 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2000
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "medication",
+          "text": "Medikation",
+          "item": [
+            {
+              "linkId": "long-term-medication",
+              "text": "Dauermedikation vorhanden",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Präparat / Wirkstoff mit Stärke",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Präparat / Wirkstoff mit Stärke 1"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Dosierung (z. B. 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Dosierung (z. B. 1-0-1) 1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Präparat / Wirkstoff mit Stärke",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Präparat / Wirkstoff mit Stärke 2"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Dosierung (z. B. 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "Beispiel Dosierung (z. B. 1-0-1) 2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulants",
+              "text": "CAVE Blutverdünner (Antikoagulanzien, Thrombozytenaggregationshemmer)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulant-drug",
+              "text": "Blutverdünner: Präparat",
+              "answer": [
+                {
+                  "valueString": "Beispiel Blutverdünner: Präparat"
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulant-last-dose",
+              "text": "Blutverdünner: letzte Einnahme",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-10T08:30:00+01:00"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "pregnancy",
+          "text": "Schwangerschaft",
+          "item": [
+            {
+              "linkId": "pregnancy-status",
+              "text": "Schwangerschaft",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "60001007",
+                    "display": "Not pregnant"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "endoscopies",
+          "text": "Letzte Endoskopien",
+          "item": [
+            {
+              "linkId": "colonoscopy",
+              "text": "Koloskopie durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "colonoscopy-year",
+              "text": "Koloskopie: Jahr",
+              "answer": [
+                {
+                  "valueInteger": 2000
+                }
+              ]
+            },
+            {
+              "linkId": "gastroscopy",
+              "text": "Gastroskopie (ÖGD) durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "gastroscopy-year",
+              "text": "Gastroskopie: Jahr",
+              "answer": [
+                {
+                  "valueInteger": 2000
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "last-meal-group",
+          "text": "Letzte Mahlzeit",
+          "item": [
+            {
+              "linkId": "last-meal",
+              "text": "Zeitpunkt",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-10T08:30:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "last-meal-note",
+              "text": "Was?",
+              "answer": [
+                {
+                  "valueString": "Beispiel Was?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "gp",
+          "text": "Hausarzt",
+          "answer": [
+            {
+              "valueString": "Beispiel Hausarzt"
+            }
+          ]
+        },
+        {
+          "linkId": "referring-physician",
+          "text": "Einweiser",
+          "answer": [
+            {
+              "valueString": "Beispiel Einweiser"
+            }
+          ]
+        },
+        {
+          "linkId": "social-history",
+          "text": "Sozialanamnese",
+          "item": [
+            {
+              "linkId": "care-level",
+              "text": "Pflegegrad",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://caseflow.example/CodeSystem/caseflow-local",
+                    "code": "care-level-none",
+                    "display": "Kein Pflegegrad"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "legal-guardian",
+              "text": "Betreuung",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "guardian-name",
+              "text": "Betreuer:in: Name",
+              "answer": [
+                {
+                  "valueString": "Beispiel Betreuer:in: Name"
+                }
+              ]
+            },
+            {
+              "linkId": "guardian-phone",
+              "text": "Betreuer:in: Telefon",
+              "answer": [
+                {
+                  "valueString": "Beispiel Betreuer:in: Telefon"
+                }
+              ]
+            },
+            {
+              "linkId": "nursing-home",
+              "text": "Pflegeheim",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "insurance",
+              "text": "Versicherung",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+                    "code": "GKV",
+                    "display": "gesetzliche Krankenversicherung"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "history-other",
+          "text": "Sonstiges",
+          "answer": [
+            {
+              "valueString": "Beispiel Sonstiges"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "examination",
+      "text": "Untersuchung",
+      "item": [
+        {
+          "linkId": "clinical-data",
+          "text": "Körpermesswerte",
+          "item": [
+            {
+              "linkId": "body-height",
+              "text": "Größe",
+              "answer": [
+                {
+                  "valueDecimal": 140
+                }
+              ]
+            },
+            {
+              "linkId": "body-weight",
+              "text": "Gewicht",
+              "answer": [
+                {
+                  "valueDecimal": 200.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vital-signs",
+          "text": "Vitalparameter",
+          "item": [
+            {
+              "linkId": "blood-pressure",
+              "text": "Blutdruck",
+              "item": [
+                {
+                  "linkId": "bp-systolic",
+                  "text": "Systolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 160
+                    }
+                  ]
+                },
+                {
+                  "linkId": "bp-diastolic",
+                  "text": "Diastolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 105
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "heart-rate",
+              "text": "Herzfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 150
+                }
+              ]
+            },
+            {
+              "linkId": "respiratory-rate",
+              "text": "Atemfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 40
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-saturation",
+              "text": "Sauerstoffsättigung (SpO₂)",
+              "answer": [
+                {
+                  "valueInteger": 50
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-flow",
+              "text": "Sauerstoffgabe (leer = Raumluft)",
+              "answer": [
+                {
+                  "valueDecimal": 30
+                }
+              ]
+            },
+            {
+              "linkId": "body-temperature",
+              "text": "Temperatur",
+              "answer": [
+                {
+                  "valueDecimal": 30
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "general-exam",
+          "text": "Klinische Untersuchung (KU)",
+          "item": [
+            {
+              "linkId": "general-condition",
+              "text": "Allgemeinzustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://caseflow.example/CodeSystem/caseflow-local",
+                    "code": "general-condition-good",
+                    "display": "Gut"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "nutritional-condition",
+              "text": "Ernährungszustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "248324001",
+                    "display": "Well nourished"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "abdomen",
+          "text": "Abdomen",
+          "item": [
+            {
+              "linkId": "abdomen-soft",
+              "text": "Abdomen weich",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-guarding",
+              "text": "Abwehrspannung",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "rebound-tenderness",
+              "text": "Loslassschmerz",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness",
+              "text": "Druckschmerz",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness-location",
+              "text": "Lokalisation des Druckschmerzes",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "50519007",
+                    "display": "Rechter Oberbauch"
+                  }
+                },
+                {
+                  "valueString": "Freitext"
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-sounds",
+              "text": "Darmgeräusche",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "61539000",
+                    "display": "Normal bowel sounds"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-mass",
+              "text": "Tastbare Resistenzen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "dre",
+          "text": "DRU (Digitale Rektale Untersuchung)",
+          "item": [
+            {
+              "linkId": "dre-performed",
+              "text": "DRU durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "dre-findings",
+              "text": "DRU-Befund",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "269900004",
+                    "display": "Feces: fresh blood present"
+                  }
+                },
+                {
+                  "valueString": "Freitext"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "lab",
+          "text": "Laborchemisch",
+          "item": [
+            {
+              "linkId": "lab-performed",
+              "text": "Labor durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "lab-findings",
+              "text": "Befunde",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "https://caseflow.example/CodeSystem/caseflow-local",
+                    "code": "lab-inflammation-raised",
+                    "display": "Infektparameter erhöht"
+                  }
+                },
+                {
+                  "valueString": "Freitext"
+                }
+              ]
+            },
+            {
+              "linkId": "lab-crp",
+              "text": "CRP",
+              "answer": [
+                {
+                  "valueDecimal": 1.5
+                }
+              ]
+            },
+            {
+              "linkId": "lab-leukocytes",
+              "text": "Leukozyten",
+              "answer": [
+                {
+                  "valueDecimal": 1.5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "examination-other",
+          "text": "Weitere Befunde",
+          "answer": [
+            {
+              "valueString": "Beispiel Weitere Befunde"
+            }
+          ]
+        },
+        {
+          "linkId": "assessment",
+          "text": "Beurteilung und Procedere",
+          "item": [
+            {
+              "linkId": "working-diagnosis",
+              "text": "Verdachtsdiagnose",
+              "answer": [
+                {
+                  "valueString": "Beispiel Verdachtsdiagnose"
+                }
+              ]
+            },
+            {
+              "linkId": "procedure-plan",
+              "text": "Procedere",
+              "answer": [
+                {
+                  "valueString": "Beispiel Procedere"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

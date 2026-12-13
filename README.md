@@ -249,6 +249,7 @@ The project is a single repository (monorepo). Everything that runs and is deplo
 ```
 caseflow/
 ├── apps/
+│   ├── BACKLOG.md              # known problems and proposed solutions for web and backend (done: BACKLOG-DONE.md)
 │   ├── web/                    # web app in HTML, CSS, JS: case form + dashboard (area 4)
 │   └── backend/                # FastAPI backend in Docker, incl. docker-compose.yml (area 2)
 │       └── app/fhir_mapping/   # QuestionnaireResponse → FHIR resources, IPS (area 2)
@@ -287,7 +288,7 @@ IPS document · ISiK (HIS in German hospitals) · free-text report
 - **ED documentation** lives in the extracted resources: an `Encounter` for the ED visit (class `EMER`), plus `Observation`s for vital signs, symptoms and examination findings. This covers everything the form records, including the physical examination.
 - **IPS alignment:** Wherever an IPS profile exists (`Patient`, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `Procedure`, results), the extracted resources follow it (see [guide, section 5](docs/fhir-ips-guide.md#5-profiles-and-the-ips-profiles)).
 - **IPS document:** For further treatment, e.g. at transfer or discharge, CaseFlow can generate an IPS document from the same resources.
-- **ISiK:** The German FHIR interface specifications for hospital information systems, published by gematik. A real import into a German HIS would most likely go through ISiK. This is an outlook beyond the course project.
+- **ISiK:** The German FHIR interface specifications for hospital information systems, published by gematik. A real import into a German HIS would most likely go through ISiK. This is an outlook beyond the course project. The ways CaseFlow could be connected to the HIS, directly, through the hospital's communication server or launched from the HIS, are described in [HIS integration](docs/his-integration.md).
 
 ### IPS document
 
@@ -419,7 +420,7 @@ CaseFlow processes health data, a special category under Art. 9 GDPR. The legal 
 - [ ] FHIR export in the dashboard, including an IPS document validated against the IPS implementation guide
 - [ ] More specialty templates (orthopedics, neurology, pediatrics, …)
 - [ ] Analytics with direct access to the backend (e.g. case volumes, symptom distribution, documentation completeness)
-- [ ] Outlook: ISiK interface to the HIS; other settings (ward round, practice)
+- [ ] Outlook: ISiK interface to the HIS (see [HIS integration](docs/his-integration.md)); other settings (ward round, practice)
 
 ---
 

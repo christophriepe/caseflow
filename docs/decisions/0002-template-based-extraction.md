@@ -49,6 +49,6 @@ SDC 4.0.0 (STU 4, FHIR R4) defines four extraction mechanisms:
 
   It therefore cannot serve as a reference for `ed-surgery` yet.
 - **linkIds are part of the contract:** templates refer to them in FHIRPath. Renaming a linkId silently breaks the mapping. Golden-file tests (QuestionnaireResponse → expected Bundle) catch this.
-- **Repeating groups:** one resource per allergy, condition, surgery or medication needs one `QuestionnaireResponse.item` per entry. `preview.html` does this; the web app's case form does not support repeating groups yet.
+- **Repeating groups:** one resource per allergy, condition, surgery or medication needs one `QuestionnaireResponse.item` per entry. `preview.html` and the web app do this (one entry per box, "+ add"); the stack tests send every form with two entries per repeating group.
 - **The Questionnaire grows** (about 3,100 lines instead of 1,700) and changes to the mapping are changes to the Questionnaire. They need a new `version`; old versions stay available so old cases are extracted as they were meant.
 - **Not in the Questionnaire:** the IPS document (Composition, sections, `emptyReason`, narrative). It is built from the extracted resources by rules on resource type, profile, category and clinical status, and does not depend on the form.

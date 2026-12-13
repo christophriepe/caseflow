@@ -43,8 +43,15 @@ TEST_FORM = {
             "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
             "valueCoding": {"system": "http://unitsofmeasure.org", "code": "kg"},
         }]},
+        # conditions inside an entry refer to the same entry: "paused since" is required in a
+        # paused entry only, the dose is asked in an entry that is not paused ("!=")
         {"linkId": "meds", "type": "group", "repeats": True, "item": [
             {"linkId": "med-name", "type": "string", "required": True},
+            {"linkId": "med-paused", "type": "boolean"},
+            {"linkId": "med-paused-since", "type": "date", "required": True,
+             "enableWhen": [{"question": "med-paused", "operator": "=", "answerBoolean": True}]},
+            {"linkId": "med-dose", "type": "string",
+             "enableWhen": [{"question": "med-paused", "operator": "!=", "answerBoolean": True}]},
         ]},
         {"linkId": "smoker", "type": "boolean"},
         {"linkId": "pack-years", "type": "integer", "required": True,

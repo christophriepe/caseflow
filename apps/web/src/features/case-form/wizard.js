@@ -4,7 +4,7 @@
 import { h, clear, clock, fmtTime, fmtDuration, debounce, confirmDialog } from '../../lib/dom.js';
 import { t } from '../../lib/i18n.js';
 import { CONFIG } from '../../config.js';
-import { progress, caseSummary, itemText, formTitle } from '../../lib/questionnaire.js';
+import { progress, caseSummary, itemText, formTitle, missingRequired, itemLabel } from '../../lib/questionnaire.js';
 import { summaryText } from '../../components/case-summary.js';
 import { createRenderer } from './renderer.js';
 import { drafts } from './drafts.js';
@@ -75,10 +75,13 @@ export async function renderWizard(root, draft, nav, startStep = 0) {
     save.flush();
     await drafts.put(draft);
     const s = summaryText(caseSummary(q, draft.answers));
-    // Identifying fields (found via item.definition, so this works for any form) that are still empty
+    // Identifying fields (found via item.definition, so this works for any form) that are still empty,
+    // then the required fields the server would reject the case without (also inside each entry).
     const byDef = (suffix) => [...renderer.index.byId.values()].find((it) => it.definition?.endsWith(suffix));
-    const missing = ['Patient.name.family', 'Patient.birthDate'].map(byDef)
-      .filter((it) => it && !draft.answers[it.linkId]).map(itemText);
+    const missing = [...new Set([
+      ...['Patient.name.family', 'Patient.birthDate'].map(byDef).filter((it) => it && !draft.answers[it.linkId]).map(itemText),
+      ...missingRequired(q, draft.answers, renderer.index).map(({ item, sfx }) => itemLabel(item, sfx, renderer.index)),
+    ])];
     const ok = await confirmDialog({
       title: t('review.title'),
       body: [

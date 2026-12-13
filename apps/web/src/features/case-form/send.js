@@ -34,6 +34,6 @@ export async function reauth() {
     confirm: t('login.submit'),
   });
   if (!ok) return false;
-  try { await session.signIn(session.user.username, pw.value); return true; }
+  try { await session.signIn(session.user.id, pw.value); return true; }
   catch (e) { toast(t(e.message), 'error'); return false; }
 }
