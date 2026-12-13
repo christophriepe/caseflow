@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "hernial-orifices",
+  "url": "https://caseflow.example/ValueSet/hernial-orifices",
+  "version": "0.1.0",
+  "name": "HernialOrifices",
+  "title": "Bruchpforten",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Finding of the examination of the hernial orifices (SNOMED CT 284426008). Codes checked on tx.fhir.org (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "846755006", "display": "No hernia of abdominal cavity", "designation": [{ "language": "de", "value": "Geschlossen (keine Hernie)" }] },
+          { "code": "125262007", "display": "Reducible hernia", "designation": [{ "language": "de", "value": "Hernie, reponibel" }] },
+          { "code": "110418002", "display": "Irreducible hernia", "designation": [{ "language": "de", "value": "Hernie, nicht reponibel" }] }
+        ]
+      }
+    ]
+  }
+}

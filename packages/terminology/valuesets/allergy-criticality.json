@@ -13,8 +13,8 @@
       {
         "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
         "concept": [
-          { "code": "low", "display": "Low Risk", "designation": [{ "language": "de", "value": "Leicht" }] },
-          { "code": "high", "display": "High Risk", "designation": [{ "language": "de", "value": "Schwer / lebensbedrohlich" }] },
+          { "code": "low", "display": "Low Risk", "designation": [{ "language": "de", "value": "Gering" }] },
+          { "code": "high", "display": "High Risk", "designation": [{ "language": "de", "value": "Hoch (schwere Reaktion möglich)" }] },
           { "code": "unable-to-assess", "display": "Unable to Assess Risk", "designation": [{ "language": "de", "value": "Nicht einschätzbar" }] }
         ]
       }

@@ -21,7 +21,7 @@ python3 packages/terminology/sync_valuesets.py --check  # exit 1 if a copy is mi
 
 Archived Questionnaire versions (folders named `archive`) are never touched.
 
-**Exception:** a list stays inline as `answerOption` if it needs an exclusive option (`questionnaire-optionExclusive`, e.g. „Unauffällig“) or text options. A ValueSet can carry neither. In ed-surgery these are Stuhlgang, Miktion, DRU-Befund and Laborbefunde.
+**Exception:** a list stays inline as `answerOption` if it needs an exclusive option (`questionnaire-optionExclusive`, e.g. „Unauffällig“) or text options. A ValueSet can carry neither. In ed-surgery these are Stuhlgang, Miktion, Herz- und Lungenauskultation, DRU-Befund and Laborbefunde.
 
 ## ConceptMaps
 

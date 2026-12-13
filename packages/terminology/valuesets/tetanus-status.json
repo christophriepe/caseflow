@@ -1,0 +1,23 @@
+{
+  "resourceType": "ValueSet",
+  "id": "tetanus-status",
+  "url": "https://caseflow.example/ValueSet/tetanus-status",
+  "version": "0.1.0",
+  "name": "TetanusStatus",
+  "title": "Tetanusschutz",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Tetanus immune status as reported or documented (findings of immune status and vaccination need). Codes checked on tx.fhir.org (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "1156924004", "display": "Tetanus immune", "designation": [{ "language": "de", "value": "Ausreichend" }] },
+          { "code": "170537006", "display": "Requires a tetanus booster", "designation": [{ "language": "de", "value": "Nicht ausreichend (Auffrischung nötig)" }] },
+          { "code": "171278000", "display": "Immunization status unknown", "designation": [{ "language": "de", "value": "Unbekannt" }] }
+        ]
+      }
+    ]
+  }
+}
