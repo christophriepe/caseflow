@@ -150,8 +150,8 @@ def test_new_case_offers_every_form(new_page, stack: Stack):
     page = new_page(PHONE)
     login(page, stack)
     page.click(".new-case")
-    shown = page.locator(".template strong").all_inner_texts()
-    assert shown == [q["title"] for q in stack.forms()]
+    # waits: the list opens only once the forms are loaded
+    expect(page.locator(".template strong")).to_have_text([q["title"] for q in stack.forms()])
     assert {q["id"] for q in stack.forms()} == set(form_ids())
 
 
@@ -361,6 +361,8 @@ def test_rejected_login_returns_to_login_screen(new_page, stack: Stack):
     page = new_page(DESKTOP)
     login(page, stack)
     expect(page.locator(".dashboard")).to_be_visible()
+    # Wait for the case list: if it were still loading, its request would already be rejected below
+    expect(page.locator(".dash-list")).not_to_have_attribute("aria-busy", "true")
     # e.g. the password was changed on the server
     page.route("**/api/**", lambda route: route.fulfill(
         status=401, content_type="application/fhir+json",

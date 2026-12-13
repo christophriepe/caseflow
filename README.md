@@ -239,7 +239,7 @@ Draft. FastAPI generates the full OpenAPI spec at `/api/docs`. Details (validati
 | `PUT /api/cases/{id}`            | Create or update a case                         |
 | `DELETE /api/cases/{id}`         | Delete a case                                   |
 | `GET /api/cases/{id}/text`       | Get the free text _(not implemented yet)_       |
-| `GET /api/cases/{id}/export`       | Get the patient FHIR document _(not implemented yet)_ |
+| `GET /api/cases/{id}/export`       | Get the case as FHIR resources (IPS document later) |
 | `GET /api/questionnaires[/{id}]` | Get the form definitions                        |
 
 ### Repository structure

@@ -4,6 +4,7 @@ from pathlib import Path
 
 import pytest
 
+from app import config
 from app.questionnaires import Questionnaire
 
 CASE_ID = "3f2a9c1e-0b7d-4e1a-9a52-6c1d2e8f4b10"
@@ -118,7 +119,6 @@ def test_case_lifecycle(client, surgery_case):
     assert client.get("/api/cases", params={"questionnaire": surgery_case["questionnaire"].split("|")[0]}).json()["total"] == 1
 
     assert client.get(f"/api/cases/{CASE_ID}/text").status_code == 501
-    assert client.get(f"/api/cases/{CASE_ID}/export").status_code == 501
 
     assert client.delete(f"/api/cases/{CASE_ID}").status_code == 204
     r = client.get(f"/api/cases/{CASE_ID}")
@@ -166,6 +166,7 @@ def set_answer(path, answer):
     (lambda c: c.update(questionnaire=c["questionnaire"].split("|")[0]), "url|version"),
     (lambda c: c.update(questionnaire="https://x.example/Questionnaire/nope|1"), "Unknown Questionnaire"),
     (lambda c: c.update(authored="yesterday"), "DateTime"),
+    (lambda c: c.pop("authored"), "authored is required"),
     (lambda c: c.update(foo=1), "Extra inputs"),
     (set_answer([0, 3], [{"valueDate": "1950-13-45"}]), "Date"),
     (set_answer([0, 2], [{"valueInteger": 5}]), "expects valueString"),
@@ -191,6 +192,7 @@ def test_form_case(**items):
         "resourceType": "QuestionnaireResponse",
         "questionnaire": TEST_FORM,
         "status": "in-progress",
+        "authored": "2026-11-23T14:30:00Z",
         "item": [{"linkId": k, **v} for k, v in items.items()],
     }
 
@@ -282,3 +284,49 @@ def test_ed_surgery_sample_is_valid(client):
     qr = json.loads(SAMPLE.read_text(encoding="utf-8"))
     r = client.put(f"/api/cases/{qr['id']}", json=qr)
     assert r.status_code == 201, diagnostics(r)
+
+
+def exported(client, resource_type):
+    r = client.get(f"/api/cases/{CASE_ID}/export")
+    assert r.status_code == 200, r.text
+    assert r.headers["content-type"].startswith("application/fhir+json")
+    assert (r.json()["resourceType"], r.json()["type"]) == ("Bundle", "transaction")
+    return [e["resource"] for e in r.json()["entry"] if e["resource"]["resourceType"] == resource_type]
+
+
+def test_export(client, surgery_case):
+    assert client.get(f"/api/cases/{CASE_ID}/export").status_code == 404
+    client.put(f"/api/cases/{CASE_ID}", json=surgery_case)
+    assert exported(client, "Patient")[0]["name"] == [{"family": "Muster"}]
+    assert exported(client, "Encounter")[0]["period"] == {"start": surgery_case["authored"]}
+
+    # created on request: the export always has the current answers, and nothing is stored
+    client.put(f"/api/cases/{CASE_ID}", json=mutate(surgery_case, set_answer([0, 2], [{"valueString": "Neu"}])))
+    assert exported(client, "Patient")[0]["name"] == [{"family": "Neu"}]
+    assert [p.name for p in config.CASES_DIR.rglob("*")] == [f"{CASE_ID}.json"]
+
+
+def test_export_form_without_templates(client):
+    client.put(f"/api/cases/{CASE_ID}", json=test_form_case(name=NAME))
+    r = client.get(f"/api/cases/{CASE_ID}/export")
+    assert r.status_code == 422
+    assert f"The form {TEST_FORM} does not support the FHIR export" in diagnostics(r)
+
+
+def test_export_form_version_not_loaded(client, surgery_case):
+    """A case saved with a form version that was removed from the server since."""
+    client.put(f"/api/cases/{CASE_ID}", json=surgery_case)
+    client.app.state.questionnaires.by_canonical.pop(surgery_case["questionnaire"])
+    r = client.get(f"/api/cases/{CASE_ID}/export")
+    assert r.status_code == 422
+    assert f"The form {surgery_case['questionnaire']} of this case is not available" in diagnostics(r)
+
+
+def test_export_fails(client, surgery_case):
+    """A mistake in a template gives a clear error; saving the case is not affected."""
+    form = client.app.state.questionnaires.resolve(surgery_case["questionnaire"])
+    form.resource["contained"] = [c for c in form.resource["contained"] if c["id"] != "tpl-body-height"]
+    assert client.put(f"/api/cases/{CASE_ID}", json=surgery_case).status_code == 201
+    r = client.get(f"/api/cases/{CASE_ID}/export")
+    assert r.status_code == 500
+    assert "item 'body-height', template '#tpl-body-height'" in diagnostics(r)

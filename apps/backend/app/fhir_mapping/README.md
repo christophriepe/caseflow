@@ -1,14 +1,23 @@
 # app/fhir_mapping
 
-Extraction: turns a case's `QuestionnaireResponse` into FHIR R4 resources (`Patient`, `Encounter`, `Observation`, `Condition`, …) and, on request, an IPS document bundle. The rules come from the SDC extraction templates in the `Questionnaire`. The decision behind this is [ADR 0002](../../../../docs/decisions/0002-template-based-extraction.md) (ADR = architecture decision record, see `docs/decisions/`).
+Extraction: turns a case's `QuestionnaireResponse` into FHIR R4 resources (`Patient`, `Encounter`, `Observation`, `Condition`, …) in a transaction Bundle. The rules come from the SDC extraction templates in the `Questionnaire`. The decision behind this is [ADR 0002](../../../../docs/decisions/0002-template-based-extraction.md) (ADR = architecture decision record, see `docs/decisions/`).
 
-The extractor produces what the templates describe and nothing more. It does not make resources IPS-conformant. Whether a resource conforms to an IPS profile depends on its template. Some templates declare an IPS profile in `meta.profile` (e.g. `Patient-uv-ips`, `Condition-uv-ips`). Others declare base FHIR profiles (vital signs) or none (`Encounter`, `Location`, most findings). A declared profile is a claim, not a guarantee, so the extracted resources still have to be validated against it. The IPS document is built from the extracted resources in a separate step.
+The extractor produces what the templates describe and nothing more. It does not make resources IPS-conformant. Whether a resource conforms to an IPS profile depends on its template. Some templates declare an IPS profile in `meta.profile` (e.g. `Patient-uv-ips`, `Condition-uv-ips`). Others declare base FHIR profiles (vital signs) or none (`Encounter`, `Location`, most findings). A declared profile is a claim, not a guarantee, so the extracted resources still have to be validated against it. The IPS document will be built from the extracted resources in a separate step (not implemented yet).
 
 Part of the backend (`apps/backend`), used by the API. Formerly planned as `packages/fhir-mapping`.
 
 **Owner:** Area 2 (Backend & FHIR / IPS modelling)
 
-**Status:** not implemented yet. Implementation plan: [PLAN.md](PLAN.md).
+**Status:** implemented, used by [`GET /api/cases/{id}/export`](../../README.md#get-apicasesidexport). Background and open questions: [PLAN.md](PLAN.md).
+
+## Modules
+
+| File | Content |
+| --- | --- |
+| [`extract.py`](extract.py) | Step 1, `extract_resources()`: the resources of a case. Step 2, `build_bundle()`: the transaction Bundle. Also `has_templates()` and `check_templates()` for a form |
+| [`fhirpath.py`](fhirpath.py) | Evaluates the FHIRPath expressions with fhirpathpy |
+
+The code is **independent of any form**: it contains no linkIds, form names or template names. To make a form exportable, add templates to its Questionnaire. No Python change is needed.
 
 ---
 
@@ -114,10 +123,11 @@ evaluate(item, {"base": "QuestionnaireResponse.item", "expression": "answer.valu
 
 `fhir.resources` cannot do this. It only checks the structure of a resource. The two are used side by side.
 
-Two things to know (both checked with fhirpathpy):
+Three things to know, all handled in `fhirpath.py`:
 
 1. **Pass the type of the focus.** In JSON the answer is stored as `valueInteger`, `valueCoding`, … FHIRPath calls all of them `value`. fhirpathpy only knows this mapping if it knows that the data is a `QuestionnaireResponse.item`, so the expression is passed as `{"base": "QuestionnaireResponse.item", "expression": …}` together with the R4 model. Without it, `answer.value` returns `[]`. There is no error, so every value would silently be missing.
-2. **No `$this` at the start of an expression.** `$this` ("the current value") raises a `KeyError` in fhirpathpy when it stands at the top level. Templates use `first()` instead, which gives the same result for a single value. Keep this in mind when writing new templates.
+2. **`$this` at the start of an expression.** `$this` ("the current value") raises a `KeyError` in fhirpathpy when it stands at the top level. `fhirpath.py` therefore evaluates every expression inside `select(…)`, which defines it. The templates of `ed-surgery` use `first()` instead, which gives the same result for a single value. Both work.
+3. **Syntax errors are ignored.** fhirpathpy evaluates `1 2` to `1` and drops everything after a surplus bracket. `fhirpath.py` checks the syntax first and raises an error.
 
 ## FHIR version: R4 vs. R4B
 
@@ -127,14 +137,35 @@ The project targets **FHIR R4** (4.0.1), which is also the version SDC 4.0.0 and
 
 R4B is a small update of R4. Most changes are in resources we do not use (medicinal product definitions, evidence, subscriptions). The resources and data types CaseFlow uses are, as far as we know, essentially the same. Using R4B for the structural check is therefore fine. It is not a proof of R4 or IPS conformance. For that, the extracted resources and the IPS document should be checked with the official HL7 FHIR validator against R4 and the IPS profiles. Track any R4/R4B difference we run into here.
 
-## What the extractor must support
+## What the extractor supports
 
-The subset used by `ed-surgery` (see ADR 0002):
+- `extractAllocateId` on the form and on items. On an item, each entry gets its own id, visible in that item and below it.
+- `templateExtract` on the form and on items, with `template` and `fullUrl`
+- `templateExtractValue` and `templateExtractContext` on elements, list items and `_primitive` siblings, for every resource type
+- `templateExtractContext` on a template's root (our own rule, see above)
+- output: a transaction Bundle; all SDC extensions removed, empty elements left out
 
-- `extractAllocateId` on the root
-- `templateExtract` on the root and on items, incl. `fullUrl`
-- `templateExtractValue` on elements and on `_primitive` siblings
-- `templateExtractContext` on elements, on `_primitive` siblings and on a template's root
-- output: a transaction Bundle; all SDC extensions removed from the resources
+**Not supported:** other parts of `templateExtract` (`resourceId`, `ifNoneExist`, …), `templateExtractBundle`, and the other SDC methods (`observationExtract`, `definitionExtract`, StructureMap). A form with templates that also uses one of these gets an error, not a partial export.
+
+**Nothing is skipped silently.** An `ExtractionError` names the question and the template if:
+
+- the form uses something unsupported, refers to a missing template, or has an expression with a syntax error (`check_templates()`, checked for the whole form, whatever the case answers)
+- an expression fails, e.g. because of an unknown variable
+- an element that can hold one value would get several, or a simple value where an object belongs (or the other way round)
+- two resources would get the same `fullUrl`
+
+What cannot be detected is an expression that is valid but finds nothing, such as a mistyped linkId: an empty result is normal for unanswered questions.
+
+## Tests
+
+[`tests/test_extract.py`](../../tests/test_extract.py) has three parts:
+
+- the rules above, on a small made-up form
+- the templates of **every form** in `packages/form-definitions/questionnaires`; new forms are included automatically
+- the complete export of the sample case, compared with [`ed-surgery-sample.bundle.json`](../../tests/fixtures/ed-surgery-sample.bundle.json). After an intended change of the form, the sample or the extractor, rewrite that file and review the diff:
+
+  ```bash
+  UPDATE_GOLDEN=1 uv run pytest tests/test_extract.py
+  ```
 
 **linkIds are part of the contract.** Templates are attached to items, and some expressions look up other answers by linkId, e.g. `%resource.repeat(item).where(linkId = 'case-id').answer.value`. Renaming or moving an item silently changes the result. Golden-file tests (fixed `QuestionnaireResponse` → expected Bundle) catch this.
