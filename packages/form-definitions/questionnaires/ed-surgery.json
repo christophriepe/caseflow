@@ -648,7 +648,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bodyheight"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Körpergröße" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Body height", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergröße" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -667,7 +667,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bodyweight"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Körpergewicht" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Body weight", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergewicht" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -686,7 +686,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/heartrate"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Herzfrequenz" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herzfrequenz" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -705,7 +705,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/resprate"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Atemfrequenz" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Respiratory rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemfrequenz" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -726,8 +726,8 @@
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
       "code": {
         "coding": [
-          { "system": "http://loinc.org", "code": "2708-6", "display": "Sauerstoffsättigung in arteriellem Blut" },
-          { "system": "http://loinc.org", "code": "59408-5", "display": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }
+          { "system": "http://loinc.org", "code": "2708-6", "display": "Oxygen saturation in Arterial blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut" }] }] } },
+          { "system": "http://loinc.org", "code": "59408-5", "display": "Oxygen saturation in Arterial blood by Pulse oximetry", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }] }] } }
         ]
       },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
@@ -747,7 +747,7 @@
       "id": "tpl-oxygen-flow",
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhalierter Sauerstoff - Flussrate" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhaled oxygen flow rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Inhalierter Sauerstoff - Flussrate" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -766,7 +766,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bodytemp"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Körpertemperatur" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Body temperature", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpertemperatur" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -783,6 +783,7 @@
       "resourceType": "Observation",
       "id": "tpl-pain-nrs",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://loinc.org", "code": "72514-3", "display": "Pain severity - 0-10 verbal numeric rating [Score] - Reported" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -800,6 +801,7 @@
       "resourceType": "Observation",
       "id": "tpl-nausea",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "422587007", "display": "Nausea" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -811,6 +813,7 @@
       "resourceType": "Observation",
       "id": "tpl-vomiting",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "422400008", "display": "Vomiting" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -822,6 +825,7 @@
       "resourceType": "Observation",
       "id": "tpl-fever",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "386661006", "display": "Fever" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -919,7 +923,8 @@
       "id": "tpl-pregnancy-status",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-pregnancy-status-uv-ips"] },
       "status": "final",
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Schwangerschaftsstatus" }] },
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "social-history", "display": "Social History" }] }],
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Pregnancy status", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwangerschaftsstatus" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -943,6 +948,7 @@
       "id": "tpl-bowel-movement",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "39211005", "display": "Bowel action" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -955,6 +961,7 @@
       "id": "tpl-micturition",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "364196001", "display": "Micturition feature" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -979,6 +986,7 @@
       "resourceType": "Observation",
       "id": "tpl-last-meal",
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://loinc.org", "code": "67517-3", "display": "Last oral intake [Date and time]" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -1017,6 +1025,7 @@
         }
       ],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "22253000", "display": "Pain" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -1029,6 +1038,7 @@
       "id": "tpl-pain-location-coded",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(Coding)" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "22253000", "display": "Pain" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -1042,6 +1052,7 @@
       "id": "tpl-pain-location-text",
       "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "answer.value.ofType(string)" }],
       "status": "final",
+      "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "survey", "display": "Survey" }] }],
       "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "22253000", "display": "Pain" }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
@@ -1154,7 +1165,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C reactive protein [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1173,7 +1184,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukocytes [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1192,7 +1203,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1211,7 +1222,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.total [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1230,7 +1241,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1249,7 +1260,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinin [Masse/Volumen] in Serum oder Plasma" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinine [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Creatinin [Masse/Volumen] in Serum oder Plasma" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1268,7 +1279,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hämoglobin [Masse/Volumen] in Blut" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hemoglobin [Mass/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hämoglobin [Masse/Volumen] in Blut" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1287,7 +1298,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "777-3", "display": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "777-3", "display": "Platelets [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1306,7 +1317,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "6301-6", "display": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "6301-6", "display": "INR in Platelet poor plasma by Coagulation assay", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1325,7 +1336,7 @@
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory", "display": "Laboratory" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactat [Mol/Volumen] in Blut" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactate [Moles/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Lactat [Mol/Volumen] in Blut" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
@@ -1344,14 +1355,14 @@
       "meta": { "profile": ["http://hl7.org/fhir/StructureDefinition/bp"] },
       "status": "final",
       "category": [{ "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "vital-signs", "display": "Vital Signs" }] }],
-      "code": { "coding": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blutdruck (Liste) optional mit allen Unterbegriffen" }] },
+      "code": { "coding": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blood pressure panel with all children optional", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Blutdruck (Liste) optional mit allen Unterbegriffen" }] }] } }] },
       "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
       "encounter": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%EncounterId" }] } },
       "_effectiveDateTime": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.authored" }] },
       "performer": [{ "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%resource.author" }] }],
       "component": [
         {
-          "code": { "coding": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolischer Blutdruck" }] },
+          "code": { "coding": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Systolischer Blutdruck" }] }] } }] },
           "valueQuantity": {
             "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "item.where(linkId = 'bp-systolic').answer.value" }],
             "_value": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] },
@@ -1367,7 +1378,7 @@
           }
         },
         {
-          "code": { "coding": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolischer Blutdruck" }] },
+          "code": { "coding": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Diastolischer Blutdruck" }] }] } }] },
           "valueQuantity": {
             "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "item.where(linkId = 'bp-diastolic').answer.value" }],
             "_value": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "first()" }] },
@@ -2311,7 +2322,7 @@
               "linkId": "pregnancy-status",
               "text": "Schwangerschaft",
               "type": "choice",
-              "code": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Schwangerschaftsstatus" }],
+              "code": [{ "system": "http://loinc.org", "code": "82810-3", "display": "Pregnancy status", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Schwangerschaftsstatus" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2457,7 +2468,7 @@
               "linkId": "body-height",
               "text": "Größe",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Körpergröße" }],
+              "code": [{ "system": "http://loinc.org", "code": "8302-2", "display": "Body height", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergröße" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2472,7 +2483,7 @@
               "linkId": "body-weight",
               "text": "Gewicht",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Körpergewicht" }],
+              "code": [{ "system": "http://loinc.org", "code": "29463-7", "display": "Body weight", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpergewicht" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2494,7 +2505,7 @@
               "linkId": "blood-pressure",
               "text": "Blutdruck",
               "type": "group",
-              "code": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blutdruck (Liste) optional mit allen Unterbegriffen" }],
+              "code": [{ "system": "http://loinc.org", "code": "85354-9", "display": "Blood pressure panel with all children optional", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Blutdruck (Liste) optional mit allen Unterbegriffen" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2506,7 +2517,7 @@
                   "linkId": "bp-systolic",
                   "text": "Systolisch",
                   "type": "integer",
-                  "code": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolischer Blutdruck" }],
+                  "code": [{ "system": "http://loinc.org", "code": "8480-6", "display": "Systolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Systolischer Blutdruck" }] }] } }],
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
@@ -2527,7 +2538,7 @@
                   "linkId": "bp-diastolic",
                   "text": "Diastolisch",
                   "type": "integer",
-                  "code": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolischer Blutdruck" }],
+                  "code": [{ "system": "http://loinc.org", "code": "8462-4", "display": "Diastolic blood pressure", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Diastolischer Blutdruck" }] }] } }],
                   "extension": [
                     {
                       "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-unit",
@@ -2550,7 +2561,7 @@
               "linkId": "heart-rate",
               "text": "Herzfrequenz",
               "type": "integer",
-              "code": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Herzfrequenz" }],
+              "code": [{ "system": "http://loinc.org", "code": "8867-4", "display": "Heart rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Herzfrequenz" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2565,7 +2576,7 @@
               "linkId": "respiratory-rate",
               "text": "Atemfrequenz",
               "type": "integer",
-              "code": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Atemfrequenz" }],
+              "code": [{ "system": "http://loinc.org", "code": "9279-1", "display": "Respiratory rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Atemfrequenz" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2581,8 +2592,8 @@
               "text": "Sauerstoffsättigung (SpO₂)",
               "type": "integer",
               "code": [
-                { "system": "http://loinc.org", "code": "2708-6", "display": "Sauerstoffsättigung in arteriellem Blut" },
-                { "system": "http://loinc.org", "code": "59408-5", "display": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }
+                { "system": "http://loinc.org", "code": "2708-6", "display": "Oxygen saturation in Arterial blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut" }] }] } },
+                { "system": "http://loinc.org", "code": "59408-5", "display": "Oxygen saturation in Arterial blood by Pulse oximetry", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Sauerstoffsättigung in arteriellem Blut mittels Pulsoximetrie" }] }] } }
               ],
               "extension": [
                 {
@@ -2598,7 +2609,7 @@
               "linkId": "oxygen-flow",
               "text": "Sauerstoffgabe (leer = Raumluft)",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhalierter Sauerstoff - Flussrate" }],
+              "code": [{ "system": "http://loinc.org", "code": "3151-8", "display": "Inhaled oxygen flow rate", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Inhalierter Sauerstoff - Flussrate" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -2623,7 +2634,7 @@
               "linkId": "body-temperature",
               "text": "Temperatur",
               "type": "decimal",
-              "code": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Körpertemperatur" }],
+              "code": [{ "system": "http://loinc.org", "code": "8310-5", "display": "Body temperature", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Körpertemperatur" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3022,7 +3033,7 @@
               "text": "CRP",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Infektparameter erhöht" }],
-              "code": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "1988-5", "display": "C reactive protein [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "C-reaktives Protein [Masse/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-crp" } }] },
                 {
@@ -3044,7 +3055,7 @@
               "text": "Leukozyten",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Infektparameter erhöht" }],
-              "code": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }],
+              "code": [{ "system": "http://loinc.org", "code": "6690-2", "display": "Leukocytes [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Leukozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3067,7 +3078,7 @@
               "text": "GPT (ALT)",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "707724006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "1742-6", "display": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Alanin-Aminotransferase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-alt" } }] },
                 {
@@ -3087,7 +3098,7 @@
               "text": "Bilirubin gesamt",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "707724006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "1975-2", "display": "Bilirubin.total [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Bilirubin.gesamt [Masse/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3112,7 +3123,7 @@
               "text": "Lipase",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "441957004" } }],
-              "code": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "3040-3", "display": "Lipase [Enzymatic activity/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Triacylglycerid-Lipase [Enzymaktivität/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3135,7 +3146,7 @@
               "text": "Kreatinin",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "166717003" } }],
-              "code": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinin [Masse/Volumen] in Serum oder Plasma" }],
+              "code": [{ "system": "http://loinc.org", "code": "2160-0", "display": "Creatinine [Mass/volume] in Serum or Plasma", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Creatinin [Masse/Volumen] in Serum oder Plasma" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3160,7 +3171,7 @@
               "text": "Hämoglobin",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "165408006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hämoglobin [Masse/Volumen] in Blut" }],
+              "code": [{ "system": "http://loinc.org", "code": "718-7", "display": "Hemoglobin [Mass/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Hämoglobin [Masse/Volumen] in Blut" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3185,7 +3196,7 @@
               "text": "Thrombozyten",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "165408006" } }],
-              "code": [{ "system": "http://loinc.org", "code": "777-3", "display": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }],
+              "code": [{ "system": "http://loinc.org", "code": "777-3", "display": "Platelets [#/volume] in Blood by Automated count", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Thrombozyten [#/Volumen] in Blut mittels automatisierter Zählung" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
@@ -3208,7 +3219,7 @@
               "text": "INR",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerCoding": { "system": "http://snomed.info/sct", "code": "165563002" } }],
-              "code": [{ "system": "http://loinc.org", "code": "6301-6", "display": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }],
+              "code": [{ "system": "http://loinc.org", "code": "6301-6", "display": "INR in Platelet poor plasma by Coagulation assay", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "International Normalized Ratio (INR) in thrombozytenarmem Plasma mittels Gerinnungstest" }] }] } }],
               "extension": [
                 { "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract", "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-lab-inr" } }] },
                 {
@@ -3228,7 +3239,7 @@
               "text": "Laktat",
               "type": "decimal",
               "enableWhen": [{ "question": "lab-findings", "operator": "=", "answerString": "Laktat erhöht" }],
-              "code": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactat [Mol/Volumen] in Blut" }],
+              "code": [{ "system": "http://loinc.org", "code": "32693-4", "display": "Lactate [Moles/volume] in Blood", "_display": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/translation", "extension": [{ "url": "lang", "valueCode": "de" }, { "url": "content", "valueString": "Lactat [Mol/Volumen] in Blut" }] }] } }],
               "extension": [
                 {
                   "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
