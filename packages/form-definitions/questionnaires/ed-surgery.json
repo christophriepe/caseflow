@@ -1524,6 +1524,16 @@
     },
     {
       "resourceType": "Procedure",
+      "id": "tpl-no-known-procedures",
+      "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"] },
+      "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractContext", "valueString": "where(answer.value.code = 'N')" }],
+      "status": "completed",
+      "code": { "coding": [{ "system": "http://snomed.info/sct", "code": "787480003", "display": "No known procedures" }] },
+      "subject": { "_reference": { "extension": [{ "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtractValue", "valueString": "%PatientId" }] } },
+      "_performedDateTime": { "extension": [{ "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason", "valueCode": "not-applicable" }] }
+    },
+    {
+      "resourceType": "Procedure",
       "id": "tpl-past-surgery",
       "meta": { "profile": ["http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"] },
       "status": "completed",
@@ -2173,6 +2183,12 @@
               "linkId": "past-surgeries-known",
               "text": "Voroperationen bekannt",
               "type": "choice",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-templateExtract",
+                  "extension": [{ "url": "template", "valueReference": { "reference": "#tpl-no-known-procedures" } }]
+                }
+              ],
               "answerValueSet": "#yes-no-unknown"
             },
             {
