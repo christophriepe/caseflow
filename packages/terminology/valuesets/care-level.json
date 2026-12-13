@@ -1,0 +1,35 @@
+{
+  "resourceType": "ValueSet",
+  "id": "care-level",
+  "url": "https://caseflow.example/ValueSet/care-level",
+  "version": "0.1.0",
+  "name": "CareLevel",
+  "title": "Pflegegrad",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "The OPS codes 9-984.6 to 9-984.b of http://fhir.de/ValueSet/pflegegrad-de (HL7 Deutschland), OPS 2026, plus v2-0532 N for \"Kein Pflegegrad\". Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+        "concept": [{ "code": "N", "display": "No", "designation": [{ "language": "de", "value": "Kein Pflegegrad" }] }]
+      },
+      {
+        "system": "http://fhir.de/CodeSystem/bfarm/ops",
+        "version": "2026",
+        "concept": [
+          { "code": "9-984.6", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 1", "designation": [{ "language": "de", "value": "Pflegegrad 1" }] },
+          { "code": "9-984.7", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 2", "designation": [{ "language": "de", "value": "Pflegegrad 2" }] },
+          { "code": "9-984.8", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 3", "designation": [{ "language": "de", "value": "Pflegegrad 3" }] },
+          { "code": "9-984.9", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 4", "designation": [{ "language": "de", "value": "Pflegegrad 4" }] },
+          { "code": "9-984.a", "display": "Pflegebedürftigkeit: Pflegebedürftig nach Pflegegrad 5", "designation": [{ "language": "de", "value": "Pflegegrad 5" }] },
+          {
+            "code": "9-984.b",
+            "display": "Pflegebedürftigkeit: Erfolgter Antrag auf Einstufung in einen Pflegegrad",
+            "designation": [{ "language": "de", "value": "Pflegegrad beantragt" }]
+          }
+        ]
+      }
+    ]
+  }
+}

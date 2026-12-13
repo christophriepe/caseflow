@@ -65,6 +65,8 @@ def client(tmp_path, monkeypatch):
     forms = tmp_path / "questionnaires"
     forms.mkdir()
     shutil.copy(ED_SURGERY, forms / "ed-surgery.json")
+    # Earlier versions, so cases filled in with them (e.g. tests/fixtures/ed-surgery-sample.json) still validate.
+    shutil.copytree(ED_SURGERY.parent / "archive", forms / "archive")
     (forms / "test-form.json").write_text(json.dumps(TEST_FORM))
     monkeypatch.setattr(config, "QUESTIONNAIRE_DIR", forms)
     monkeypatch.setattr(config, "CASES_DIR", tmp_path / "data" / "cases")

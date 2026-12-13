@@ -1,0 +1,29 @@
+{
+  "resourceType": "ValueSet",
+  "id": "chief-complaint-surgery",
+  "url": "https://caseflow.example/ValueSet/chief-complaint-surgery",
+  "version": "0.1.0",
+  "name": "ChiefComplaintSurgery",
+  "title": "Leitsymptome (Chirurgie)",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Chief complaints of surgical patients in the emergency department. Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "21522001", "display": "Abdominal pain", "designation": [{ "language": "de", "value": "Bauchschmerzen" }] },
+          { "code": "422400008", "display": "Vomiting", "designation": [{ "language": "de", "value": "Erbrechen" }] },
+          { "code": "405729008", "display": "Hematochezia", "designation": [{ "language": "de", "value": "Blut im Stuhl" }] },
+          { "code": "68653001", "display": "Anal pain", "designation": [{ "language": "de", "value": "Analschmerzen" }] },
+          { "code": "274743004", "display": "Swelling of inguinal region", "designation": [{ "language": "de", "value": "Schwellung in der Leiste" }] },
+          { "code": "31928004", "display": "Abscess of skin and/or subcutaneous tissue", "designation": [{ "language": "de", "value": "Abszess (Haut/Weichteile)" }] },
+          { "code": "416462003", "display": "Wound", "designation": [{ "language": "de", "value": "Wunde" }] },
+          { "code": "267064002", "display": "Retention of urine", "designation": [{ "language": "de", "value": "Harnverhalt" }] },
+          { "code": "18165001", "display": "Jaundice", "designation": [{ "language": "de", "value": "Ikterus" }] }
+        ]
+      }
+    ]
+  }
+}

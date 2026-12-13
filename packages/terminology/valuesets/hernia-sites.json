@@ -1,0 +1,26 @@
+{
+  "resourceType": "ValueSet",
+  "id": "hernia-sites",
+  "url": "https://caseflow.example/ValueSet/hernia-sites",
+  "version": "0.1.0",
+  "name": "HerniaSites",
+  "title": "Lokalisation der Hernie",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Body structures of the usual hernia sites, used as Observation.bodySite. Other sites (e.g. a scar) are entered as text. Codes checked on tx.fhir.org (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "37117007", "display": "Right inguinal region structure", "designation": [{ "language": "de", "value": "Leiste rechts" }] },
+          { "code": "85119005", "display": "Left inguinal region structure", "designation": [{ "language": "de", "value": "Leiste links" }] },
+          { "code": "73365007", "display": "Structure of right femoral region", "designation": [{ "language": "de", "value": "Schenkel rechts" }] },
+          { "code": "21014000", "display": "Structure of left femoral region", "designation": [{ "language": "de", "value": "Schenkel links" }] },
+          { "code": "90290004", "display": "Umbilical region structure", "designation": [{ "language": "de", "value": "Nabel" }] },
+          { "code": "27947004", "display": "Epigastric region structure", "designation": [{ "language": "de", "value": "Epigastrium" }] }
+        ]
+      }
+    ]
+  }
+}

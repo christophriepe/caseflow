@@ -1,0 +1,33 @@
+{
+  "resourceType": "ValueSet",
+  "id": "allergy-substance",
+  "url": "https://caseflow.example/ValueSet/allergy-substance",
+  "version": "0.1.0",
+  "name": "AllergySubstance",
+  "title": "Allergie-Auslöser",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Common triggers asked in the emergency department; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/allergies-intolerances-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "764146007", "display": "Penicillin", "designation": [{ "language": "de", "value": "Penicilline" }] },
+          { "code": "764147003", "display": "Cephalosporin", "designation": [{ "language": "de", "value": "Cephalosporine" }] },
+          { "code": "387406002", "display": "Sulfonamide", "designation": [{ "language": "de", "value": "Sulfonamide" }] },
+          { "code": "372665008", "display": "Non-steroidal anti-inflammatory agent", "designation": [{ "language": "de", "value": "NSAR (z. B. Ibuprofen, Diclofenac)" }] },
+          { "code": "387458008", "display": "Aspirin", "designation": [{ "language": "de", "value": "ASS (Acetylsalicylsäure)" }] },
+          { "code": "780831000", "display": "Metamizole", "designation": [{ "language": "de", "value": "Metamizol (Novalgin)" }] },
+          { "code": "404642006", "display": "Opioid receptor agonist", "designation": [{ "language": "de", "value": "Opioide" }] },
+          { "code": "373477003", "display": "Local anesthetic", "designation": [{ "language": "de", "value": "Lokalanästhetika" }] },
+          { "code": "426722004", "display": "Iodinated contrast media", "designation": [{ "language": "de", "value": "Jodhaltiges Kontrastmittel" }] },
+          { "code": "111088007", "display": "Latex", "designation": [{ "language": "de", "value": "Latex" }] },
+          { "code": "386989006", "display": "Povidone iodine", "designation": [{ "language": "de", "value": "Povidon-Iod (Betaisodona)" }] },
+          { "code": "373568007", "display": "Chlorhexidine", "designation": [{ "language": "de", "value": "Chlorhexidin" }] },
+          { "code": "418920007", "display": "Adhesive agent", "designation": [{ "language": "de", "value": "Pflaster / Klebstoffe" }] }
+        ]
+      }
+    ]
+  }
+}

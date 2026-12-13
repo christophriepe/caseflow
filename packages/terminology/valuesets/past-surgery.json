@@ -1,0 +1,36 @@
+{
+  "resourceType": "ValueSet",
+  "id": "past-surgery",
+  "url": "https://caseflow.example/ValueSet/past-surgery",
+  "version": "0.1.0",
+  "name": "PastSurgery",
+  "title": "Voroperationen",
+  "status": "draft",
+  "publisher": "CaseFlow",
+  "description": "Common previous operations; all codes are in http://hl7.org/fhir/uv/ips/ValueSet/procedures-uv-ips (IPS 2.0.1). Codes checked on tx.fhir.org / tx.fhir.de (active, official display).",
+  "compose": {
+    "include": [
+      {
+        "system": "http://snomed.info/sct",
+        "concept": [
+          { "code": "80146002", "display": "Appendectomy", "designation": [{ "language": "de", "value": "Appendektomie" }] },
+          { "code": "38102005", "display": "Cholecystectomy", "designation": [{ "language": "de", "value": "Cholezystektomie" }] },
+          { "code": "44558001", "display": "Repair of inguinal hernia", "designation": [{ "language": "de", "value": "Leistenhernien-Operation" }] },
+          { "code": "84604002", "display": "Sigmoid colectomy", "designation": [{ "language": "de", "value": "Sigmaresektion" }] },
+          { "code": "23968004", "display": "Excision of colon", "designation": [{ "language": "de", "value": "Kolonresektion (andere)" }] },
+          { "code": "53442002", "display": "Gastrectomy", "designation": [{ "language": "de", "value": "Gastrektomie" }] },
+          { "code": "442338001", "display": "Bypass of stomach", "designation": [{ "language": "de", "value": "Magenbypass" }] },
+          { "code": "427074001", "display": "Laparoscopic sleeve gastrectomy", "designation": [{ "language": "de", "value": "Schlauchmagen (Sleeve-Gastrektomie)" }] },
+          { "code": "86481000", "display": "Laparotomy", "designation": [{ "language": "de", "value": "Laparotomie" }] },
+          { "code": "11466000", "display": "Cesarean section", "designation": [{ "language": "de", "value": "Kaiserschnitt" }] },
+          { "code": "236886002", "display": "Hysterectomy", "designation": [{ "language": "de", "value": "Hysterektomie" }] },
+          { "code": "13619001", "display": "Thyroidectomy", "designation": [{ "language": "de", "value": "Thyreoidektomie" }] },
+          { "code": "52734007", "display": "Total replacement of hip", "designation": [{ "language": "de", "value": "Hüft-TEP" }] },
+          { "code": "609588000", "display": "Total knee replacement", "designation": [{ "language": "de", "value": "Knie-TEP" }] },
+          { "code": "232717009", "display": "Coronary artery bypass graft", "designation": [{ "language": "de", "value": "Koronarer Bypass (ACVB)" }] },
+          { "code": "415070008", "display": "Percutaneous coronary intervention", "designation": [{ "language": "de", "value": "Koronarintervention (PCI / Stent)" }] }
+        ]
+      }
+    ]
+  }
+}
