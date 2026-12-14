@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-371.7 -287.9 2785.9 2785.9" width="512" height="512" role="img" aria-label="CaseFlow">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10.6 10.6 2188.9 2188.9" width="512" height="512" role="img" aria-label="CaseFlow">
   <title>CaseFlow</title>
-  <path d="M1615.5 589.1 A754.1 837.9 0 1 0 1021.2 1942.9 H2150.4 M1755.1 1547.6 L2150.4 1942.9 L1755.1 2338.2" fill="none" stroke="#60A5FA" stroke-width="294.2" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <path d="M1491.6 361.6 A837.9 837.9 0 1 0 1756.5 1631.9" fill="none" stroke="#60A5FA" stroke-width="294.2" stroke-linecap="round"/>
+  <path class="h" d="M1893.7 1810.5 L1906.6 1488.4 L1584.5 1501.3Z" fill="#60A5FA" stroke="#60A5FA" stroke-width="117.7" stroke-linejoin="round"/>
 </svg>

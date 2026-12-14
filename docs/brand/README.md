@@ -8,7 +8,12 @@
 | `caseflow-mark-dark.svg` | Square mark on dark backgrounds |
 | `app-icons/` | Favicon, home-screen and app icons, made from the mark (see below) |
 
-The square mark is the "C" of the wordmark (same arc, stroke and arrowhead) with the line under the word shortened to a short arrow. The C is centred: the centre of its arc is the centre of the square, in every file here. The arrow reaches as far right as it reaches down, so it ends in the lower right corner. The background is transparent.
+## Design
+
+- **No sharp corners in the graphic:** the "C" is a circle with a round end, and the line, the arrowhead and its ends are round (round caps and joins).
+- **Wordmark:** the "C" is a circle (radius 837.9 in the SVG's units), like the round "o" of the font. It reaches slightly above the capital "F", as round letters do, and runs into the line under the word, which ends in the arrow. "aseFlow" sits close to the "C", with the "a" just under its upper end, so the word reads as one; the arrow ends the same distance after the "w" as before.
+- **Font:** "aseFlow" is set in [Nunito](https://github.com/googlefonts/nunito) ExtraBold (weight 800), with the font's kerning, at the cap height of the earlier wordmark. Nunito is licensed under the SIL Open Font License 1.1, so it may be used in a logo. The letters are outlines in the SVG, so the logo needs no font installed.
+- **Square mark:** the "C" of the wordmark (same circle, stroke and round end). Instead of turning into the straight line under the word, the arc runs on past the bottom and curves up to the right, following the C's own curve, and ends in a filled arrowhead pointing along the curve (2.4 stroke widths wide, 1.3 long, corners rounded by 0.2 stroke widths). The mark therefore stays within the C's outline and leaves the lower right corner free. The centre of the circle is the centre of the square, in every file here. The background is transparent.
 
 ## Colors
 
@@ -23,9 +28,8 @@ The square mark is the "C" of the wordmark (same arc, stroke and arrowhead) with
 |---|---|---|
 | `app-icons/favicon.svg` | any | Browser tab. A bolder stroke and a small margin, so it reads at 16 px; switches to the light blue when the browser UI is dark |
 | `app-icons/favicon.ico` | 16, 32, 48 | Fallback for browsers without SVG favicons (same drawing) |
-| `app-icons/apple-touch-icon.png` | 180 | iPhone/iPad home screen: blue mark on white, full bleed (iOS rounds the corners). The arrow ends at 80 % of the way from the centre to the edge |
-| `app-icons/icon-192.png`, `app-icons/icon-512.png` | 192, 512 | Web app manifest (Android, desktop install), same drawing as the home-screen icon |
-| `app-icons/icon-maskable-512.png` | 512 | Maskable icon for Android, which crops icons to its own shapes: the mark is smaller, so all of it stays inside the safe zone (a circle of 40 % of the side around the centre) |
+| `app-icons/apple-touch-icon.png` | 180 | iPhone/iPad home screen: blue mark on white, full bleed (iOS rounds the corners). The C reaches 62 % of the way from the centre to the edge |
+| `app-icons/icon-192.png`, `app-icons/icon-512.png` | 192, 512 | Web app manifest (Android, desktop install), same drawing as the home-screen icon. All of the mark stays inside the safe zone of maskable icons (a circle of 40 % of the side around the centre), so the 512 file is also listed as `maskable` |
 | `app-icons/site.webmanifest` | | Manifest with the icons, name and theme color |
 
 In the web app, copy `app-icons/` to where the app serves its static files and add to `<head>`, with the paths adjusted:
@@ -42,4 +46,4 @@ Keep the folder name: a folder called `icons` is ignored by the repository's `.g
 
 `start_url` and `display` in the manifest are a proposal for an installable app; adjust them to how the app is served. Icon paths in the manifest are relative to the manifest file.
 
-The mark's path uses the arc, stroke width and arrowhead of the wordmark's path, so a change to the wordmark should be carried over to the mark and the icons together.
+The mark uses the circle, stroke width and round end of the wordmark's "C", so a change to the wordmark should be carried over to the mark and the icons together.
