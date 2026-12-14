@@ -29,14 +29,27 @@ For live editing, add the dev override. It mounts `app/`, `apps/web` and `packag
 docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
 ```
 
-Without Docker, with [uv](https://docs.astral.sh/uv/):
+### Without Docker
+
+With [uv](https://docs.astral.sh/uv/). No database or other service is needed:
 
 ```bash
 uv run uvicorn app.main:app --reload --port 8014
 uv run pytest
 ```
 
-Without `CASEFLOW_USER`/`CASEFLOW_PASSWORD_HASH` in the environment, the local server runs **without** auth and logs a warning. Docker Compose refuses to start without them.
+`--reload` is optional and only for development: it restarts the server when a Python file changes. Changes to Questionnaires need a manual restart either way (they are loaded at startup).
+
+**If the Docker container is running on the same machine**, use another port and another data folder:
+
+```bash
+DATA_DIR=/tmp/caseflow-dev uv run uvicorn app.main:app --reload --port 8015
+```
+
+- **Port:** the container already uses 8014 (or your `APP_PORT`).
+- **Data:** by default, the local server and the container both store cases in `apps/backend/data`. Don't run both on that folder: writes are only locked within one process, so edits could overwrite each other.
+
+**Login:** the app does not read `.env` itself; only Docker Compose does. Without `CASEFLOW_USER`/`CASEFLOW_PASSWORD_HASH` in the environment, the local server runs **without** auth and logs a warning. To use the login from `.env`, add `--env-file .env` to the `uvicorn` command. Docker Compose refuses to start without both variables.
 
 ### Stack tests
 

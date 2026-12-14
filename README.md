@@ -439,11 +439,20 @@ CaseFlow processes health data, a special category under Art. 9 GDPR. The legal 
 
 ## Getting started
 
-The backend runs with Docker from `apps/backend` (see [its README](apps/backend/README.md)):
+The backend serves both the API and the web app, so starting it runs the whole stack. With Docker (details in the [backend README](apps/backend/README.md#run)):
 
 ```bash
 cd apps/backend
+cp .env.example .env              # set CASEFLOW_USER and CASEFLOW_PASSWORD_HASH (required)
+python3 -m app.passwords          # asks for the password, prints the CASEFLOW_PASSWORD_HASH=... line for .env
 docker compose up -d --build
+```
+
+Or without Docker, with [uv](https://docs.astral.sh/uv/). The login is off by default; see [Without Docker](apps/backend/README.md#without-docker) for that and for running next to the Docker container:
+
+```bash
+cd apps/backend
+uv run uvicorn app.main:app --port 8014
 ```
 
 Then open <http://localhost:8014/> (web app) and <http://localhost:8014/api/docs> (API).
