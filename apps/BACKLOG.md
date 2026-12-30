@@ -93,7 +93,20 @@ sections:
 
 ## Web app (WEB)
 
+- [?] **WEB-2** Decide when unsent drafts expire
+  - Today: a draft is deleted from the phone 12 hours after it was created, about one shift
+    (`draftTtlMs` in `apps/web/src/config.js`). The app warns one hour before.
+  - Open: 12 or 24 hours?
+
 ## Backend (API)
+
+- [?] **API-2** Final sign-off and version history of a case
+  - Today: a case can be edited until it is marked as transferred to the HIS. After that the web app
+    locks it, the server does not. `meta.versionId` counts the saves, but only the latest version is
+    stored.
+  - Open: is there a final sign-off that locks a case, separate from the transfer?
+  - Open: is a history of the edits needed (who changed what, and when)?
+  - Related: BUG-1, which asks whether a transferred case is read-only on the server.
 
 ## FHIR export (FHIR)
 

@@ -1,0 +1,1117 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "0dec3be2-285f-5d45-8542-57a4d2c287d5",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|1.0.0",
+  "status": "completed",
+  "authored": "2026-12-09T10:20:00.000Z",
+  "author": {
+    "identifier": {
+      "value": "Doctor"
+    },
+    "display": "Doctor"
+  },
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "item": [
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "answer": [
+            {
+              "valueString": "TEST-FT-04"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "male",
+                "display": "Männlich"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "patient-given-name",
+          "text": "Vorname",
+          "answer": [
+            {
+              "valueString": "Jürgen"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "answer": [
+            {
+              "valueString": "Hartmann"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1963-11-02"
+            }
+          ]
+        },
+        {
+          "linkId": "triage-mts",
+          "text": "Ersteinschätzung (Manchester-Triage-System)",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "1348333007",
+                "display": "Grün – normal"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "history",
+      "text": "Anamnese",
+      "item": [
+        {
+          "linkId": "chief-complaint-group",
+          "text": "Leitsymptom",
+          "item": [
+            {
+              "linkId": "chief-complaint",
+              "text": "Leitsymptom",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "21522001",
+                    "display": "Bauchschmerzen"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-onset",
+              "text": "Beginn der Beschwerden",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-06T08:00:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-note",
+              "text": "Beschreibung (Verlauf, Auslöser)",
+              "answer": [
+                {
+                  "valueString": "Seit drei Tagen langsam zunehmende, dumpfe Schmerzen. Vor zwei Jahren ähnliche Beschwerden, damals ambulant antibiotisch behandelt."
+                }
+              ]
+            },
+            {
+              "linkId": "pain",
+              "text": "Schmerzen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "pain-location",
+              "text": "Schmerzlokalisation",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "68505006",
+                    "display": "Linker Unterbauch"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "pain-nrs",
+              "text": "Schmerzstärke (NRS)",
+              "answer": [
+                {
+                  "valueInteger": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vegetative-history",
+          "text": "Vegetative Anamnese",
+          "item": [
+            {
+              "linkId": "nausea",
+              "text": "Übelkeit",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "vomiting",
+              "text": "Erbrechen",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "fever",
+              "text": "Fieber",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-movement",
+              "text": "Stuhlgang",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "14760008",
+                    "display": "Constipation"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "micturition",
+              "text": "Miktion",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "162116003",
+                    "display": "Increased frequency of urination"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "allergies",
+          "text": "Allergien",
+          "item": [
+            {
+              "linkId": "allergies-known",
+              "text": "Allergien bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "N",
+                    "display": "Nein"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "past-history",
+          "text": "Vorerkrankungen und -operationen",
+          "item": [
+            {
+              "linkId": "past-conditions-known",
+              "text": "Vorerkrankungen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "398050005",
+                        "display": "Divertikelkrankheit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "53741008",
+                        "display": "Koronare Herzkrankheit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "13645005",
+                        "display": "COPD"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgeries-known",
+              "text": "Voroperationen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "415070008",
+                        "display": "Koronarintervention (PCI / Stent)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2021
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "medication",
+          "text": "Medikation",
+          "item": [
+            {
+              "linkId": "long-term-medication",
+              "text": "Dauermedikation vorhanden",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C07AB07",
+                        "display": "Bisoprolol"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "2,5 mg 1-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C09CA06",
+                        "display": "Candesartan"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "16 mg 1-0-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C08CA01",
+                        "display": "Amlodipin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "5 mg 0-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C03AA03",
+                        "display": "Hydrochlorothiazid (HCT)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "12,5 mg 1-0-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C10AA05",
+                        "display": "Atorvastatin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "40 mg 0-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "A02BC02",
+                        "display": "Pantoprazol"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "20 mg 1-0-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "M04AA01",
+                        "display": "Allopurinol"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "100 mg 0-1-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "G04CA02",
+                        "display": "Tamsulosin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "0,4 mg 0-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueString": "Tiotropium inhalativ"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "18 µg 1-0-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulants",
+              "text": "CAVE Blutverdünner (Antikoagulanzien, Thrombozytenaggregationshemmer)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulant-drug",
+              "text": "Blutverdünner: Wirkstoff",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://www.whocc.no/atc",
+                    "code": "B01AC06",
+                    "display": "ASS (Acetylsalicylsäure)"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulant-last-dose",
+              "text": "Blutverdünner: letzte Einnahme",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-09T07:30:00+01:00"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "endoscopies",
+          "text": "Letzte Endoskopien",
+          "item": [
+            {
+              "linkId": "colonoscopy",
+              "text": "Koloskopie durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "colonoscopy-year",
+              "text": "Koloskopie: Jahr",
+              "answer": [
+                {
+                  "valueInteger": 2025
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "last-meal-group",
+          "text": "Letzte Mahlzeit",
+          "item": [
+            {
+              "linkId": "last-meal",
+              "text": "Zeitpunkt",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-09T07:00:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "last-meal-note",
+              "text": "Was?",
+              "answer": [
+                {
+                  "valueString": "Zwieback und Tee"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "gp",
+          "text": "Hausarzt",
+          "answer": [
+            {
+              "valueString": "Dr. Lindner"
+            }
+          ]
+        },
+        {
+          "linkId": "referring-physician",
+          "text": "Einweiser",
+          "answer": [
+            {
+              "valueString": "Dr. Lindner"
+            }
+          ]
+        },
+        {
+          "linkId": "social-history",
+          "text": "Sozialanamnese",
+          "item": [
+            {
+              "linkId": "insurance",
+              "text": "Versicherung",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+                    "code": "PKV",
+                    "display": "Privat versichert"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "examination",
+      "text": "Untersuchung",
+      "item": [
+        {
+          "linkId": "clinical-data",
+          "text": "Körpermesswerte",
+          "item": [
+            {
+              "linkId": "body-height",
+              "text": "Größe",
+              "answer": [
+                {
+                  "valueDecimal": 181
+                }
+              ]
+            },
+            {
+              "linkId": "body-weight",
+              "text": "Gewicht",
+              "answer": [
+                {
+                  "valueDecimal": 94
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vital-signs",
+          "text": "Vitalparameter",
+          "item": [
+            {
+              "linkId": "blood-pressure",
+              "text": "Blutdruck",
+              "item": [
+                {
+                  "linkId": "bp-systolic",
+                  "text": "Systolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 136
+                    }
+                  ]
+                },
+                {
+                  "linkId": "bp-diastolic",
+                  "text": "Diastolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 82
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "heart-rate",
+              "text": "Herzfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 72
+                }
+              ]
+            },
+            {
+              "linkId": "respiratory-rate",
+              "text": "Atemfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 17
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-saturation",
+              "text": "Sauerstoffsättigung (SpO₂)",
+              "answer": [
+                {
+                  "valueInteger": 94
+                }
+              ]
+            },
+            {
+              "linkId": "body-temperature",
+              "text": "Temperatur",
+              "answer": [
+                {
+                  "valueDecimal": 38.1
+                }
+              ]
+            },
+            {
+              "linkId": "gcs",
+              "text": "Bewusstsein (GCS)",
+              "answer": [
+                {
+                  "valueInteger": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "general-exam",
+          "text": "Klinische Untersuchung (KU)",
+          "item": [
+            {
+              "linkId": "general-condition",
+              "text": "Allgemeinzustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135815002",
+                    "display": "Gut"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "nutritional-condition",
+              "text": "Ernährungszustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "238131007",
+                    "display": "Übergewichtig"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "heart-auscultation",
+              "text": "Herz (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "301132007",
+                    "display": "Heart sounds normal"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "lung-auscultation",
+              "text": "Lunge (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "56018004",
+                    "display": "Wheezing"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "abdomen",
+          "text": "Abdomen",
+          "item": [
+            {
+              "linkId": "abdomen-soft",
+              "text": "Abdomen weich",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-guarding",
+              "text": "Abwehrspannung",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "rebound-tenderness",
+              "text": "Loslassschmerz",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness",
+              "text": "Druckschmerz",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness-location",
+              "text": "Lokalisation des Druckschmerzes",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "68505006",
+                    "display": "Linker Unterbauch"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-sounds",
+              "text": "Darmgeräusche",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "61539000",
+                    "display": "Normal"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-mass",
+              "text": "Tastbare Resistenzen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "dre",
+          "text": "DRU (Digitale Rektale Untersuchung)",
+          "item": [
+            {
+              "linkId": "dre-performed",
+              "text": "DRU durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "dre-findings",
+              "text": "DRU-Befund",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "17621005",
+                    "display": "Normal"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "dre-prostate",
+              "text": "Prostata",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "249607009",
+                    "display": "Vergrößert"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "lab",
+          "text": "Laborchemisch",
+          "item": [
+            {
+              "linkId": "lab-performed",
+              "text": "Labor durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "lab-findings",
+              "text": "Befunde",
+              "answer": [
+                {
+                  "valueString": "Infektparameter erhöht"
+                }
+              ]
+            },
+            {
+              "linkId": "lab-crp",
+              "text": "CRP",
+              "answer": [
+                {
+                  "valueDecimal": 86.0
+                }
+              ]
+            },
+            {
+              "linkId": "lab-leukocytes",
+              "text": "Leukozyten",
+              "answer": [
+                {
+                  "valueDecimal": 12.9
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung",
+      "item": [
+        {
+          "linkId": "working-diagnosis",
+          "text": "Verdachtsdiagnose",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "111359004",
+                "display": "Divertikulitis"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "procedure-plan",
+          "text": "Procedere",
+          "answer": [
+            {
+              "valueString": "CT Abdomen mit Kontrastmittel. Weiteres Vorgehen je nach Befund."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

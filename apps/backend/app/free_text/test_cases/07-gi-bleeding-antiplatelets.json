@@ -1,0 +1,796 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "b1468bc9-8ae5-5181-9948-0186387f6604",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|1.0.0",
+  "status": "completed",
+  "authored": "2026-12-10T20:10:00.000Z",
+  "author": {
+    "identifier": {
+      "value": "Doctor"
+    },
+    "display": "Doctor"
+  },
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "item": [
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "answer": [
+            {
+              "valueString": "TEST-FT-07"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "male",
+                "display": "Männlich"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "patient-given-name",
+          "text": "Vorname",
+          "answer": [
+            {
+              "valueString": "Mehmet"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "answer": [
+            {
+              "valueString": "Aydin"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1957-09-05"
+            }
+          ]
+        },
+        {
+          "linkId": "triage-mts",
+          "text": "Ersteinschätzung (Manchester-Triage-System)",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "88694003",
+                "display": "Rot – sofort"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "location",
+          "text": "Aufenthaltsort",
+          "item": [
+            {
+              "linkId": "location-room",
+              "text": "Zimmer / Ort",
+              "answer": [
+                {
+                  "valueString": "Schockraum 1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "history",
+      "text": "Anamnese",
+      "item": [
+        {
+          "linkId": "chief-complaint-group",
+          "text": "Leitsymptom",
+          "item": [
+            {
+              "linkId": "chief-complaint",
+              "text": "Leitsymptom",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "405729008",
+                    "display": "Blut im Stuhl"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-onset",
+              "text": "Beginn der Beschwerden",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-10T15:00:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-note",
+              "text": "Beschreibung (Verlauf, Auslöser)",
+              "answer": [
+                {
+                  "valueString": "Seit dem Nachmittag dreimal schwarzer Stuhl, dazu Schwindel beim Aufstehen. Nimmt seit zwei Wochen Ibuprofen wegen Rückenschmerzen."
+                }
+              ]
+            },
+            {
+              "linkId": "pain",
+              "text": "Schmerzen",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vegetative-history",
+          "text": "Vegetative Anamnese",
+          "item": [
+            {
+              "linkId": "nausea",
+              "text": "Übelkeit",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "vomiting",
+              "text": "Erbrechen",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-movement",
+              "text": "Stuhlgang",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "2901004",
+                    "display": "Melena"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "allergies",
+          "text": "Allergien",
+          "item": [
+            {
+              "linkId": "allergies-known",
+              "text": "Allergien bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "N",
+                    "display": "Nein"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "past-history",
+          "text": "Vorerkrankungen und -operationen",
+          "item": [
+            {
+              "linkId": "past-conditions-known",
+              "text": "Vorerkrankungen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "53741008",
+                        "display": "Koronare Herzkrankheit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueString": "Ulcus ventriculi"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgeries-known",
+              "text": "Voroperationen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "415070008",
+                        "display": "Koronarintervention (PCI / Stent)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2026
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "medication",
+          "text": "Medikation",
+          "item": [
+            {
+              "linkId": "long-term-medication",
+              "text": "Dauermedikation vorhanden",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueString": "Ibuprofen"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "600 mg 1-1-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C10AA05",
+                        "display": "Atorvastatin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "80 mg 0-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulants",
+              "text": "CAVE Blutverdünner (Antikoagulanzien, Thrombozytenaggregationshemmer)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulant-drug",
+              "text": "Blutverdünner: Wirkstoff",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://www.whocc.no/atc",
+                    "code": "B01AC06",
+                    "display": "ASS (Acetylsalicylsäure)"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://www.whocc.no/atc",
+                    "code": "B01AC24",
+                    "display": "Ticagrelor"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulant-last-dose",
+              "text": "Blutverdünner: letzte Einnahme",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-10T08:00:00+01:00"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "endoscopies",
+          "text": "Letzte Endoskopien",
+          "item": [
+            {
+              "linkId": "gastroscopy",
+              "text": "Gastroskopie (ÖGD) durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "gastroscopy-year",
+              "text": "Gastroskopie: Jahr",
+              "answer": [
+                {
+                  "valueInteger": 2015
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "last-meal-group",
+          "text": "Letzte Mahlzeit",
+          "item": [
+            {
+              "linkId": "last-meal",
+              "text": "Zeitpunkt",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-10T12:00:00+01:00"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "examination",
+      "text": "Untersuchung",
+      "item": [
+        {
+          "linkId": "vital-signs",
+          "text": "Vitalparameter",
+          "item": [
+            {
+              "linkId": "blood-pressure",
+              "text": "Blutdruck",
+              "item": [
+                {
+                  "linkId": "bp-systolic",
+                  "text": "Systolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 92
+                    }
+                  ]
+                },
+                {
+                  "linkId": "bp-diastolic",
+                  "text": "Diastolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 54
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "heart-rate",
+              "text": "Herzfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 124
+                }
+              ]
+            },
+            {
+              "linkId": "respiratory-rate",
+              "text": "Atemfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 22
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-saturation",
+              "text": "Sauerstoffsättigung (SpO₂)",
+              "answer": [
+                {
+                  "valueInteger": 95
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-flow",
+              "text": "Sauerstoffgabe (leer = Raumluft)",
+              "answer": [
+                {
+                  "valueDecimal": 4
+                }
+              ]
+            },
+            {
+              "linkId": "body-temperature",
+              "text": "Temperatur",
+              "answer": [
+                {
+                  "valueDecimal": 36.4
+                }
+              ]
+            },
+            {
+              "linkId": "gcs",
+              "text": "Bewusstsein (GCS)",
+              "answer": [
+                {
+                  "valueInteger": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "general-exam",
+          "text": "Klinische Untersuchung (KU)",
+          "item": [
+            {
+              "linkId": "general-condition",
+              "text": "Allgemeinzustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135818000",
+                    "display": "Schwer reduziert"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "heart-auscultation",
+              "text": "Herz (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "301132007",
+                    "display": "Heart sounds normal"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "lung-auscultation",
+              "text": "Lunge (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "48348007",
+                    "display": "Normal breath sounds"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "abdomen",
+          "text": "Abdomen",
+          "item": [
+            {
+              "linkId": "abdomen-soft",
+              "text": "Abdomen weich",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-guarding",
+              "text": "Abwehrspannung",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "rebound-tenderness",
+              "text": "Loslassschmerz",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness",
+              "text": "Druckschmerz",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness-location",
+              "text": "Lokalisation des Druckschmerzes",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "27947004",
+                    "display": "Epigastrium"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-sounds",
+              "text": "Darmgeräusche",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "18101008",
+                    "display": "Lebhaft"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "dre",
+          "text": "DRU (Digitale Rektale Untersuchung)",
+          "item": [
+            {
+              "linkId": "dre-performed",
+              "text": "DRU durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "dre-findings",
+              "text": "DRU-Befund",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "2901004",
+                    "display": "Melena"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "lab",
+          "text": "Laborchemisch",
+          "item": [
+            {
+              "linkId": "lab-performed",
+              "text": "Labor durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "lab-findings",
+              "text": "Befunde",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "165408006",
+                    "display": "Full blood count outside reference range"
+                  }
+                },
+                {
+                  "valueString": "Laktat erhöht"
+                }
+              ]
+            },
+            {
+              "linkId": "lab-hemoglobin",
+              "text": "Hämoglobin",
+              "answer": [
+                {
+                  "valueDecimal": 7.1
+                }
+              ]
+            },
+            {
+              "linkId": "lab-platelets",
+              "text": "Thrombozyten",
+              "answer": [
+                {
+                  "valueDecimal": 212
+                }
+              ]
+            },
+            {
+              "linkId": "lab-lactate",
+              "text": "Laktat",
+              "answer": [
+                {
+                  "valueDecimal": 3.4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "examination-other",
+          "text": "Weitere Befunde",
+          "answer": [
+            {
+              "valueString": "Haut blass und kaltschweißig."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung",
+      "item": [
+        {
+          "linkId": "working-diagnosis",
+          "text": "Verdachtsdiagnose",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "74474003",
+                "display": "Gastrointestinale Blutung"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "procedure-plan",
+          "text": "Procedere",
+          "answer": [
+            {
+              "valueString": "Zwei großlumige Zugänge, Kreuzblut für 4 Erythrozytenkonzentrate, Pantoprazol i. v., Notfall-Gastroskopie. Rücksprache Kardiologie wegen Ticagrelor."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

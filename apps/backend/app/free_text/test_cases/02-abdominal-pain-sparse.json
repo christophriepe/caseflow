@@ -1,0 +1,178 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "35f06e3c-ea59-5214-8a26-7872aaf180e3",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|1.0.0",
+  "status": "completed",
+  "authored": "2026-12-07T22:15:00.000Z",
+  "author": {
+    "identifier": {
+      "value": "Doctor"
+    },
+    "display": "Doctor"
+  },
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "item": [
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "answer": [
+            {
+              "valueString": "TEST-FT-02"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "male",
+                "display": "Männlich"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "answer": [
+            {
+              "valueString": "Okafor"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1985-02-09"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "history",
+      "text": "Anamnese",
+      "item": [
+        {
+          "linkId": "chief-complaint-group",
+          "text": "Leitsymptom",
+          "item": [
+            {
+              "linkId": "chief-complaint",
+              "text": "Leitsymptom",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "21522001",
+                    "display": "Bauchschmerzen"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "pain",
+              "text": "Schmerzen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "pain-nrs",
+              "text": "Schmerzstärke (NRS)",
+              "answer": [
+                {
+                  "valueInteger": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "allergies",
+          "text": "Allergien",
+          "item": [
+            {
+              "linkId": "allergies-known",
+              "text": "Allergien bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "N",
+                    "display": "Nein"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "medication",
+          "text": "Medikation",
+          "item": [
+            {
+              "linkId": "long-term-medication",
+              "text": "Dauermedikation vorhanden",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "N",
+                    "display": "Nein"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "examination",
+      "text": "Untersuchung",
+      "item": [
+        {
+          "linkId": "vital-signs",
+          "text": "Vitalparameter",
+          "item": [
+            {
+              "linkId": "heart-rate",
+              "text": "Herzfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 78
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "abdomen",
+          "text": "Abdomen",
+          "item": [
+            {
+              "linkId": "abdomen-soft",
+              "text": "Abdomen weich",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

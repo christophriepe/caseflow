@@ -1,0 +1,649 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "32e5a131-4c74-5dd3-8411-95bfab4501a8",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|1.0.0",
+  "status": "completed",
+  "authored": "2026-12-12T02:45:00.000Z",
+  "author": {
+    "identifier": {
+      "value": "Doctor"
+    },
+    "display": "Doctor"
+  },
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "item": [
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "answer": [
+            {
+              "valueString": "TEST-FT-10"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "female",
+                "display": "Weiblich"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "patient-given-name",
+          "text": "Vorname",
+          "answer": [
+            {
+              "valueString": "Hildegard"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "answer": [
+            {
+              "valueString": "Franke"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1938-04-11"
+            }
+          ]
+        },
+        {
+          "linkId": "triage-mts",
+          "text": "Ersteinschätzung (Manchester-Triage-System)",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "103391001",
+                "display": "Gelb – dringend"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "location",
+          "text": "Aufenthaltsort",
+          "item": [
+            {
+              "linkId": "location-room",
+              "text": "Zimmer / Ort",
+              "answer": [
+                {
+                  "valueString": "Flur Notaufnahme"
+                }
+              ]
+            },
+            {
+              "linkId": "location-stretcher",
+              "text": "Tragennummer",
+              "answer": [
+                {
+                  "valueString": "7"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "history",
+      "text": "Anamnese",
+      "item": [
+        {
+          "linkId": "chief-complaint-group",
+          "text": "Leitsymptom",
+          "item": [
+            {
+              "linkId": "chief-complaint",
+              "text": "Leitsymptom",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "21522001",
+                    "display": "Bauchschmerzen"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-note",
+              "text": "Beschreibung (Verlauf, Auslöser)",
+              "answer": [
+                {
+                  "valueString": "Laut Pflegepersonal seit dem Abend unruhig, hält sich den Bauch. Eigenanamnese nicht möglich."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "allergies",
+          "text": "Allergien",
+          "item": [
+            {
+              "linkId": "allergies-known",
+              "text": "Allergien bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "ASKU",
+                    "display": "Unbekannt"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "past-history",
+          "text": "Vorerkrankungen und -operationen",
+          "item": [
+            {
+              "linkId": "past-conditions-known",
+              "text": "Vorerkrankungen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "52448006",
+                        "display": "Demenz"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgeries-known",
+              "text": "Voroperationen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "ASKU",
+                    "display": "Unbekannt"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "medication",
+          "text": "Medikation",
+          "item": [
+            {
+              "linkId": "long-term-medication",
+              "text": "Dauermedikation vorhanden",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "ASKU",
+                    "display": "Unbekannt"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulants",
+              "text": "CAVE Blutverdünner (Antikoagulanzien, Thrombozytenaggregationshemmer)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "ASKU",
+                    "display": "Unbekannt"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "last-meal-group",
+          "text": "Letzte Mahlzeit",
+          "item": [
+            {
+              "linkId": "last-meal",
+              "text": "Zeitpunkt",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-11T17:30:00+01:00"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "referring-physician",
+          "text": "Einweiser",
+          "answer": [
+            {
+              "valueString": "Ärztlicher Bereitschaftsdienst"
+            }
+          ]
+        },
+        {
+          "linkId": "social-history",
+          "text": "Sozialanamnese",
+          "item": [
+            {
+              "linkId": "care-level",
+              "text": "Pflegegrad",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/bfarm/ops",
+                    "code": "9-984.9",
+                    "display": "Pflegegrad 4"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "legal-guardian",
+              "text": "Betreuung",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "guardian-name",
+              "text": "Betreuer:in: Name",
+              "answer": [
+                {
+                  "valueString": "Petra Franke (Tochter)"
+                }
+              ]
+            },
+            {
+              "linkId": "guardian-phone",
+              "text": "Betreuer:in: Telefon",
+              "answer": [
+                {
+                  "valueString": "030 23125 417"
+                }
+              ]
+            },
+            {
+              "linkId": "nursing-home",
+              "text": "Pflegeheim",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "insurance",
+              "text": "Versicherung",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+                    "code": "GKV",
+                    "display": "Gesetzlich versichert"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "history-other",
+          "text": "Sonstiges",
+          "answer": [
+            {
+              "valueString": "Medikamentenplan wird vom Pflegeheim nachgereicht."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "examination",
+      "text": "Untersuchung",
+      "item": [
+        {
+          "linkId": "clinical-data",
+          "text": "Körpermesswerte",
+          "item": [
+            {
+              "linkId": "body-weight",
+              "text": "Gewicht",
+              "answer": [
+                {
+                  "valueDecimal": 47
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vital-signs",
+          "text": "Vitalparameter",
+          "item": [
+            {
+              "linkId": "blood-pressure",
+              "text": "Blutdruck",
+              "item": [
+                {
+                  "linkId": "bp-systolic",
+                  "text": "Systolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 158
+                    }
+                  ]
+                },
+                {
+                  "linkId": "bp-diastolic",
+                  "text": "Diastolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 84
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "heart-rate",
+              "text": "Herzfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 92
+                }
+              ]
+            },
+            {
+              "linkId": "respiratory-rate",
+              "text": "Atemfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 20
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-saturation",
+              "text": "Sauerstoffsättigung (SpO₂)",
+              "answer": [
+                {
+                  "valueInteger": 92
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-flow",
+              "text": "Sauerstoffgabe (leer = Raumluft)",
+              "answer": [
+                {
+                  "valueDecimal": 2
+                }
+              ]
+            },
+            {
+              "linkId": "body-temperature",
+              "text": "Temperatur",
+              "answer": [
+                {
+                  "valueDecimal": 37.4
+                }
+              ]
+            },
+            {
+              "linkId": "gcs",
+              "text": "Bewusstsein (GCS)",
+              "answer": [
+                {
+                  "valueInteger": 13
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "general-exam",
+          "text": "Klinische Untersuchung (KU)",
+          "item": [
+            {
+              "linkId": "general-condition",
+              "text": "Allgemeinzustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135817005",
+                    "display": "Reduziert"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "nutritional-condition",
+              "text": "Ernährungszustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "238108007",
+                    "display": "Kachektisch"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "heart-auscultation",
+              "text": "Herz (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "88610006",
+                    "display": "Heart murmur"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "lung-auscultation",
+              "text": "Lunge (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "48409008",
+                    "display": "Respiratory crackles"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "58840004",
+                    "display": "Decreased breath sounds"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "abdomen",
+          "text": "Abdomen",
+          "item": [
+            {
+              "linkId": "abdomen-soft",
+              "text": "Abdomen weich",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-guarding",
+              "text": "Abwehrspannung",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness",
+              "text": "Druckschmerz",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness-location",
+              "text": "Lokalisation des Druckschmerzes",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "11708003",
+                    "display": "Unterbauch mittig (suprapubisch)"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-sounds",
+              "text": "Darmgeräusche",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "15280003",
+                    "display": "Spärlich"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "dre",
+          "text": "DRU (Digitale Rektale Untersuchung)",
+          "item": [
+            {
+              "linkId": "dre-performed",
+              "text": "DRU durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "dre-findings",
+              "text": "DRU-Befund",
+              "answer": [
+                {
+                  "valueString": "Harter Stuhl in der Ampulle"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "lab",
+          "text": "Laborchemisch",
+          "item": [
+            {
+              "linkId": "lab-performed",
+              "text": "Labor durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung",
+      "item": [
+        {
+          "linkId": "working-diagnosis",
+          "text": "Verdachtsdiagnose",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "21522001",
+                "display": "Unklare Bauchschmerzen"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "procedure-plan",
+          "text": "Procedere",
+          "answer": [
+            {
+              "valueString": "Blutentnahme, Restharnbestimmung, Betreuerin anrufen."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

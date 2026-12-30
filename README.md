@@ -19,11 +19,11 @@
 
 CaseFlow lets ED physicians record history and physical examination at the bedside on their phone. Data is stored temporarily in a central repository. On a desktop PC, the same web app offers a dashboard where cases can be reviewed, edited and transferred into the hospital information system (HIS), either as **HL7 FHIR R4 resources** with standard terminologies or as a **free-text report**.
 
-Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each case's answers become standard FHIR resources, aligned with the **International Patient Summary (IPS)**. From these, CaseFlow can generate an IPS document for further treatment. In German hospitals, the path into the HIS would be **ISiK**.
+Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each case's answers become standard FHIR resources, aligned with the **International Patient Summary (IPS)**. An IPS document generated from these resources is planned. In German hospitals, the path into the HIS would be **ISiK**.
 
 **The HIS remains the patient record.** CaseFlow is an input tool: it holds a case only until it has been transferred to the HIS.
 
-> **Status:** Prototype in development. A demo is live at [caseflow.mijas.space](https://caseflow.mijas.space) (synthetic patients only). The backend (case store, validation, login) is running; extraction to FHIR resources, the IPS document and the free-text report are not implemented yet.
+> **Status:** Prototype in development. A demo is live at [caseflow.mijas.space](https://caseflow.mijas.space) (synthetic patients only). Working today: the case form, the dashboard and the backend with case store, validation and login, plus the export of `ed-surgery` cases as FHIR R4 resources through the API. Not implemented yet: the IPS document, the free-text report and opening the app offline.
 
 > **This repository** is the shared monorepo for the whole project: frontend (`apps/web`), backend (`apps/backend`) and shared packages (`packages/`). See [Repository structure](#repository-structure).
 
@@ -47,8 +47,6 @@ Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each c
   - [Terminologies](#terminologies)
 - [Hosting](#hosting)
 - [Data protection & security](#data-protection--security)
-- [Roadmap](#roadmap)
-- [Open questions](#open-questions)
 - [Getting started](#getting-started)
 - [Disclaimer](#disclaimer)
 - [License](#license)
@@ -57,8 +55,8 @@ Forms are defined as **FHIR `Questionnaire`s**, as data rather than code. Each c
 
 ## Workflow
 
-1. **At the bedside:** The physician signs in to CaseFlow on their phone, opens a new case and picks the template that fits the patient (e.g. internal medicine, surgery, respiratory).
-2. **Documentation:** They work through the three form steps: patient → history → examination. Every input is saved locally on the phone right away, so nothing is lost if the app is closed or the connection drops.
+1. **At the bedside:** The physician signs in to CaseFlow on their phone, opens a new case and picks the template that fits the patient (e.g. ED surgery or ward round).
+2. **Documentation:** They work through the form step by step, in the surgery form: patient → history → examination → assessment. Every input is saved locally on the phone right away, so nothing is lost if the app is closed or the connection drops.
 3. **Store:** When the case is complete, the phone's web app creates it on the central CaseFlow backend. Without a connection, it stays on the phone as an unsent draft until it can be sent. Later edits on the phone update the case on the backend _(optional)_.
 4. **Review on the desktop (any time):** The physician signs in to the same web app on a desktop PC with the same credentials.
    - **Load & view:** open and review cases from the backend.
@@ -93,7 +91,7 @@ flowchart LR
 
 ## Features
 
-CaseFlow is **one web app with one login**, built as a Progressive Web App (PWA) that can be installed on the phone's home screen and works offline. It has two views:
+CaseFlow is **one web app with one login**, for phone and desktop. On the phone, a case can be filled in without a connection once the app is open. Installing it as a Progressive Web App (PWA) is planned. It has two views:
 
 - the **case form**, optimized for phones
 - the **dashboard**, optimized for desktop monitors
@@ -102,7 +100,7 @@ Both views render the same form definitions, stored as FHIR `Questionnaire`s (se
 
 ### Case form (optimized for phones)
 
-Each template is a three-step wizard. After the last step the physician sends the case to the backend. On the PC, the same fields are shown on a single page for editing.
+Each template is a wizard with one step per section of the form. After the last step the physician sends the case to the backend. On the PC, the same fields are shown on a single page for editing.
 
 **Case list on the phone:** The phone shows the physician's own cases of the current shift in two groups:
 
@@ -111,30 +109,33 @@ Each template is a three-step wizard. After the last step the physician sends th
 
 Older cases are available in the dashboard on the PC.
 
-| Step                     | Contents (example: General)                                                                                                                                                                                                                              |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Patient**     | Sex, name, date of birth, height, weight, location (room, stretcher number)                                                                                                                                                                              |
-| **2. History**     | Chief complaint, symptoms (chest pain, dyspnea, palpitations, syncope, …), allergies, past medical and surgical history, long-term medication, last meal, GP, referring physician, social history (care level, legal guardian, nursing home, insurance) |
-| **3. Examination** | Vital signs (BP, HR, SpO₂, temperature, RR), lab findings, general and nutritional condition, heart, lungs, abdomen, extremities, other findings                                                                                                        |
+| Step | Contents (example: ED surgery) |
+| ---- | ------------------------------ |
+| **1. Patient** | Case number, sex, name, date of birth, triage, location (room, stretcher number) |
+| **2. History** | Chief complaint, pain, vegetative history, allergies, past medical and surgical history, long-term medication and anticoagulants, pregnancy, last endoscopies, last meal, GP, referring physician, social history (care level, legal guardian, nursing home, insurance) |
+| **3. Examination** | Height, weight, vital signs, general and nutritional condition, heart, lungs, abdomen, digital rectal examination, lab findings, other findings |
+| **4. Assessment** | Working diagnosis, plan |
 
 Templates available in the prototype:
 
-- **General**: internal medicine patients
-- **Surgery**: surgical patients
-- **Respiratory**: infection / respiratory clinic
+| Template | Form | State |
+| -------- | ---- | ----- |
+| **ED surgery** | `ed-surgery` | Version 1.0.0, with FHIR export |
+| **Ward round, visceral surgery** | `ward-round-visceral` | Draft, no FHIR export yet |
+| **Thyroid ultrasound** | `thyroid-ultrasound` | Draft, no FHIR export yet |
 
-Planned: orthopedics, neurology, pediatrics, and more.
+Possible next templates: internal medicine, orthopedics, neurology, pediatrics.
 
 **Beyond the ED (outlook):** Because forms are data, the same app can serve other settings, such as ward rounds or doctors' practices, with new `Questionnaire`s instead of new code. Only the form and the type of `Encounter` change.
 
 ### Offline use & local drafts
 
-Connectivity in the ED is unreliable, and losing ten minutes of history taking is not acceptable. The case form therefore works fully offline:
+Connectivity in the ED is unreliable, and losing ten minutes of history taking is not acceptable. Once the app is open, a case can therefore be filled in and saved without a connection. Opening or reloading the app still needs one, because there is no service worker yet:
 
 | What                  | Offline | How                                                                                     |
 | --------------------- | ------- | --------------------------------------------------------------------------------------- |
-| Open the app          | ✅      | A service worker (plain JavaScript) caches the app. The first start needs a connection. |
-| Fill in a case        | ✅      | Form definitions ship with the app                                                       |
+| Open or reload the app | ❌ _(planned)_ | Needs a service worker that caches the app, and a sign-in, which only works online |
+| Fill in a case        | ✅      | The app keeps the last loaded form definitions on the device |
 | Save drafts           | ✅      | Autosave after every input to IndexedDB in the browser                                   |
 | Send a case           | ❌      | Needs a connection; the draft stays on the phone until then                              |
 | See sent cases        | ❌      | Loaded from the server only, by design                                                   |
@@ -142,9 +143,9 @@ Connectivity in the ED is unreliable, and losing ten minutes of history taking i
 **Things to watch:**
 
 - **Session:** Signing in again is impossible offline. The session lasts a full shift, and drafts stay editable even if the session has expired. Signing in again is only needed to send.
-- **App updates:** New versions arrive on the next start with a connection. The backend must therefore accept cases built with older form versions.
+- **Older form versions:** A draft may be sent after a form was updated. The backend therefore accepts cases built with older form versions.
 - **No duplicates:** Each case gets its ID on the phone, so sending it again after a dropped connection does not create a second copy.
-- **iOS:** Safari and the home-screen app have separate storage. Physicians always use the installed home-screen app.
+- **iOS (once the app can be installed):** Safari and the home-screen app have separate storage. Physicians should then always use the installed app.
 - **Native app:** Not needed. If native features are needed later (secure system storage, wristband barcode scanning, distribution via the hospital's device management), the same web app can be wrapped with [Capacitor](https://capacitorjs.com/).
 
 ### Dashboard (optimized for desktop)
@@ -153,26 +154,21 @@ Saved cases are reviewed, edited and exported in the dashboard. It works on a ph
 
 - **Case view**: browse and open saved cases
 - **Editing**: complete or correct a case using the same fields as the case form
-- **Free-text export**: generate the structured report and copy it into the HIS
-- **FHIR export**: the case as FHIR R4 resources, optionally as an IPS document (see [FHIR data model](#fhir-data-model))
+- **FHIR view**: the stored `QuestionnaireResponse` to copy or download. The extracted FHIR R4 resources are available through the [API](#api) so far.
+- **Free-text report** _(planned)_: generate the report and copy it into the HIS
 
 ---
 
 ## Team & responsibilities
 
-The team has four people. The four areas follow the course's team assessment criteria, so each graded criterion has exactly one owner. Owning an area means making its decisions and keeping it in shape, not working on it alone.
+CaseFlow is a student team project. The work is divided into four areas, which the documentation refers to by number:
 
-| # | Area                                     | Assessment criterion    | Owner       | Responsibilities                                                                                                                                                                         |
-| - | ---------------------------------------- | ----------------------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 1 | **Medical domain & use case**      | Use case and user focus | Christoph   | Clinical problem and user needs, clinical content of the forms (fields, answer options, templates), free-text report content and wording, test cases and sample patients, dashboard KPIs |
-| 2 | **Backend & FHIR / IPS modelling** | FHIR / IPS modelling    | Jeremias    | API, data model and storage, extraction from `QuestionnaireResponse` to FHIR resources, IPS document, validation, free-text generation in code, deployment |
-| 3 | **Terminologies**                  | Terminologies           | Heinrich??? | SNOMED CT, LOINC, UCUM, ICD-10-GM, ATC; ValueSets for every answer option; ConceptMaps; code bindings in the FHIR resources; IPS "absent/unknown" codes                                  |
-| 4 | **Frontend & prototype**           | Prototype and demo      | Chad???     | Web app in HTML, CSS and JavaScript (case form and dashboard), login UI, mobile and desktop UX, demo build                                                                                                     |
-
-**Load balancing:**
-
-- Area 2 carries the highest-weighted criterion plus the server itself. Data protection and hosting paperwork are therefore kept to a minimum for the course project.
-- Areas 1 and 3 will likely have somewhat less work. Their owners help out in area 4 and especially in area 2.
+| # | Area | Responsibilities |
+| - | ---- | ---------------- |
+| 1 | **Medical domain & use case** | Clinical problem and user needs, clinical content of the forms (fields, answer options, templates), free-text report content and wording, test cases and sample patients, dashboard KPIs |
+| 2 | **Backend & FHIR / IPS modelling** | API, data model and storage, extraction from `QuestionnaireResponse` to FHIR resources, IPS document, validation, free-text generation in code, deployment |
+| 3 | **Terminologies** | SNOMED CT, LOINC, UCUM, ICD-10-GM, ATC; ValueSets for every answer option; ConceptMaps; code bindings in the FHIR resources; IPS "absent/unknown" codes |
+| 4 | **Frontend & prototype** | Web app in HTML, CSS and JavaScript (case form and dashboard), login UI, mobile and desktop UX, demo build |
 
 ### Shared contracts
 
@@ -188,8 +184,7 @@ Most problems happen where two areas meet, so these interfaces are agreed on tog
 
 ### Working agreements
 
-- Pull requests that touch another area are **reviewed by that area's owner**. [`.github/CODEOWNERS`](.github/CODEOWNERS) maps each folder to its owners, so GitHub requests the right reviewers automatically.
-- The **final presentation** is given by the whole team together. Each person mainly presents their own area.
+- Pull requests that touch another area are **reviewed by the people working on that area**.
 - The **form definition comes first**: every area depends on it, so areas 1 and 3 define fields *with codes* together, before parallel work starts.
 - Architecture decisions (e.g. the storage format) are made by the whole team and recorded as short decision records in `docs/decisions/`.
 
@@ -201,7 +196,7 @@ CaseFlow is a **prototype**. The stack is kept deliberately simple:
 
 | Layer    | Technology                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| Frontend | One web app for phone and desktop in **plain HTML, CSS and JavaScript**: no framework, no build step. Offline-capable PWA with a shared login. |
+| Frontend | One web app for phone and desktop in **plain HTML, CSS and JavaScript**: no framework, no build step. One shared login; drafts are stored on the phone. An installable, offline-capable PWA is planned. |
 | Backend  | **Python + [FastAPI](https://fastapi.tiangolo.com/)**, run in **Docker**                                                        |
 | Storage  | **JSON files** on disk, one file per case (alternatively one single file). No database, since this is only a prototype.        |
 | Hosting  | Locally for the presentation, or on a private personal server (see [Hosting](#hosting))                                        |
@@ -213,7 +208,7 @@ The FHIR data model is **defined once** in this repository: the `Questionnaire`s
 - **The web apps speak FHIR.** On phones and desktops, the web app creates, updates and fetches FHIR resources on/from the server. There is no internal format to translate, so the web apps and the server are interoperable by design.
 - **The server provides an API endpoint for every function** described in this README, including free-text generation. The web apps contain no business logic of their own beyond rendering the forms and keeping local drafts.
 - **Other services can use the same API.** The endpoints are not tied to the web apps, so other systems (e.g. an HIS interface or an analytics tool) can create and read cases the same way.
-- **FHIR export runs through the API.** Single resources, a full bundle per case or an IPS document can be fetched from the backend.
+- **FHIR export runs through the API.** The backend returns a bundle with all extracted resources of a case; an IPS document is planned.
 
 ```mermaid
 flowchart LR
@@ -252,7 +247,8 @@ caseflow/
 │   ├── BACKLOG.md              # known problems and proposed solutions for web and backend (done: BACKLOG-DONE.md)
 │   ├── web/                    # web app in HTML, CSS, JS: case form + dashboard (area 4)
 │   └── backend/                # FastAPI backend in Docker, incl. docker-compose.yml (area 2)
-│       └── app/fhir_mapping/   # QuestionnaireResponse → FHIR resources, IPS (area 2)
+│       ├── app/fhir_mapping/   # QuestionnaireResponse → FHIR resources, IPS (area 2)
+│       └── app/free_text/      # FHIR resources → free-text report with an LLM (planned; areas 1 + 2)
 ├── packages/
 │   ├── form-definitions/       # FHIR Questionnaires (area 1, codes with area 3)
 │   └── terminology/            # ValueSets, ConceptMaps (area 3)
@@ -287,37 +283,17 @@ IPS document · ISiK (HIS in German hospitals) · free-text report
 
 - **ED documentation** lives in the extracted resources: an `Encounter` for the ED visit (class `EMER`), plus `Observation`s for vital signs, symptoms and examination findings. This covers everything the form records, including the physical examination.
 - **IPS alignment:** Wherever an IPS profile exists (`Patient`, `Condition`, `AllergyIntolerance`, `MedicationStatement`, `Procedure`, results), the extracted resources follow it (see [guide, section 5](docs/fhir-ips-guide.md#5-profiles-and-the-ips-profiles)).
-- **IPS document:** For further treatment, e.g. at transfer or discharge, CaseFlow can generate an IPS document from the same resources.
+- **IPS document:** For further treatment, e.g. at transfer or discharge, an IPS document can be generated from the same resources (planned).
+- **Free-text report (planned):** A large language model (LLM) writes the German report for the HIS from the extracted resources. The text is then checked against the data, corrected once if needed, and stored until the data changes. The MVP tests different models through OpenRouter with synthetic patients only; in regular operation the model would be self-hosted in the hospital. Procedure, writing rules and evaluation: [`app/free_text`](apps/backend/app/free_text/README.md).
 - **ISiK:** The German FHIR interface specifications for hospital information systems, published by gematik. A real import into a German HIS would most likely go through ISiK. This is an outlook beyond the course project. The ways CaseFlow could be connected to the HIS, directly, through the hospital's communication server or launched from the HIS, are described in [HIS integration](docs/his-integration.md).
 
 ### IPS document
 
-The IPS ([hl7.org/fhir/uv/ips](http://hl7.org/fhir/uv/ips)) is a short, international summary of a person's key health data for further treatment. An IPS document is a `Bundle` of type `document`. Its first entry is a `Composition` with LOINC `60591-5` (*Patient summary Document*). After it come the resources that the Composition's sections reference. The backend returns it at `GET /api/cases/{id}/export` (see [API](#api) and [guide, section 6](docs/fhir-ips-guide.md#6-fhir-documents-and-the-ips-document)).
+The IPS ([hl7.org/fhir/uv/ips](http://hl7.org/fhir/uv/ips)) is a short, international summary of a person's key health data for further treatment. An IPS document is a `Bundle` of type `document`. Its first entry is a `Composition` with LOINC `60591-5` (*Patient summary Document*). After it come the resources that the Composition's sections reference. CaseFlow does not create it yet: `GET /api/cases/{id}/export` returns the extracted resources as a transaction Bundle.
 
-#### Form content → IPS sections
-
-| Form content                                              | IPS section (LOINC)                      | Resource / profile                                  | Terminology                               |
-| --------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------- | ----------------------------------------- |
-| Patient demographics                                      | – (`Composition.subject`)             | `Patient` (IPS)                                   | –                                        |
-| Chief complaint, current symptoms                         | Problems (`11450-4`), if modelled as `Condition` | `Condition` (IPS) or `Observation` _(open)_ | SNOMED CT                       |
-| Allergies                                                 | Allergies and intolerances (`48765-2`) | `AllergyIntolerance` (IPS)                        | SNOMED CT                                 |
-| Long-term medication                                      | Medication summary (`10160-0`)         | `MedicationStatement` (IPS), `Medication` (IPS) | SNOMED CT, ATC                            |
-| Past medical history                                      | History of past illness (`11348-0`)    | `Condition` (IPS)                                 | SNOMED CT, ICD-10-GM as additional coding |
-| Past surgeries                                            | History of procedures (`47519-4`)      | `Procedure` (IPS)                                 | SNOMED CT                                 |
-| Vital signs, height, weight                               | Vital signs (`8716-3`)                 | `Observation` (FHIR vital signs profiles)         | LOINC, UCUM                               |
-| Lab findings                                              | Results (`30954-2`)                    | `Observation` (IPS results profiles)              | LOINC, SNOMED CT                          |
-| Social history (care level, nursing home)                 | Social history (`29762-2`)             | `Observation`                                     | SNOMED CT / LOINC _(to be modelled)_    |
-
-**Required sections:** The IPS requires *Problems*, *Allergies and intolerances* and *Medication summary*. They must be present even when the form has no entries. For that case the IPS defines explicit codes such as "no known allergies" or "no information about medications". The form's "No" answers map to these codes, from the IPS code system *Absent and Unknown Data*.
-
-#### Outside the IPS scope
-
-The IPS summarizes a *person*; it does not document a single visit. These form fields are therefore not part of the IPS document:
-
-- Physical examination findings (heart, lungs, abdomen, extremities, general condition)
-- ED context: room, stretcher number, last meal, GP, referring physician, legal guardian, insurance
-
-They are not lost: they live in other extracted resources (`Encounter`, `Observation`, `Patient.generalPractitioner`, `Patient.contact`, `Coverage`) and in the free-text report. The [mapping table](docs/fhir-ips-guide.md#7-the-mapping-table) gives the exact element for each field.
+- [Form content in the IPS](docs/ips-mapping.md): which form content belongs to which IPS section, and what is not part of the IPS
+- [Guide, section 6](docs/fhir-ips-guide.md#6-fhir-documents-and-the-ips-document): how an IPS document is built
+- [Decision 0001](docs/decisions/0001-ips-export.md): IPS version and open questions
 
 ### Vital signs (LOINC + UCUM)
 
@@ -350,90 +326,18 @@ Every answer option in the `Questionnaire`s is backed by a **ValueSet**, so the 
 
 ## Hosting
 
-The prototype is only run for the presentation, either **locally** (`docker compose up`) or on a **private personal server**. It is used with **synthetic patients only**, never with real patient data.
-
-### Outlook: production in a hospital
-
-A real deployment would run **on-premise in the hospital intranet**, so patient data never leaves the hospital network. A cloud would only be an option for development and demos with synthetic data.
-
-|                              | **On-premise (hospital intranet)**                                                  | **Cloud (EU)**                                                                                                                                                                                                                     |
-| ---------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Approval**                 | ➕ Patient data stays in the hospital network, so approval is much easier           | ➖ Needs data protection officer approval, a data processing agreement (AVV), and possibly a cloud attestation (e.g. BSI C5); German hospital and professional secrecy rules (§ 203 StGB, state hospital laws) may restrict outsourcing |
-| **HIS integration**          | ➕ Close to the HIS; direct integration possible later                              | ➖ Needs a secure link into the hospital network                                                                                                                                                                                   |
-| **Login**                    | ➕ Can use existing hospital accounts                                               | ➖ Needs a connection to the hospital's directory, or separate accounts                                                                                                                                                            |
-| **Access from phones**       | ➖ Needs hospital Wi-Fi and hospital-managed devices                                 | ➕ Reachable over the internet (with strong auth)                                                                                                                                                                                  |
-| **Time to first deployment** | ➖ Depends on hospital IT processes and resources                                    | ➕ Fast; managed database, backups, TLS                                                                                                                                                                                            |
-| **Operations & updates**     | ➖ Per-site installation and updates                                                 | ➕ Central; one deployment for all users                                                                                                                                                                                           |
-| **Scalability / multi-site** | ➖ Every site runs its own instance                                                   | ➕ Easy to serve several hospitals                                                                                                                                                                                                 |
-| **Costs**                    | ➖ Hardware and IT staff time at the hospital                                        | ➖ Ongoing hosting costs                                                                                                                                                                                                           |
-
-**Conditions for on-premise operation:**
-
-- Run officially by the hospital IT, not as a privately operated server in the hospital network
-- Listed in the hospital's record of processing activities, with a data protection impact assessment (DPIA)
-- Used on hospital-managed devices (MDM) with device encryption and screen lock; only unsent drafts are stored on the phone, temporarily
-- JSON file storage replaced by a proper database or FHIR server
+The prototype is only run for the presentation, either **locally** (`docker compose up`) or on a **private personal server**. What a hospital would need instead is described in [Production in a hospital](docs/production.md).
 
 ---
 
 ## Data protection & security
 
-CaseFlow processes health data, a special category under Art. 9 GDPR. The legal basis is treatment by the treating physicians (Art. 9(2)(h) GDPR together with state hospital law).
+- **Synthetic patients only**, never real patient data.
+- **CaseFlow is a temporary store.** The HIS remains the patient record.
+- **Only unsent drafts are stored on the phone.** Sent cases are loaded from the server and never kept on the device.
+- **A real deployment would run on-premise** in the hospital, so patient data never leaves its network.
 
-**Principles:**
-
-- **The HIS remains the patient record.** CaseFlow is a temporary store. A case is deleted after a defined retention period once it has been transferred to the HIS.
-- **In production: on-premise operation** by the hospital IT (see [Hosting](#hosting)). The prototype runs locally or on a private server with synthetic data only.
-- **Only unsent drafts on the device, temporarily** (see [Offline use & local drafts](#offline-use--local-drafts)):
-  - A draft is deleted from the phone as soon as the server confirms receipt.
-  - Unsent drafts expire after a fixed time (e.g. 12–24 hours, about one shift); the app warns before that.
-  - Drafts are tied to the signed-in user and deleted on sign-out. Another person on the same device never sees them.
-  - Sent cases are loaded from the server and never cached on the phone.
-  - Most of the protection comes from the hospital-managed device (encryption, screen lock). Extra encryption in the browser adds little, since the key would sit on the same device.
-- **Analytics** only on pseudonymized or aggregated data, since the treatment basis does not cover statistics by itself
-- **Course project:** synthetic patients only, never real patient data
-
-**Technical requirements (for production):**
-
-- Login with hospital accounts and role-based access control
-- Encryption in transit (TLS) and at rest
-- Audit logging of access and changes
-- No patient data in URLs or logs
-
----
-
-## Roadmap
-
-- [X] Local prototype with General, Surgery and Respiratory templates
-- [X] Decide architecture: FHIR as the shared data model, FastAPI backend in Docker, JSON file storage, plain HTML/CSS/JS web app
-- [X] First form definition as FHIR `Questionnaire` (`ed-surgery`), with codes and SDC extraction templates
-- [ ] Data protection concept for on-premise operation (DPIA, retention period)
-- [X] Authentication (HTTP Basic, one shared login)
-- [ ] User management
-- [X] FastAPI backend with case endpoints (create, update, fetch, delete), validation and Docker setup
-- [ ] Case form with three steps, sending to the backend
-- [ ] Local drafts with autosave and offline use (PWA)
-- [ ] Case list on the phone (drafts and sent cases)
-- [ ] Dashboard with case view and editing
-- [ ] Free-text generation endpoint and export in the dashboard
-- [ ] Extraction from `QuestionnaireResponse` to IPS-aligned FHIR resources
-- [ ] FHIR export in the dashboard, including an IPS document validated against the IPS implementation guide
-- [ ] More specialty templates (orthopedics, neurology, pediatrics, …)
-- [ ] Analytics with direct access to the backend (e.g. case volumes, symptom distribution, documentation completeness)
-- [ ] Outlook: ISiK interface to the HIS (see [HIS integration](docs/his-integration.md)); other settings (ward round, practice)
-
----
-
-## Open questions
-
-- **Authentication:** How do we connect to the hospital accounts (Active Directory / LDAP, or OIDC, e.g. via Keycloak)?
-- **Patient identification:** How are cases linked to the HIS (case number, patient ID, barcode scan)?
-- **Retention period:** How long does a case stay in CaseFlow after it has been transferred to the HIS?
-- **Draft expiry:** Do unsent drafts expire after 12 or 24 hours?
-- **Sign-off & history:** Saved cases can be edited on the PC. Is there a final sign-off after which a case is locked, and do we need a version history of edits?
-- **Language:** German only, or multilingual forms?
-- **IPS in the grading:** Does the course accept IPS-aligned resources plus an optional IPS document, or does it expect the IPS document as the main output? To be confirmed with the course instructors.
-- **Form renderer:** Build our own `Questionnaire` renderer, or use an existing one such as Smart Forms?
+Legal basis, hosting options and technical requirements for production: [Production in a hospital](docs/production.md).
 
 ---
 

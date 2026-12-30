@@ -1,0 +1,1178 @@
+{
+  "resourceType": "QuestionnaireResponse",
+  "id": "7beefa5a-fd6a-5290-a8d5-49c5d6f3672c",
+  "questionnaire": "https://caseflow.example/Questionnaire/ed-surgery|1.0.0",
+  "status": "completed",
+  "authored": "2026-12-08T13:05:00.000Z",
+  "author": {
+    "identifier": {
+      "value": "Doctor"
+    },
+    "display": "Doctor"
+  },
+  "item": [
+    {
+      "linkId": "patient",
+      "text": "Patient:in",
+      "item": [
+        {
+          "linkId": "case-id",
+          "text": "Fallnummer (KIS)",
+          "answer": [
+            {
+              "valueString": "TEST-FT-03"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-sex",
+          "text": "Geschlecht",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://hl7.org/fhir/administrative-gender",
+                "code": "female",
+                "display": "Weiblich"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "patient-given-name",
+          "text": "Vorname",
+          "answer": [
+            {
+              "valueString": "Sabine"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-family-name",
+          "text": "Nachname",
+          "answer": [
+            {
+              "valueString": "Kowalski"
+            }
+          ]
+        },
+        {
+          "linkId": "patient-birth-date",
+          "text": "Geburtsdatum",
+          "answer": [
+            {
+              "valueDate": "1974-08-30"
+            }
+          ]
+        },
+        {
+          "linkId": "triage-mts",
+          "text": "Ersteinschätzung (Manchester-Triage-System)",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "103391001",
+                "display": "Gelb – dringend"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "location",
+          "text": "Aufenthaltsort",
+          "item": [
+            {
+              "linkId": "location-room",
+              "text": "Zimmer / Ort",
+              "answer": [
+                {
+                  "valueString": "Behandlungsraum 1"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "history",
+      "text": "Anamnese",
+      "item": [
+        {
+          "linkId": "chief-complaint-group",
+          "text": "Leitsymptom",
+          "item": [
+            {
+              "linkId": "chief-complaint",
+              "text": "Leitsymptom",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "21522001",
+                    "display": "Bauchschmerzen"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-onset",
+              "text": "Beginn der Beschwerden",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-07T21:30:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "chief-complaint-note",
+              "text": "Beschreibung (Verlauf, Auslöser)",
+              "answer": [
+                {
+                  "valueString": "Beginn etwa eine Stunde nach fettreichem Essen, zunächst kolikartig, seit der Nacht dauerhaft. Ausstrahlung in die rechte Schulter."
+                }
+              ]
+            },
+            {
+              "linkId": "pain",
+              "text": "Schmerzen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "pain-location",
+              "text": "Schmerzlokalisation",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "50519007",
+                    "display": "Rechter Oberbauch"
+                  }
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "27947004",
+                    "display": "Epigastrium"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "pain-nrs",
+              "text": "Schmerzstärke (NRS)",
+              "answer": [
+                {
+                  "valueInteger": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vegetative-history",
+          "text": "Vegetative Anamnese",
+          "item": [
+            {
+              "linkId": "nausea",
+              "text": "Übelkeit",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "vomiting",
+              "text": "Erbrechen",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "fever",
+              "text": "Fieber",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-movement",
+              "text": "Stuhlgang",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "55019002",
+                    "display": "Normal bowel habits"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "micturition",
+              "text": "Miktion",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "102834005",
+                    "display": "Normal micturition"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "allergies",
+          "text": "Allergien",
+          "item": [
+            {
+              "linkId": "allergies-known",
+              "text": "Allergien bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "allergy",
+              "text": "Allergie",
+              "item": [
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "780831000",
+                        "display": "Metamizol (Novalgin)"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-reaction",
+                  "text": "Reaktion (z. B. Exanthem, Anaphylaxie)",
+                  "answer": [
+                    {
+                      "valueString": "Blutdruckabfall"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-criticality",
+                  "text": "Risiko schwerer Reaktion",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+                        "code": "high",
+                        "display": "Hoch (schwere Reaktion möglich)"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "allergy",
+              "text": "Allergie",
+              "item": [
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "426722004",
+                        "display": "Jodhaltiges Kontrastmittel"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-reaction",
+                  "text": "Reaktion (z. B. Exanthem, Anaphylaxie)",
+                  "answer": [
+                    {
+                      "valueString": "Urtikaria"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-criticality",
+                  "text": "Risiko schwerer Reaktion",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+                        "code": "low",
+                        "display": "Gering"
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "allergy",
+              "text": "Allergie",
+              "item": [
+                {
+                  "linkId": "allergy-substance",
+                  "text": "Auslöser",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "418920007",
+                        "display": "Pflaster / Klebstoffe"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "allergy-criticality",
+                  "text": "Risiko schwerer Reaktion",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://hl7.org/fhir/allergy-intolerance-criticality",
+                        "code": "low",
+                        "display": "Gering"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "past-history",
+          "text": "Vorerkrankungen und -operationen",
+          "item": [
+            {
+              "linkId": "past-conditions-known",
+              "text": "Vorerkrankungen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "38341003",
+                        "display": "Arterielle Hypertonie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "44054006",
+                        "display": "Diabetes mellitus Typ 2"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "40930008",
+                        "display": "Hypothyreose"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-condition",
+              "text": "Vorerkrankung",
+              "item": [
+                {
+                  "linkId": "past-condition-name",
+                  "text": "Erkrankung",
+                  "answer": [
+                    {
+                      "valueString": "Tiefe Beinvenenthrombose links"
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-condition-active",
+                  "text": "Besteht aktuell",
+                  "answer": [
+                    {
+                      "valueBoolean": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgeries-known",
+              "text": "Voroperationen bekannt",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "11466000",
+                        "display": "Kaiserschnitt"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2003
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "236886002",
+                        "display": "Hysterektomie"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "past-surgery-year",
+                  "text": "Jahr",
+                  "answer": [
+                    {
+                      "valueInteger": 2018
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "past-surgery",
+              "text": "Voroperation",
+              "item": [
+                {
+                  "linkId": "past-surgery-name",
+                  "text": "Operation",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://snomed.info/sct",
+                        "code": "609588000",
+                        "display": "Knie-TEP"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "medication",
+          "text": "Medikation",
+          "item": [
+            {
+              "linkId": "long-term-medication",
+              "text": "Dauermedikation vorhanden",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "Y",
+                    "display": "Ja"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C09AA05",
+                        "display": "Ramipril"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "5 mg 1-0-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "A10BA02",
+                        "display": "Metformin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "1000 mg 1-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "H03AA01",
+                        "display": "L-Thyroxin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "75 µg 1-0-0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "medication-entry",
+              "text": "Medikament",
+              "item": [
+                {
+                  "linkId": "medication-name",
+                  "text": "Wirkstoff",
+                  "answer": [
+                    {
+                      "valueCoding": {
+                        "system": "http://www.whocc.no/atc",
+                        "code": "C10AA05",
+                        "display": "Atorvastatin"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "linkId": "medication-dosage",
+                  "text": "Stärke und Dosierung (z. B. 5 mg 1-0-1)",
+                  "answer": [
+                    {
+                      "valueString": "20 mg 0-0-1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "anticoagulants",
+              "text": "CAVE Blutverdünner (Antikoagulanzien, Thrombozytenaggregationshemmer)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0532",
+                    "code": "N",
+                    "display": "Nein"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "pregnancy",
+          "text": "Schwangerschaft",
+          "item": [
+            {
+              "linkId": "pregnancy-status",
+              "text": "Schwangerschaft",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "60001007",
+                    "display": "Nicht schwanger"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "endoscopies",
+          "text": "Letzte Endoskopien",
+          "item": [
+            {
+              "linkId": "colonoscopy",
+              "text": "Koloskopie durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "colonoscopy-year",
+              "text": "Koloskopie: Jahr",
+              "answer": [
+                {
+                  "valueInteger": 2024
+                }
+              ]
+            },
+            {
+              "linkId": "gastroscopy",
+              "text": "Gastroskopie (ÖGD) durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "last-meal-group",
+          "text": "Letzte Mahlzeit",
+          "item": [
+            {
+              "linkId": "last-meal",
+              "text": "Zeitpunkt",
+              "answer": [
+                {
+                  "valueDateTime": "2026-12-07T20:30:00+01:00"
+                }
+              ]
+            },
+            {
+              "linkId": "last-meal-note",
+              "text": "Was?",
+              "answer": [
+                {
+                  "valueString": "Gänsebraten"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "gp",
+          "text": "Hausarzt",
+          "answer": [
+            {
+              "valueString": "Praxis Dr. Yilmaz"
+            }
+          ]
+        },
+        {
+          "linkId": "social-history",
+          "text": "Sozialanamnese",
+          "item": [
+            {
+              "linkId": "insurance",
+              "text": "Versicherung",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://fhir.de/CodeSystem/versicherungsart-de-basis",
+                    "code": "GKV",
+                    "display": "Gesetzlich versichert"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "examination",
+      "text": "Untersuchung",
+      "item": [
+        {
+          "linkId": "clinical-data",
+          "text": "Körpermesswerte",
+          "item": [
+            {
+              "linkId": "body-height",
+              "text": "Größe",
+              "answer": [
+                {
+                  "valueDecimal": 164
+                }
+              ]
+            },
+            {
+              "linkId": "body-weight",
+              "text": "Gewicht",
+              "answer": [
+                {
+                  "valueDecimal": 92
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "vital-signs",
+          "text": "Vitalparameter",
+          "item": [
+            {
+              "linkId": "blood-pressure",
+              "text": "Blutdruck",
+              "item": [
+                {
+                  "linkId": "bp-systolic",
+                  "text": "Systolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 148
+                    }
+                  ]
+                },
+                {
+                  "linkId": "bp-diastolic",
+                  "text": "Diastolisch",
+                  "answer": [
+                    {
+                      "valueInteger": 88
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "linkId": "heart-rate",
+              "text": "Herzfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 104
+                }
+              ]
+            },
+            {
+              "linkId": "respiratory-rate",
+              "text": "Atemfrequenz",
+              "answer": [
+                {
+                  "valueInteger": 18
+                }
+              ]
+            },
+            {
+              "linkId": "oxygen-saturation",
+              "text": "Sauerstoffsättigung (SpO₂)",
+              "answer": [
+                {
+                  "valueInteger": 97
+                }
+              ]
+            },
+            {
+              "linkId": "body-temperature",
+              "text": "Temperatur",
+              "answer": [
+                {
+                  "valueDecimal": 38.6
+                }
+              ]
+            },
+            {
+              "linkId": "gcs",
+              "text": "Bewusstsein (GCS)",
+              "answer": [
+                {
+                  "valueInteger": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "general-exam",
+          "text": "Klinische Untersuchung (KU)",
+          "item": [
+            {
+              "linkId": "general-condition",
+              "text": "Allgemeinzustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "135817005",
+                    "display": "Reduziert"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "nutritional-condition",
+              "text": "Ernährungszustand",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "414916001",
+                    "display": "Adipös"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "heart-auscultation",
+              "text": "Herz (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "301132007",
+                    "display": "Heart sounds normal"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "lung-auscultation",
+              "text": "Lunge (Auskultation)",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "48348007",
+                    "display": "Normal breath sounds"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "abdomen",
+          "text": "Abdomen",
+          "item": [
+            {
+              "linkId": "abdomen-soft",
+              "text": "Abdomen weich",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-guarding",
+              "text": "Abwehrspannung",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "rebound-tenderness",
+              "text": "Loslassschmerz",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness",
+              "text": "Druckschmerz",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-tenderness-location",
+              "text": "Lokalisation des Druckschmerzes",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "50519007",
+                    "display": "Rechter Oberbauch"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "bowel-sounds",
+              "text": "Darmgeräusche",
+              "answer": [
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "61539000",
+                    "display": "Normal"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "abdominal-mass",
+              "text": "Tastbare Resistenzen",
+              "answer": [
+                {
+                  "valueBoolean": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "lab",
+          "text": "Laborchemisch",
+          "item": [
+            {
+              "linkId": "lab-performed",
+              "text": "Labor durchgeführt",
+              "answer": [
+                {
+                  "valueBoolean": true
+                }
+              ]
+            },
+            {
+              "linkId": "lab-findings",
+              "text": "Befunde",
+              "answer": [
+                {
+                  "valueString": "Infektparameter erhöht"
+                },
+                {
+                  "valueCoding": {
+                    "system": "http://snomed.info/sct",
+                    "code": "707724006",
+                    "display": "Liver enzymes level above reference range"
+                  }
+                }
+              ]
+            },
+            {
+              "linkId": "lab-crp",
+              "text": "CRP",
+              "answer": [
+                {
+                  "valueDecimal": 112.0
+                }
+              ]
+            },
+            {
+              "linkId": "lab-leukocytes",
+              "text": "Leukozyten",
+              "answer": [
+                {
+                  "valueDecimal": 16.8
+                }
+              ]
+            },
+            {
+              "linkId": "lab-alt",
+              "text": "GPT (ALT)",
+              "answer": [
+                {
+                  "valueDecimal": 68
+                }
+              ]
+            },
+            {
+              "linkId": "lab-bilirubin",
+              "text": "Bilirubin gesamt",
+              "answer": [
+                {
+                  "valueDecimal": 1.1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "examination-other",
+          "text": "Weitere Befunde",
+          "answer": [
+            {
+              "valueString": "Murphy-Zeichen positiv."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "assessment",
+      "text": "Beurteilung",
+      "item": [
+        {
+          "linkId": "working-diagnosis",
+          "text": "Verdachtsdiagnose",
+          "answer": [
+            {
+              "valueCoding": {
+                "system": "http://snomed.info/sct",
+                "code": "65275009",
+                "display": "Akute Cholezystitis"
+              }
+            }
+          ]
+        },
+        {
+          "linkId": "procedure-plan",
+          "text": "Procedere",
+          "answer": [
+            {
+              "valueString": "Sonografie, stationäre Aufnahme, Antibiotikatherapie. Kein Metamizol. Frühelektive Cholezystektomie besprechen."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

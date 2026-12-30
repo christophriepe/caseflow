@@ -1,6 +1,6 @@
 # HIS integration
 
-How CaseFlow could get its data into the hospital information system (HIS, German *KIS*), and the terms you need to follow the discussion. This is a summary to decide from, not a decision: nothing here is scheduled yet. The README's roadmap lists the ISiK interface as an outlook.
+How CaseFlow could get its data into the hospital information system (HIS, German *KIS*), and the terms you need to follow the discussion. This is a summary to decide from, not a decision: nothing here is scheduled yet.
 
 For the FHIR data model itself, see the [FHIR & IPS guide](fhir-ips-guide.md).
 
